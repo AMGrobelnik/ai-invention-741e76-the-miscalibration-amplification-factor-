@@ -1,0 +1,321 @@
+{
+  "metadata": {
+    "method_name": "Neural MAF Framework Validation",
+    "description": "Extends MAF framework to neural network uncertainty methods (deep ensembles, MC dropout, temperature scaling, neural conformal ACI, uncalibrated baseline) on synthetic and diabetes datasets.",
+    "parameters": {
+      "mlp_architecture": "input→64→ReLU→32→ReLU→2",
+      "optimizer": "Adam, lr=0.001",
+      "epochs": 10,
+      "batch_size": 128,
+      "ensemble_members": 5,
+      "mc_dropout_rate": 0.3,
+      "mc_forward_passes": 20,
+      "aci_gamma": 0.005,
+      "aci_target_alpha": 0.1,
+      "feedback_mechanism": "flip label with P=fb_strength when pred==1",
+      "n_rounds_synthetic": 50,
+      "n_rounds_diabetes": 50,
+      "jacobian_bins": 5,
+      "jacobian_h": 0.02
+    },
+    "analysis_summary": {
+      "cls_fb_0.1": {
+        "avg_maf_per_method": {
+          "deep_ensemble": 1.0128483815040792,
+          "mc_dropout": 1.0117750133348726,
+          "temperature_scaling": 1.0161316188330796,
+          "conformal_aci": 1.0064361187675999,
+          "uncalibrated_neural": 1.0146202937501452
+        },
+        "maf_ordering": [
+          "conformal_aci",
+          "mc_dropout",
+          "deep_ensemble"
+        ],
+        "ece_growth_ratios": {
+          "deep_ensemble": 2.609553862414723,
+          "mc_dropout": 2.0910163293989563,
+          "temperature_scaling": 2.9686926044035595,
+          "conformal_aci": 1.4966490604432334,
+          "uncalibrated_neural": 2.662153814605897
+        },
+        "friedman_test": {
+          "statistic": 12.0,
+          "p_value": 0.01735126523666451
+        },
+        "ensemble_correlation_trajectory": [
+          0.9857240735819293,
+          0.9852405997118401,
+          0.9832210825916377
+        ],
+        "empirical_theoretical_corr": {
+          "pearson_r": -0.3177321865634418,
+          "p_value": 0.6023645935015446
+        }
+      },
+      "cls_fb_0.3": {
+        "avg_maf_per_method": {
+          "deep_ensemble": 1.0046582171624188,
+          "mc_dropout": 1.0039933182562795,
+          "temperature_scaling": 1.005528118138322,
+          "conformal_aci": 1.0042329473086498,
+          "uncalibrated_neural": 1.0056361009449937
+        },
+        "maf_ordering": [
+          "mc_dropout",
+          "conformal_aci",
+          "deep_ensemble"
+        ],
+        "ece_growth_ratios": {
+          "deep_ensemble": 1.6071073452268478,
+          "mc_dropout": 1.4435093765437603,
+          "temperature_scaling": 1.6287475512817304,
+          "conformal_aci": 1.2766682412529853,
+          "uncalibrated_neural": 1.613484124847855
+        },
+        "friedman_test": {
+          "statistic": 5.333333333333336,
+          "p_value": 0.25477265448360537
+        },
+        "ensemble_correlation_trajectory": [
+          0.9857240735819293,
+          0.9798631591325858,
+          0.9721333629783541
+        ],
+        "empirical_theoretical_corr": {
+          "pearson_r": 0.04747453483895836,
+          "p_value": 0.9395762585779976
+        }
+      },
+      "cls_fb_0.6": {
+        "avg_maf_per_method": {
+          "deep_ensemble": 1.0003329679911852,
+          "mc_dropout": 1.000379626271055,
+          "temperature_scaling": 1.0005524802724286,
+          "conformal_aci": 1.0034048741216675,
+          "uncalibrated_neural": 1.0006611459544497
+        },
+        "maf_ordering": [
+          "deep_ensemble",
+          "mc_dropout",
+          "temperature_scaling"
+        ],
+        "ece_growth_ratios": {
+          "deep_ensemble": 1.225849492816829,
+          "mc_dropout": 1.1692337944300684,
+          "temperature_scaling": 1.2154032297401465,
+          "conformal_aci": 1.1059060331711303,
+          "uncalibrated_neural": 1.2188310684305383
+        },
+        "friedman_test": {
+          "statistic": 8.266666666666666,
+          "p_value": 0.08228404018011398
+        },
+        "ensemble_correlation_trajectory": [
+          0.9857240735819293,
+          0.9679620983000381,
+          0.9637904016702652
+        ],
+        "empirical_theoretical_corr": {
+          "pearson_r": -0.1343454844328149,
+          "p_value": 0.8294619692691987
+        }
+      },
+      "diabetes_readmission_neural": {
+        "avg_maf_per_method": {
+          "deep_ensemble": 1.0029456625601267,
+          "mc_dropout": 1.0021680890180178,
+          "temperature_scaling": 1.1369230087753583,
+          "conformal_aci": 1.0068019260286207,
+          "uncalibrated_neural": 1.0064818623985896
+        },
+        "maf_ordering": [
+          "mc_dropout",
+          "deep_ensemble",
+          "uncalibrated_neural"
+        ],
+        "ece_growth_ratios": {
+          "deep_ensemble": 1.4012124824720569,
+          "mc_dropout": 1.4950189602901265,
+          "temperature_scaling": 0.3896626515176198,
+          "conformal_aci": 1.5693084198738845,
+          "uncalibrated_neural": 1.4588300772382146
+        },
+        "friedman_test": {
+          "statistic": null,
+          "p_value": null
+        },
+        "ensemble_correlation_trajectory": [
+          0.7911927428446741,
+          0.756375821332828,
+          0.7552757448611762
+        ],
+        "empirical_theoretical_corr": {
+          "pearson_r": null,
+          "p_value": null
+        }
+      }
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "cls_fb_0.1",
+      "examples": [
+        {
+          "input": "Round 0: Dataset=cls_fb_0.1, Method=deep_ensemble, Seed=42",
+          "output": "ECE_scalar=0.048862, Smooth_ECE=0.008869, Empirical_MAF=1.000000, MAF_smoothed=1.275213",
+          "metadata_round": 0,
+          "metadata_feedback_strength": 0.1,
+          "metadata_method": "deep_ensemble",
+          "metadata_seed": 42,
+          "metadata_ece_vector": "[0.0014249575696885582, 0.00651285469532013, 0.01037297386676073, 0.005149701535701752, 0.004716167151927949, 0.002564582824707031, 0.002086437642574311, 0.006401094198226927, 0.00359771728515625, 0.0...",
+          "metadata_ece_scalar": 0.04886229628697038,
+          "metadata_smooth_ece": 0.008868532678601698,
+          "metadata_empirical_maf": 1.0,
+          "metadata_maf_smoothed": 1.2752125992963688,
+          "metadata_ensemble_correlation": 0.9857240735819293,
+          "predict_baseline": "ECE at round 0: 0.048862",
+          "predict_maf_stability": "Empirical MAF = 1.2752, Predicted: amplifying"
+        },
+        {
+          "input": "Round 1: Dataset=cls_fb_0.1, Method=deep_ensemble, Seed=42",
+          "output": "ECE_scalar=0.075757, Smooth_ECE=0.016754, Empirical_MAF=1.550425, MAF_smoothed=1.254507",
+          "metadata_round": 1,
+          "metadata_feedback_strength": 0.1,
+          "metadata_method": "deep_ensemble",
+          "metadata_seed": 42,
+          "metadata_ece_vector": "[0.0005648427084088321, 0.010795089714229105, 0.007028517723083496, 0.0014045685529708851, 0.0098501019179821, 0.002111259400844575, 0.006390969604253769, 0.012311423867940902, 0.021762260496616368, 0...",
+          "metadata_ece_scalar": 0.07575733542442323,
+          "metadata_smooth_ece": 0.016754323512255264,
+          "metadata_empirical_maf": 1.5504251985927375,
+          "metadata_maf_smoothed": 1.2545067775281005,
+          "metadata_ensemble_correlation": 0.9852405997118401,
+          "predict_baseline": "ECE at round 0: 0.048862",
+          "predict_maf_stability": "Empirical MAF = 1.2545, Predicted: amplifying"
+        },
+        {
+          "input": "Round 2: Dataset=cls_fb_0.1, Method=deep_ensemble, Seed=42",
+          "output": "ECE_scalar=0.091901, Smooth_ECE=0.020004, Empirical_MAF=1.213095, MAF_smoothed=1.412018",
+          "metadata_round": 2,
+          "metadata_feedback_strength": 0.1,
+          "metadata_method": "deep_ensemble",
+          "metadata_seed": 42,
+          "metadata_ece_vector": "[0.0005079181119799607, 0.011602975577116013, 0.0031848980486392973, 0.001527040898799897, 0.011829604655504224, 0.007792506217956543, 0.01060621738433838, 0.02489672631025314, 0.01886128723621369, 0....",
+          "metadata_ece_scalar": 0.09190085496753453,
+          "metadata_smooth_ece": 0.02000422931530093,
+          "metadata_empirical_maf": 1.2130951339915637,
+          "metadata_maf_smoothed": 1.4120181499285973,
+          "metadata_ensemble_correlation": 0.9832210825916377,
+          "predict_baseline": "ECE at round 0: 0.048862",
+          "predict_maf_stability": "Empirical MAF = 1.4120, Predicted: amplifying"
+        }
+      ]
+    },
+    {
+      "dataset": "cls_fb_0.3",
+      "examples": [
+        {
+          "input": "Round 0: Dataset=cls_fb_0.3, Method=deep_ensemble, Seed=42",
+          "output": "ECE_scalar=0.048862, Smooth_ECE=0.008869, Empirical_MAF=1.000000, MAF_smoothed=2.020409",
+          "metadata_round": 0,
+          "metadata_feedback_strength": 0.3,
+          "metadata_method": "deep_ensemble",
+          "metadata_seed": 42,
+          "metadata_ece_vector": "[0.0014249575696885582, 0.00651285469532013, 0.01037297386676073, 0.005149701535701752, 0.004716167151927949, 0.002564582824707031, 0.002086437642574311, 0.006401094198226927, 0.00359771728515625, 0.0...",
+          "metadata_ece_scalar": 0.04886229628697038,
+          "metadata_smooth_ece": 0.008868532678601698,
+          "metadata_empirical_maf": 1.0,
+          "metadata_maf_smoothed": 2.0204085761275503,
+          "metadata_ensemble_correlation": 0.9857240735819293,
+          "predict_baseline": "ECE at round 0: 0.048862",
+          "predict_maf_stability": "Empirical MAF = 2.0204, Predicted: amplifying"
+        },
+        {
+          "input": "Round 1: Dataset=cls_fb_0.3, Method=deep_ensemble, Seed=42",
+          "output": "ECE_scalar=0.148581, Smooth_ECE=0.033948, Empirical_MAF=3.040817, MAF_smoothed=1.788792",
+          "metadata_round": 1,
+          "metadata_feedback_strength": 0.3,
+          "metadata_method": "deep_ensemble",
+          "metadata_seed": 42,
+          "metadata_ece_vector": "[0.001560466699302197, 0.008814468793570996, 0.00485502928495407, 0.011785203516483305, 0.02065471231937409, 0.0209565743803978, 0.04645163774490357, 0.03093938231468201, 0.0025638335943222036, 0.0]",
+          "metadata_ece_scalar": 0.14858130864799024,
+          "metadata_smooth_ece": 0.03394764289702906,
+          "metadata_empirical_maf": 3.0408171522551006,
+          "metadata_maf_smoothed": 1.788792433388655,
+          "metadata_ensemble_correlation": 0.9798631591325858,
+          "predict_baseline": "ECE at round 0: 0.048862",
+          "predict_maf_stability": "Empirical MAF = 1.7888, Predicted: amplifying"
+        },
+        {
+          "input": "Round 2: Dataset=cls_fb_0.3, Method=deep_ensemble, Seed=42",
+          "output": "ECE_scalar=0.196953, Smooth_ECE=0.046439, Empirical_MAF=1.325560, MAF_smoothed=1.817701",
+          "metadata_round": 2,
+          "metadata_feedback_strength": 0.3,
+          "metadata_method": "deep_ensemble",
+          "metadata_seed": 42,
+          "metadata_ece_vector": "[0.002499728053808213, 0.006867360174655914, 0.0013281487673521028, 0.0328582552075386, 0.05225370414555072, 0.06574860960245132, 0.03325379222631455, 0.0021438632905483243, 0.0, 0.0]",
+          "metadata_ece_scalar": 0.19695346146821976,
+          "metadata_smooth_ece": 0.04643858791834038,
+          "metadata_empirical_maf": 1.3255601479108645,
+          "metadata_maf_smoothed": 1.8177013259343544,
+          "metadata_ensemble_correlation": 0.9721333629783541,
+          "predict_baseline": "ECE at round 0: 0.048862",
+          "predict_maf_stability": "Empirical MAF = 1.8177, Predicted: amplifying"
+        }
+      ]
+    },
+    {
+      "dataset": "cls_fb_0.6",
+      "examples": [
+        {
+          "input": "Round 0: Dataset=cls_fb_0.6, Method=deep_ensemble, Seed=42",
+          "output": "ECE_scalar=0.048862, Smooth_ECE=0.008869, Empirical_MAF=1.000000, MAF_smoothed=3.097543",
+          "metadata_round": 0,
+          "metadata_feedback_strength": 0.6,
+          "metadata_method": "deep_ensemble",
+          "metadata_seed": 42,
+          "metadata_ece_vector": "[0.0014249575696885582, 0.00651285469532013, 0.01037297386676073, 0.005149701535701752, 0.004716167151927949, 0.002564582824707031, 0.002086437642574311, 0.006401094198226927, 0.00359771728515625, 0.0...",
+          "metadata_ece_scalar": 0.04886229628697038,
+          "metadata_smooth_ece": 0.008868532678601698,
+          "metadata_empirical_maf": 1.0,
+          "metadata_maf_smoothed": 3.0975432624149835,
+          "metadata_ensemble_correlation": 0.9857240735819293,
+          "predict_baseline": "ECE at round 0: 0.048862",
+          "predict_maf_stability": "Empirical MAF = 3.0975, Predicted: amplifying"
+        },
+        {
+          "input": "Round 1: Dataset=cls_fb_0.6, Method=deep_ensemble, Seed=42",
+          "output": "ECE_scalar=0.253844, Smooth_ECE=0.063371, Empirical_MAF=5.195087, MAF_smoothed=2.416419",
+          "metadata_round": 1,
+          "metadata_feedback_strength": 0.6,
+          "metadata_method": "deep_ensemble",
+          "metadata_seed": 42,
+          "metadata_ece_vector": "[0.00143581386655569, 9.714215993881267e-05, 0.052480524778366094, 0.1259987047314644, 0.06719866573810578, 0.006633005738258363, 0.0, 0.0, 0.0, 0.0]",
+          "metadata_ece_scalar": 0.25384385701268913,
+          "metadata_smooth_ece": 0.06337129661632138,
+          "metadata_empirical_maf": 5.195086524829967,
+          "metadata_maf_smoothed": 2.4164193889134227,
+          "metadata_ensemble_correlation": 0.9679620983000381,
+          "predict_baseline": "ECE at round 0: 0.048862",
+          "predict_maf_stability": "Empirical MAF = 2.4164, Predicted: amplifying"
+        },
+        {
+          "input": "Round 2: Dataset=cls_fb_0.6, Method=deep_ensemble, Seed=42",
+          "output": "ECE_scalar=0.267595, Smooth_ECE=0.064318, Empirical_MAF=1.054172, MAF_smoothed=2.414613",
+          "metadata_round": 2,
+          "metadata_feedback_strength": 0.6,
+          "metadata_method": "deep_ensemble",
+          "metadata_seed": 42,
+          "metadata_ece_vector": "[0.00037420112639665687, 0.0054049228131771085, 0.06678439676761626, 0.11346500292420389, 0.08039895743131638, 0.001167514473199844, 0.0, 0.0, 0.0, 0.0]",
+          "metadata_ece_scalar": 0.26759499553591015,
+          "metadata_smooth_ece": 0.06431780513968824,
+          "metadata_empirical_maf": 1.0541716419103009,
+          "metadata_maf_smoothed": 2.4146125302329557,
+          "metadata_ensemble_correlation": 0.9637904016702652,
+          "predict_baseline": "ECE at round 0: 0.048862",
+          "predict_maf_stability": "Empirical MAF = 2.4146, Predicted: amplifying"
+        }
+      ]
+    }
+  ]
+}

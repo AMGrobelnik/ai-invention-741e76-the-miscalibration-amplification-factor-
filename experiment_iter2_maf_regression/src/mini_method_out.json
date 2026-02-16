@@ -1,0 +1,131 @@
+{
+  "metadata": {
+    "experiment": "MAF_regression",
+    "n_rounds": 50,
+    "nominal_coverage": 0.9,
+    "n_ensemble": 10,
+    "gbr_params": {
+      "n_estimators": 100,
+      "max_depth": 5,
+      "random_state": 42
+    },
+    "aci_gamma": 0.005,
+    "jacobian_perturbation_h": 0.02,
+    "jacobian_k_replicates": 3,
+    "jacobian_rounds": [
+      10,
+      30,
+      45
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "reg_fb_0.1",
+      "examples": [
+        {
+          "input": "{\"method\": \"ensemble_disagreement\", \"feedback_strength\": 0.1, \"round\": 0, \"nominal_coverage\": 0.9}",
+          "output": "{\"coverage\": 0.7025, \"avg_width\": 90.41700627672252, \"scalar_cal_error\": 0.20250000000000004, \"coverage_deviation\": 0.1975}",
+          "predict_maf_framework": "{\"empirical_maf\": 1.0123456790123455, \"jacobian_maf\": null, \"predicted_stability\": \"unstable\"}",
+          "predict_baseline": "{\"predicted_stability\": \"unknown\", \"note\": \"Baseline assumes no method-specific stability differences\"}",
+          "metadata_method": "ensemble_disagreement",
+          "metadata_feedback_strength": 0.1,
+          "metadata_round": 0
+        },
+        {
+          "input": "{\"method\": \"ensemble_disagreement\", \"feedback_strength\": 0.1, \"round\": 1, \"nominal_coverage\": 0.9}",
+          "output": "{\"coverage\": 0.705, \"avg_width\": 91.53489054552315, \"scalar_cal_error\": 0.20500000000000002, \"coverage_deviation\": 0.19500000000000006}",
+          "predict_maf_framework": "{\"empirical_maf\": 0.9878801565793435, \"jacobian_maf\": null, \"predicted_stability\": \"stable\"}",
+          "predict_baseline": "{\"predicted_stability\": \"unknown\", \"note\": \"Baseline assumes no method-specific stability differences\"}",
+          "metadata_method": "ensemble_disagreement",
+          "metadata_feedback_strength": 0.1,
+          "metadata_round": 1
+        },
+        {
+          "input": "{\"method\": \"ensemble_disagreement\", \"feedback_strength\": 0.1, \"round\": 2, \"nominal_coverage\": 0.9}",
+          "output": "{\"coverage\": 0.7125, \"avg_width\": 90.64980389934497, \"scalar_cal_error\": 0.1975, \"coverage_deviation\": 0.1875}",
+          "predict_maf_framework": "{\"empirical_maf\": 0.9581648301246256, \"jacobian_maf\": null, \"predicted_stability\": \"stable\"}",
+          "predict_baseline": "{\"predicted_stability\": \"unknown\", \"note\": \"Baseline assumes no method-specific stability differences\"}",
+          "metadata_method": "ensemble_disagreement",
+          "metadata_feedback_strength": 0.1,
+          "metadata_round": 2
+        }
+      ]
+    },
+    {
+      "dataset": "reg_fb_0.3",
+      "examples": [
+        {
+          "input": "{\"method\": \"ensemble_disagreement\", \"feedback_strength\": 0.3, \"round\": 0, \"nominal_coverage\": 0.9}",
+          "output": "{\"coverage\": 0.7025, \"avg_width\": 90.41700627672252, \"scalar_cal_error\": 0.20250000000000004, \"coverage_deviation\": 0.1975}",
+          "predict_maf_framework": "{\"empirical_maf\": 1.0987654320987654, \"jacobian_maf\": null, \"predicted_stability\": \"unstable\"}",
+          "predict_baseline": "{\"predicted_stability\": \"unknown\", \"note\": \"Baseline assumes no method-specific stability differences\"}",
+          "metadata_method": "ensemble_disagreement",
+          "metadata_feedback_strength": 0.3,
+          "metadata_round": 0
+        },
+        {
+          "input": "{\"method\": \"ensemble_disagreement\", \"feedback_strength\": 0.3, \"round\": 1, \"nominal_coverage\": 0.9}",
+          "output": "{\"coverage\": 0.6775, \"avg_width\": 89.80841638040391, \"scalar_cal_error\": 0.22250000000000006, \"coverage_deviation\": 0.22250000000000003}",
+          "predict_maf_framework": "{\"empirical_maf\": 0.9875849632403939, \"jacobian_maf\": null, \"predicted_stability\": \"stable\"}",
+          "predict_baseline": "{\"predicted_stability\": \"unknown\", \"note\": \"Baseline assumes no method-specific stability differences\"}",
+          "metadata_method": "ensemble_disagreement",
+          "metadata_feedback_strength": 0.3,
+          "metadata_round": 1
+        },
+        {
+          "input": "{\"method\": \"ensemble_disagreement\", \"feedback_strength\": 0.3, \"round\": 2, \"nominal_coverage\": 0.9}",
+          "output": "{\"coverage\": 0.705, \"avg_width\": 92.25305788257117, \"scalar_cal_error\": 0.19500000000000003, \"coverage_deviation\": 0.19500000000000006}",
+          "predict_maf_framework": "{\"empirical_maf\": 0.987449804553425, \"jacobian_maf\": null, \"predicted_stability\": \"stable\"}",
+          "predict_baseline": "{\"predicted_stability\": \"unknown\", \"note\": \"Baseline assumes no method-specific stability differences\"}",
+          "metadata_method": "ensemble_disagreement",
+          "metadata_feedback_strength": 0.3,
+          "metadata_round": 2
+        }
+      ]
+    },
+    {
+      "dataset": "reg_fb_0.6",
+      "examples": [
+        {
+          "input": "{\"method\": \"ensemble_disagreement\", \"feedback_strength\": 0.6, \"round\": 0, \"nominal_coverage\": 0.9}",
+          "output": "{\"coverage\": 0.7025, \"avg_width\": 90.41700627672252, \"scalar_cal_error\": 0.20250000000000004, \"coverage_deviation\": 0.1975}",
+          "predict_maf_framework": "{\"empirical_maf\": 0.9876543209876542, \"jacobian_maf\": null, \"predicted_stability\": \"stable\"}",
+          "predict_baseline": "{\"predicted_stability\": \"unknown\", \"note\": \"Baseline assumes no method-specific stability differences\"}",
+          "metadata_method": "ensemble_disagreement",
+          "metadata_feedback_strength": 0.6,
+          "metadata_round": 0
+        },
+        {
+          "input": "{\"method\": \"ensemble_disagreement\", \"feedback_strength\": 0.6, \"round\": 1, \"nominal_coverage\": 0.9}",
+          "output": "{\"coverage\": 0.705, \"avg_width\": 91.19099591625083, \"scalar_cal_error\": 0.2, \"coverage_deviation\": 0.19500000000000006}",
+          "predict_maf_framework": "{\"empirical_maf\": 1.0188271604938273, \"jacobian_maf\": null, \"predicted_stability\": \"unstable\"}",
+          "predict_baseline": "{\"predicted_stability\": \"unknown\", \"note\": \"Baseline assumes no method-specific stability differences\"}",
+          "metadata_method": "ensemble_disagreement",
+          "metadata_feedback_strength": 0.6,
+          "metadata_round": 1
+        },
+        {
+          "input": "{\"method\": \"ensemble_disagreement\", \"feedback_strength\": 0.6, \"round\": 2, \"nominal_coverage\": 0.9}",
+          "output": "{\"coverage\": 0.695, \"avg_width\": 87.77370489917584, \"scalar_cal_error\": 0.21000000000000005, \"coverage_deviation\": 0.20500000000000007}",
+          "predict_maf_framework": "{\"empirical_maf\": 1.056202233980012, \"jacobian_maf\": null, \"predicted_stability\": \"unstable\"}",
+          "predict_baseline": "{\"predicted_stability\": \"unknown\", \"note\": \"Baseline assumes no method-specific stability differences\"}",
+          "metadata_method": "ensemble_disagreement",
+          "metadata_feedback_strength": 0.6,
+          "metadata_round": 2
+        }
+      ]
+    },
+    {
+      "dataset": "analysis_summary",
+      "examples": [
+        {
+          "input": "{\"type\": \"hypothesis_test_summary\"}",
+          "output": "{\"prediction_a_conformal_stable\": {\"reg_fb_0.1\": {\"conformal_avg_maf\": 1.0101800524436098, \"is_stable\": false}, \"reg_fb_0.3\": {\"conformal_avg_maf\": 0.9935232889917562, \"is_stable\": true}, \"reg_fb_0.6\": {\"conformal_avg_maf\": 1.0126639230984549, \"is_stable\": false}}, \"prediction_b_ensemble_worst\": {\"reg_fb_0.1\": {\"worst_method\": \"conformal_aci\", \"ensemble_is_worst\": false, \"ensemble_avg_maf\": 1.0078730762759451}, \"reg_fb_0.3\": {\"worst_method\": \"ensemble_disagreement\", \"ensemble_is_worst\": true, \"ensemble_avg_maf\": 1.0062491068204757}, \"reg_fb_0.6\": {\"worst_method\": \"conformal_aci\", \"ensemble_is_worst\": false, \"ensemble_avg_maf\": 1.0053730571089041}}, \"prediction_c_maf_correlation\": {\"reg_fb_0.1\": {\"pearson_r\": 0.08852693068746446, \"n_points\": 12, \"exceeds_threshold\": false}, \"reg_fb_0.3\": {\"pearson_r\": -0.6612886692458964, \"n_points\": 12, \"exceeds_threshold\": false}, \"reg_fb_0.6\": {\"pearson_r\": 0.6091647248639686, \"n_points\": 12, \"exceeds_threshold\": false}}, \"method_rankings\": {\"reg_fb_0.1\": {\"ranking\": [[\"heteroscedastic_bootstrap\", 1.000402441922599], [\"quantile_regression\", 1.0021317779566725], [\"ensemble_disagreement\", 1.0078730762759451], [\"conformal_aci\", 1.0101800524436098]], \"avg_mafs\": {\"ensemble_disagreement\": 1.0078730762759451, \"conformal_aci\": 1.0101800524436098, \"quantile_regression\": 1.0021317779566725, \"heteroscedastic_bootstrap\": 1.000402441922599}}, \"reg_fb_0.3\": {\"ranking\": [[\"conformal_aci\", 0.9935232889917562], [\"heteroscedastic_bootstrap\", 1.0023087126113892], [\"quantile_regression\", 1.0034865123887893], [\"ensemble_disagreement\", 1.0062491068204757]], \"avg_mafs\": {\"ensemble_disagreement\": 1.0062491068204757, \"conformal_aci\": 0.9935232889917562, \"quantile_regression\": 1.0034865123887893, \"heteroscedastic_bootstrap\": 1.0023087126113892}}, \"reg_fb_0.6\": {\"ranking\": [[\"heteroscedastic_bootstrap\", 1.0043725220256818], [\"ensemble_disagreement\", 1.0053730571089041], [\"quantile_regression\", 1.00587871832709], [\"conformal_aci\", 1.0126639230984549]], \"avg_mafs\": {\"ensemble_disagreement\": 1.0053730571089041, \"conformal_aci\": 1.0126639230984549, \"quantile_regression\": 1.00587871832709, \"heteroscedastic_bootstrap\": 1.0043725220256818}}}, \"phase_transition_analysis\": {\"reg_fb_0.1\": {\"ensemble_disagreement\": {\"first_round_maf_above_1\": 1, \"final_cal_error\": 0.24750000000000005, \"initial_cal_error\": 0.20250000000000004, \"cal_error_ratio\": 1.2222222222222223}, \"conformal_aci\": {\"first_round_maf_above_1\": 2, \"final_cal_error\": 0.135, \"initial_cal_error\": 0.06750000000000002, \"cal_error_ratio\": 1.9999999999999996}, \"quantile_regression\": {\"first_round_maf_above_1\": 1, \"final_cal_error\": 0.265, \"initial_cal_error\": 0.24749999999999997, \"cal_error_ratio\": 1.070707070707071}, \"heteroscedastic_bootstrap\": {\"first_round_maf_above_1\": 1, \"final_cal_error\": 0.29750000000000004, \"initial_cal_error\": 0.2325, \"cal_error_ratio\": 1.2795698924731185}}, \"reg_fb_0.3\": {\"ensemble_disagreement\": {\"first_round_maf_above_1\": 1, \"final_cal_error\": 0.29250000000000004, \"initial_cal_error\": 0.20250000000000004, \"cal_error_ratio\": 1.4444444444444444}, \"conformal_aci\": {\"first_round_maf_above_1\": 2, \"final_cal_error\": 0.11500000000000002, \"initial_cal_error\": 0.06750000000000002, \"cal_error_ratio\": 1.7037037037037035}, \"quantile_regression\": {\"first_round_maf_above_1\": 1, \"final_cal_error\": 0.27249999999999996, \"initial_cal_error\": 0.24749999999999997, \"cal_error_ratio\": 1.101010101010101}, \"heteroscedastic_bootstrap\": {\"first_round_maf_above_1\": 1, \"final_cal_error\": 0.36750000000000005, \"initial_cal_error\": 0.2325, \"cal_error_ratio\": 1.5806451612903227}}, \"reg_fb_0.6\": {\"ensemble_disagreement\": {\"first_round_maf_above_1\": 2, \"final_cal_error\": 0.34249999999999997, \"initial_cal_error\": 0.20250000000000004, \"cal_error_ratio\": 1.6913580246913575}, \"conformal_aci\": {\"first_round_maf_above_1\": 1, \"final_cal_error\": 0.10750000000000001, \"initial_cal_error\": 0.06750000000000002, \"cal_error_ratio\": 1.5925925925925923}, \"quantile_regression\": {\"first_round_maf_above_1\": 1, \"final_cal_error\": 0.3225, \"initial_cal_error\": 0.24749999999999997, \"cal_error_ratio\": 1.3030303030303032}, \"heteroscedastic_bootstrap\": {\"first_round_maf_above_1\": 1, \"final_cal_error\": 0.4, \"initial_cal_error\": 0.2325, \"cal_error_ratio\": 1.7204301075268817}}}}",
+          "predict_maf_framework": "{\"summary\": \"See output for full analysis\"}",
+          "predict_baseline": "{\"summary\": \"No hypothesis test performed\"}",
+          "metadata_type": "summary"
+        }
+      ]
+    }
+  ]
+}

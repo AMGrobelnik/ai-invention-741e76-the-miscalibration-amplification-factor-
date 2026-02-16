@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "description": "Real-world datasets for Miscalibration Amplification Factor (MAF) framework external validation",
+    "feedback_strengths": [
+      0.1,
+      0.3,
+      0.6
+    ],
+    "fold_assignment": {
+      "0": "train (60%)",
+      "1": "calibration (20%)",
+      "2": "test (20%)"
+    },
+    "random_seed": 42,
+    "datasets_info": {
+      "diabetes_readmission": {
+        "source": "imodels/diabetes-readmission (HuggingFace)",
+        "original_source": "UCI Diabetes 130-US Hospitals 1999-2008",
+        "n_samples": 101763,
+        "n_features": 150,
+        "target": "readmitted",
+        "feedback_mechanism": "Clinical intervention: readmission risk > threshold triggers discharge planning (medication review, follow-up scheduling, patient education) that reduces readmission probability",
+        "license": "CC BY 4.0"
+      },
+      "give_me_some_credit": {
+        "source": "Kaggle Give Me Some Credit (2011)",
+        "original_source": "https://www.kaggle.com/c/GiveMeSomeCredit",
+        "n_samples": 150000,
+        "n_features": 10,
+        "target": "SeriousDlqin2yrs",
+        "feedback_mechanism": "Selection bias: credit risk score determines loan approval. Approved loans (score < threshold) have fully observed default outcomes. Denied loans (score >= threshold) have censored observations",
+        "license": "Kaggle competition data"
+      }
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "diabetes_readmission",
+      "examples": [
+        {
+          "input": "{\"time_in_hospital\": 2.0, \"num_lab_procedures\": 38.0, \"num_procedures\": 3.0, \"num_medications\": 27.0, \"number_outpatient\": 0.0, \"number_emergency\": 1.0, \"number_inpatient\": 2.0, \"number_diagnoses\": 7....",
+          "output": "0",
+          "metadata_fold": 0,
+          "metadata_feature_names": [
+            "time_in_hospital",
+            "num_lab_procedures",
+            "num_procedures"
+          ],
+          "metadata_task_type": "classification",
+          "metadata_n_classes": 2,
+          "metadata_row_index": 0,
+          "metadata_feedback_type": "intervention_effect",
+          "metadata_domain": "clinical",
+          "metadata_source_url": "https://huggingface.co/datasets/imodels/diabetes-readmission"
+        },
+        {
+          "input": "{\"time_in_hospital\": 4.0, \"num_lab_procedures\": 48.0, \"num_procedures\": 0.0, \"num_medications\": 11.0, \"number_outpatient\": 0.0, \"number_emergency\": 0.0, \"number_inpatient\": 0.0, \"number_diagnoses\": 9....",
+          "output": "0",
+          "metadata_fold": 0,
+          "metadata_feature_names": [
+            "time_in_hospital",
+            "num_lab_procedures",
+            "num_procedures"
+          ],
+          "metadata_task_type": "classification",
+          "metadata_n_classes": 2,
+          "metadata_row_index": 1,
+          "metadata_feedback_type": "intervention_effect",
+          "metadata_domain": "clinical",
+          "metadata_source_url": "https://huggingface.co/datasets/imodels/diabetes-readmission"
+        },
+        {
+          "input": "{\"time_in_hospital\": 2.0, \"num_lab_procedures\": 28.0, \"num_procedures\": 0.0, \"num_medications\": 15.0, \"number_outpatient\": 0.0, \"number_emergency\": 3.0, \"number_inpatient\": 4.0, \"number_diagnoses\": 9....",
+          "output": "1",
+          "metadata_fold": 0,
+          "metadata_feature_names": [
+            "time_in_hospital",
+            "num_lab_procedures",
+            "num_procedures"
+          ],
+          "metadata_task_type": "classification",
+          "metadata_n_classes": 2,
+          "metadata_row_index": 2,
+          "metadata_feedback_type": "intervention_effect",
+          "metadata_domain": "clinical",
+          "metadata_source_url": "https://huggingface.co/datasets/imodels/diabetes-readmission"
+        }
+      ]
+    },
+    {
+      "dataset": "give_me_some_credit",
+      "examples": [
+        {
+          "input": "{\"RevolvingUtilizationOfUnsecuredLines\": 0.766126609, \"age\": 45.0, \"NumberOfTime30-59DaysPastDueNotWorse\": 2.0, \"DebtRatio\": 0.802982129, \"MonthlyIncome\": 9120.0, \"NumberOfOpenCreditLinesAndLoans\": 13...",
+          "output": "1",
+          "metadata_fold": 2,
+          "metadata_feature_names": [
+            "RevolvingUtilizationOfUnsecuredLines",
+            "age",
+            "NumberOfTime30-59DaysPastDueNotWorse"
+          ],
+          "metadata_task_type": "classification",
+          "metadata_n_classes": 2,
+          "metadata_row_index": 0,
+          "metadata_feedback_type": "selection_bias",
+          "metadata_domain": "financial",
+          "metadata_source_url": "https://www.kaggle.com/c/GiveMeSomeCredit"
+        },
+        {
+          "input": "{\"RevolvingUtilizationOfUnsecuredLines\": 0.957151019, \"age\": 40.0, \"NumberOfTime30-59DaysPastDueNotWorse\": 0.0, \"DebtRatio\": 0.121876201, \"MonthlyIncome\": 2600.0, \"NumberOfOpenCreditLinesAndLoans\": 4....",
+          "output": "0",
+          "metadata_fold": 0,
+          "metadata_feature_names": [
+            "RevolvingUtilizationOfUnsecuredLines",
+            "age",
+            "NumberOfTime30-59DaysPastDueNotWorse"
+          ],
+          "metadata_task_type": "classification",
+          "metadata_n_classes": 2,
+          "metadata_row_index": 1,
+          "metadata_feedback_type": "selection_bias",
+          "metadata_domain": "financial",
+          "metadata_source_url": "https://www.kaggle.com/c/GiveMeSomeCredit"
+        },
+        {
+          "input": "{\"RevolvingUtilizationOfUnsecuredLines\": 0.65818014, \"age\": 38.0, \"NumberOfTime30-59DaysPastDueNotWorse\": 1.0, \"DebtRatio\": 0.085113375, \"MonthlyIncome\": 3042.0, \"NumberOfOpenCreditLinesAndLoans\": 2.0...",
+          "output": "0",
+          "metadata_fold": 0,
+          "metadata_feature_names": [
+            "RevolvingUtilizationOfUnsecuredLines",
+            "age",
+            "NumberOfTime30-59DaysPastDueNotWorse"
+          ],
+          "metadata_task_type": "classification",
+          "metadata_n_classes": 2,
+          "metadata_row_index": 2,
+          "metadata_feedback_type": "selection_bias",
+          "metadata_domain": "financial",
+          "metadata_source_url": "https://www.kaggle.com/c/GiveMeSomeCredit"
+        }
+      ]
+    }
+  ]
+}

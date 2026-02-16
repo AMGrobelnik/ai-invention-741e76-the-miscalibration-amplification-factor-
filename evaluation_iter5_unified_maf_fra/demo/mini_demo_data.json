@@ -1,0 +1,468 @@
+{
+  "metrics_agg": {
+    "eval_friedman_grand_chi2": 49.763636,
+    "eval_friedman_grand_p_value": 0.0,
+    "eval_friedman_grand_n_observations": 24.0,
+    "eval_mean_rank_bootstrap_calibration": 1.8,
+    "eval_mean_rank_conformal_aci": 1.0,
+    "eval_mean_rank_ensemble_disagreement": 3.5,
+    "eval_mean_rank_platt_scaling": 1.2,
+    "eval_mean_rank_uncalibrated_baseline": 3.5,
+    "eval_mean_rank_heteroscedastic_bootstrap": 3.5,
+    "eval_mean_rank_quantile_regression": 2.0,
+    "eval_nemenyi_cd": 1.172583,
+    "eval_friedman_cls_only_p": 1e-06,
+    "eval_friedman_reg_only_p": 0.0,
+    "eval_friedman_synthetic_only_p": 1.0,
+    "eval_friedman_real_only_p": 0.022721,
+    "eval_rct_n_conditions_tested": 42.0,
+    "eval_rct_predicted_hierarchy_correct_pct": 85.71,
+    "eval_rct_kendall_tau_overall": 0.5937,
+    "eval_rct_kendall_tau_cls": 0.4129,
+    "eval_rct_kendall_tau_reg": 0.8348,
+    "eval_rct_kendall_tau_synthetic": 0.7629,
+    "eval_rct_kendall_tau_real": -0.4216,
+    "eval_rct_failure_rate": 0.1429,
+    "eval_gap_cohens_d_bootstrap_calibration": -0.4423,
+    "eval_gap_maf_mean_synthetic_bootstrap_calibration": 1.043252,
+    "eval_gap_maf_mean_real_bootstrap_calibration": 1.012454,
+    "eval_gap_maf_diff_bootstrap_calibration": -0.030797,
+    "eval_gap_bootstrap_ci_lower_bootstrap_calibration": -0.067525,
+    "eval_gap_bootstrap_ci_upper_bootstrap_calibration": 0.004657,
+    "eval_gap_ece_growth_rate_real_bootstrap_calibration": 1.389052,
+    "eval_gap_ece_growth_rate_synthetic_bootstrap_calibration": 0.0,
+    "eval_gap_cohens_d_conformal_aci": -0.3581,
+    "eval_gap_maf_mean_synthetic_conformal_aci": 3.606112,
+    "eval_gap_maf_mean_real_conformal_aci": 1.009061,
+    "eval_gap_maf_diff_conformal_aci": -2.597051,
+    "eval_gap_bootstrap_ci_lower_conformal_aci": -5.301793,
+    "eval_gap_bootstrap_ci_upper_conformal_aci": -0.525319,
+    "eval_gap_ece_growth_rate_real_conformal_aci": 1.329412,
+    "eval_gap_ece_growth_rate_synthetic_conformal_aci": 0.0,
+    "eval_gap_cohens_d_ensemble_disagreement": -1.0416,
+    "eval_gap_maf_mean_synthetic_ensemble_disagreement": 1.028023,
+    "eval_gap_maf_mean_real_ensemble_disagreement": 1.009203,
+    "eval_gap_maf_diff_ensemble_disagreement": -0.01882,
+    "eval_gap_bootstrap_ci_lower_ensemble_disagreement": -0.026535,
+    "eval_gap_bootstrap_ci_upper_ensemble_disagreement": -0.011286,
+    "eval_gap_ece_growth_rate_real_ensemble_disagreement": 1.348027,
+    "eval_gap_ece_growth_rate_synthetic_ensemble_disagreement": 0.0,
+    "eval_gap_cohens_d_platt_scaling": -0.4635,
+    "eval_gap_maf_mean_synthetic_platt_scaling": 1.046424,
+    "eval_gap_maf_mean_real_platt_scaling": 1.012658,
+    "eval_gap_maf_diff_platt_scaling": -0.033765,
+    "eval_gap_bootstrap_ci_lower_platt_scaling": -0.07509,
+    "eval_gap_bootstrap_ci_upper_platt_scaling": -0.001421,
+    "eval_gap_ece_growth_rate_real_platt_scaling": 1.378144,
+    "eval_gap_ece_growth_rate_synthetic_platt_scaling": 0.0,
+    "eval_gap_cohens_d_uncalibrated_baseline": -1.1768,
+    "eval_gap_maf_mean_synthetic_uncalibrated_baseline": 1.033272,
+    "eval_gap_maf_mean_real_uncalibrated_baseline": 1.009061,
+    "eval_gap_maf_diff_uncalibrated_baseline": -0.024211,
+    "eval_gap_bootstrap_ci_lower_uncalibrated_baseline": -0.036153,
+    "eval_gap_bootstrap_ci_upper_uncalibrated_baseline": -0.013516,
+    "eval_gap_ece_growth_rate_real_uncalibrated_baseline": 1.329412,
+    "eval_gap_ece_growth_rate_synthetic_uncalibrated_baseline": 0.0,
+    "eval_gap_overall_cohens_d": -0.1977,
+    "eval_gap_n_methods_significant": 4.0,
+    "eval_phase_transition_fb_bootstrap_calibration": 0.05,
+    "eval_phase_transition_predicted_fb_bootstrap_calibration": -1.0,
+    "eval_phase_transition_fb_conformal_aci": 0.05,
+    "eval_phase_transition_predicted_fb_conformal_aci": -1.0,
+    "eval_phase_transition_fb_ensemble_disagreement": 0.05,
+    "eval_phase_transition_predicted_fb_ensemble_disagreement": -1.0,
+    "eval_phase_transition_fb_heteroscedastic_bootstrap": 0.195,
+    "eval_phase_transition_predicted_fb_heteroscedastic_bootstrap": -1.0,
+    "eval_phase_transition_fb_platt_scaling": 0.05,
+    "eval_phase_transition_predicted_fb_platt_scaling": -1.0,
+    "eval_phase_transition_fb_quantile_regression": 0.05,
+    "eval_phase_transition_predicted_fb_quantile_regression": -1.0,
+    "eval_phase_transition_fb_uncalibrated_baseline": 0.05,
+    "eval_phase_transition_predicted_fb_uncalibrated_baseline": -1.0,
+    "eval_phase_transition_earliest_crosser": 0.889,
+    "eval_phase_transition_hypothesis_confirmed": 1.0,
+    "eval_phase_transition_conformal_never_crosses": 0.0,
+    "eval_phase_transition_n_experiments_analyzed": 23.0,
+    "eval_phase_transition_alignment_rate": 0.5,
+    "eval_estimator_pearson_r_windowed_ols_synthetic": 0.1618,
+    "eval_estimator_spearman_rho_windowed_ols_synthetic": 0.1987,
+    "eval_estimator_pearson_r_windowed_ols_real": 0.0687,
+    "eval_estimator_spearman_rho_windowed_ols_real": 0.0,
+    "eval_estimator_domain_gap_windowed_ols": 0.1618,
+    "eval_estimator_pearson_r_ema_ratio_synthetic": 0.6257,
+    "eval_estimator_spearman_rho_ema_ratio_synthetic": 0.2645,
+    "eval_estimator_pearson_r_ema_ratio_real": 0.0687,
+    "eval_estimator_spearman_rho_ema_ratio_real": 0.0,
+    "eval_estimator_domain_gap_ema_ratio": 0.6257,
+    "eval_estimator_pearson_r_rls_synthetic": -0.0981,
+    "eval_estimator_spearman_rho_rls_synthetic": 0.2362,
+    "eval_estimator_pearson_r_rls_real": 0.0687,
+    "eval_estimator_spearman_rho_rls_real": 0.0,
+    "eval_estimator_domain_gap_rls": 0.0981,
+    "eval_estimator_pearson_r_theil_sen_synthetic": -0.1053,
+    "eval_estimator_spearman_rho_theil_sen_synthetic": 0.1674,
+    "eval_estimator_pearson_r_theil_sen_real": 0.0687,
+    "eval_estimator_spearman_rho_theil_sen_real": 0.0,
+    "eval_estimator_domain_gap_theil_sen": 0.1053,
+    "eval_estimator_pearson_r_ar1_mle_synthetic": 0.0167,
+    "eval_estimator_spearman_rho_ar1_mle_synthetic": 0.0815,
+    "eval_estimator_pearson_r_ar1_mle_real": 0.0687,
+    "eval_estimator_spearman_rho_ar1_mle_real": 0.0,
+    "eval_estimator_domain_gap_ar1_mle": 0.0167,
+    "eval_estimator_best_synthetic": 0.0528,
+    "eval_estimator_best_real": 0.3513,
+    "eval_estimator_any_above_0_8": 0.0,
+    "eval_ensemble_corr_trend_real": -0.3105,
+    "eval_ensemble_corr_contradiction_persists": 1.0,
+    "eval_ensemble_corr_final_real": 0.304,
+    "eval_ensemble_corr_trend_synthetic": -0.596,
+    "eval_ensemble_corr_final_synthetic": -0.596,
+    "eval_ensemble_corr_maf_correlation": 0.8297,
+    "eval_verdict_method_differentiation": 1.0,
+    "eval_verdict_phase_transition": 1.0,
+    "eval_verdict_cls_ordering_correct": 1.0,
+    "eval_verdict_reg_ordering_correct": 1.0,
+    "eval_verdict_monitorability": 0.0,
+    "eval_verdict_real_world_generalization": 1.0,
+    "eval_verdict_theoretical_empirical_agreement": 1.0,
+    "eval_verdict_criteria_passed": 6.0,
+    "eval_verdict_overall": 3.0,
+    "eval_verdict_hypothesis_strength": 3.0
+  },
+  "datasets": [
+    {
+      "dataset": "analysis_grand_friedman_ranking",
+      "examples": [
+        {
+          "input": "Method: bootstrap_calibration across all conditions",
+          "output": "Mean rank: 1.80",
+          "eval_mean_rank": 1.8,
+          "eval_n_conditions": 24.0,
+          "predict_maf_framework": "Mean rank: 1.80"
+        },
+        {
+          "input": "Method: conformal_aci across all conditions",
+          "output": "Mean rank: 1.00",
+          "eval_mean_rank": 1.0,
+          "eval_n_conditions": 24.0,
+          "predict_maf_framework": "Mean rank: 1.00"
+        },
+        {
+          "input": "Method: ensemble_disagreement across all conditions",
+          "output": "Mean rank: 3.50",
+          "eval_mean_rank": 3.5,
+          "eval_n_conditions": 24.0,
+          "predict_maf_framework": "Mean rank: 3.50"
+        },
+        {
+          "input": "Method: heteroscedastic_bootstrap across all conditions",
+          "output": "Mean rank: 3.50",
+          "eval_mean_rank": 3.5,
+          "eval_n_conditions": 24.0,
+          "predict_maf_framework": "Mean rank: 3.50"
+        },
+        {
+          "input": "Method: platt_scaling across all conditions",
+          "output": "Mean rank: 1.20",
+          "eval_mean_rank": 1.2,
+          "eval_n_conditions": 24.0,
+          "predict_maf_framework": "Mean rank: 1.20"
+        },
+        {
+          "input": "Method: quantile_regression across all conditions",
+          "output": "Mean rank: 2.00",
+          "eval_mean_rank": 2.0,
+          "eval_n_conditions": 24.0,
+          "predict_maf_framework": "Mean rank: 2.00"
+        },
+        {
+          "input": "Method: uncalibrated_baseline across all conditions",
+          "output": "Mean rank: 3.50",
+          "eval_mean_rank": 3.5,
+          "eval_n_conditions": 24.0,
+          "predict_maf_framework": "Mean rank: 3.50"
+        }
+      ]
+    },
+    {
+      "dataset": "analysis_rct_validation",
+      "examples": [
+        {
+          "input": "Condition: real_give_me_some_credit_fb0.6_s0",
+          "output": "Predicted: platt_scaling<bootstrap_calibration<conformal_aci<ensemble_disagreement<uncalibrated_baseline, Observed: conformal_aci<uncalibrated_baseline<ensemble_disagreement<bootstrap_calibration<platt_scaling, tau=-0.7379",
+          "eval_kendall_tau": -0.7379,
+          "predict_maf_framework": "Predicted: platt_scaling<bootstrap_calibration<conformal_aci<ensemble_disagreement<uncalibrated_baseline, Observed: conformal_aci<uncalibrated_baseline<ensemble_disagreement<bootstrap_calibration<platt_scaling, tau=-0.7379"
+        },
+        {
+          "input": "Condition: real_diabetes_readmission_fb0.6_s0",
+          "output": "Predicted: platt_scaling<bootstrap_calibration<conformal_aci<ensemble_disagreement<uncalibrated_baseline, Observed: bootstrap_calibration<conformal_aci<uncalibrated_baseline<ensemble_disagreement<platt_scaling, tau=-0.1054",
+          "eval_kendall_tau": -0.1054,
+          "predict_maf_framework": "Predicted: platt_scaling<bootstrap_calibration<conformal_aci<ensemble_disagreement<uncalibrated_baseline, Observed: bootstrap_calibration<conformal_aci<uncalibrated_baseline<ensemble_disagreement<platt_scaling, tau=-0.1054"
+        },
+        {
+          "input": "Condition: ms_cla_fb0.6_s0",
+          "output": "Predicted: platt_scaling<bootstrap_calibration<conformal_aci<ensemble_disagreement<uncalibrated_baseline, Observed: bootstrap_calibration<platt_scaling<conformal_aci<uncalibrated_baseline<ensemble_disagreement, tau=0.5270",
+          "eval_kendall_tau": 0.527,
+          "predict_maf_framework": "Predicted: platt_scaling<bootstrap_calibration<conformal_aci<ensemble_disagreement<uncalibrated_baseline, Observed: bootstrap_calibration<platt_scaling<conformal_aci<uncalibrated_baseline<ensemble_disagreement, tau=0.5270"
+        },
+        {
+          "input": "Condition: ms_cla_fb0.1_s0",
+          "output": "Predicted: platt_scaling<bootstrap_calibration<conformal_aci<ensemble_disagreement<uncalibrated_baseline, Observed: platt_scaling<bootstrap_calibration<conformal_aci<uncalibrated_baseline<ensemble_disagreement, tau=0.7379",
+          "eval_kendall_tau": 0.7379,
+          "predict_maf_framework": "Predicted: platt_scaling<bootstrap_calibration<conformal_aci<ensemble_disagreement<uncalibrated_baseline, Observed: platt_scaling<bootstrap_calibration<conformal_aci<uncalibrated_baseline<ensemble_disagreement, tau=0.7379"
+        },
+        {
+          "input": "Condition: ms_cla_fb0.3_s1",
+          "output": "Predicted: platt_scaling<bootstrap_calibration<conformal_aci<ensemble_disagreement<uncalibrated_baseline, Observed: platt_scaling<bootstrap_calibration<conformal_aci<uncalibrated_baseline<ensemble_disagreement, tau=0.7379",
+          "eval_kendall_tau": 0.7379,
+          "predict_maf_framework": "Predicted: platt_scaling<bootstrap_calibration<conformal_aci<ensemble_disagreement<uncalibrated_baseline, Observed: platt_scaling<bootstrap_calibration<conformal_aci<uncalibrated_baseline<ensemble_disagreement, tau=0.7379"
+        },
+        {
+          "input": "Condition: ms_cla_fb0.6_s2",
+          "output": "Predicted: platt_scaling<bootstrap_calibration<conformal_aci<ensemble_disagreement<uncalibrated_baseline, Observed: platt_scaling<bootstrap_calibration<conformal_aci<uncalibrated_baseline<ensemble_disagreement, tau=0.7379",
+          "eval_kendall_tau": 0.7379,
+          "predict_maf_framework": "Predicted: platt_scaling<bootstrap_calibration<conformal_aci<ensemble_disagreement<uncalibrated_baseline, Observed: platt_scaling<bootstrap_calibration<conformal_aci<uncalibrated_baseline<ensemble_disagreement, tau=0.7379"
+        },
+        {
+          "input": "Condition: ms_reg_fb0.1_s3",
+          "output": "Predicted: conformal_aci<quantile_regression<heteroscedastic_bootstrap<ensemble_disagreement, Observed: conformal_aci<quantile_regression<ensemble_disagreement<heteroscedastic_bootstrap, tau=0.9129",
+          "eval_kendall_tau": 0.9129,
+          "predict_maf_framework": "Predicted: conformal_aci<quantile_regression<heteroscedastic_bootstrap<ensemble_disagreement, Observed: conformal_aci<quantile_regression<ensemble_disagreement<heteroscedastic_bootstrap, tau=0.9129"
+        },
+        {
+          "input": "Condition: ms_reg_fb0.3_s3",
+          "output": "Predicted: conformal_aci<quantile_regression<heteroscedastic_bootstrap<ensemble_disagreement, Observed: conformal_aci<quantile_regression<ensemble_disagreement<heteroscedastic_bootstrap, tau=0.9129",
+          "eval_kendall_tau": 0.9129,
+          "predict_maf_framework": "Predicted: conformal_aci<quantile_regression<heteroscedastic_bootstrap<ensemble_disagreement, Observed: conformal_aci<quantile_regression<ensemble_disagreement<heteroscedastic_bootstrap, tau=0.9129"
+        },
+        {
+          "input": "Condition: ms_reg_fb0.6_s3",
+          "output": "Predicted: conformal_aci<quantile_regression<heteroscedastic_bootstrap<ensemble_disagreement, Observed: conformal_aci<quantile_regression<ensemble_disagreement<heteroscedastic_bootstrap, tau=0.9129",
+          "eval_kendall_tau": 0.9129,
+          "predict_maf_framework": "Predicted: conformal_aci<quantile_regression<heteroscedastic_bootstrap<ensemble_disagreement, Observed: conformal_aci<quantile_regression<ensemble_disagreement<heteroscedastic_bootstrap, tau=0.9129"
+        },
+        {
+          "input": "Condition: ms_reg_fb0.6_s4",
+          "output": "Predicted: conformal_aci<quantile_regression<heteroscedastic_bootstrap<ensemble_disagreement, Observed: conformal_aci<quantile_regression<ensemble_disagreement<heteroscedastic_bootstrap, tau=0.9129",
+          "eval_kendall_tau": 0.9129,
+          "predict_maf_framework": "Predicted: conformal_aci<quantile_regression<heteroscedastic_bootstrap<ensemble_disagreement, Observed: conformal_aci<quantile_regression<ensemble_disagreement<heteroscedastic_bootstrap, tau=0.9129"
+        }
+      ]
+    },
+    {
+      "dataset": "analysis_synthetic_to_real_gap",
+      "examples": [
+        {
+          "input": "Method: bootstrap_calibration, syn MAF=1.0433, real MAF=1.0125",
+          "output": "Cohen's d=-0.4423, CI=[-0.0675, 0.0047]",
+          "eval_cohens_d": -0.4423,
+          "eval_maf_diff": -0.030797,
+          "predict_maf_framework": "Cohen's d=-0.4423, CI=[-0.0675, 0.0047]"
+        },
+        {
+          "input": "Method: conformal_aci, syn MAF=3.6061, real MAF=1.0091",
+          "output": "Cohen's d=-0.3581, CI=[-5.3018, -0.5253]",
+          "eval_cohens_d": -0.3581,
+          "eval_maf_diff": -2.597051,
+          "predict_maf_framework": "Cohen's d=-0.3581, CI=[-5.3018, -0.5253]"
+        },
+        {
+          "input": "Method: ensemble_disagreement, syn MAF=1.0280, real MAF=1.0092",
+          "output": "Cohen's d=-1.0416, CI=[-0.0265, -0.0113]",
+          "eval_cohens_d": -1.0416,
+          "eval_maf_diff": -0.01882,
+          "predict_maf_framework": "Cohen's d=-1.0416, CI=[-0.0265, -0.0113]"
+        },
+        {
+          "input": "Method: platt_scaling, syn MAF=1.0464, real MAF=1.0127",
+          "output": "Cohen's d=-0.4635, CI=[-0.0751, -0.0014]",
+          "eval_cohens_d": -0.4635,
+          "eval_maf_diff": -0.033765,
+          "predict_maf_framework": "Cohen's d=-0.4635, CI=[-0.0751, -0.0014]"
+        },
+        {
+          "input": "Method: uncalibrated_baseline, syn MAF=1.0333, real MAF=1.0091",
+          "output": "Cohen's d=-1.1768, CI=[-0.0362, -0.0135]",
+          "eval_cohens_d": -1.1768,
+          "eval_maf_diff": -0.024211,
+          "predict_maf_framework": "Cohen's d=-1.1768, CI=[-0.0362, -0.0135]"
+        }
+      ]
+    },
+    {
+      "dataset": "analysis_phase_transitions",
+      "examples": [
+        {
+          "input": "Method: bootstrap_calibration, critical fb for MAF=1",
+          "output": "Crosses at fb\u22480.05",
+          "eval_crossing_fb": 0.05,
+          "predict_maf_framework": "Crosses at fb\u22480.05"
+        },
+        {
+          "input": "Method: conformal_aci, critical fb for MAF=1",
+          "output": "Crosses at fb\u22480.05",
+          "eval_crossing_fb": 0.05,
+          "predict_maf_framework": "Crosses at fb\u22480.05"
+        },
+        {
+          "input": "Method: ensemble_disagreement, critical fb for MAF=1",
+          "output": "Crosses at fb\u22480.05",
+          "eval_crossing_fb": 0.05,
+          "predict_maf_framework": "Crosses at fb\u22480.05"
+        },
+        {
+          "input": "Method: heteroscedastic_bootstrap, critical fb for MAF=1",
+          "output": "Crosses at fb\u22480.19497788097492827",
+          "eval_crossing_fb": 0.195,
+          "predict_maf_framework": "Crosses at fb\u22480.19497788097492827"
+        },
+        {
+          "input": "Method: platt_scaling, critical fb for MAF=1",
+          "output": "Crosses at fb\u22480.05",
+          "eval_crossing_fb": 0.05,
+          "predict_maf_framework": "Crosses at fb\u22480.05"
+        },
+        {
+          "input": "Method: quantile_regression, critical fb for MAF=1",
+          "output": "Crosses at fb\u22480.05",
+          "eval_crossing_fb": 0.05,
+          "predict_maf_framework": "Crosses at fb\u22480.05"
+        },
+        {
+          "input": "Method: uncalibrated_baseline, critical fb for MAF=1",
+          "output": "Crosses at fb\u22480.05",
+          "eval_crossing_fb": 0.05,
+          "predict_maf_framework": "Crosses at fb\u22480.05"
+        }
+      ]
+    },
+    {
+      "dataset": "analysis_estimator_comparison",
+      "examples": [
+        {
+          "input": "Estimator: windowed_ols, domain: synthetic, n_pairs=405",
+          "output": "Pearson r=0.1618, Spearman rho=0.1987",
+          "eval_pearson_r": 0.1618,
+          "eval_spearman_rho": 0.1987,
+          "predict_maf_framework": "Pearson r=0.1618, Spearman rho=0.1987"
+        },
+        {
+          "input": "Estimator: ema_ratio, domain: synthetic, n_pairs=405",
+          "output": "Pearson r=0.6257, Spearman rho=0.2645",
+          "eval_pearson_r": 0.6257,
+          "eval_spearman_rho": 0.2645,
+          "predict_maf_framework": "Pearson r=0.6257, Spearman rho=0.2645"
+        },
+        {
+          "input": "Estimator: rls, domain: synthetic, n_pairs=405",
+          "output": "Pearson r=-0.0981, Spearman rho=0.2362",
+          "eval_pearson_r": -0.0981,
+          "eval_spearman_rho": 0.2362,
+          "predict_maf_framework": "Pearson r=-0.0981, Spearman rho=0.2362"
+        },
+        {
+          "input": "Estimator: theil_sen, domain: synthetic, n_pairs=405",
+          "output": "Pearson r=-0.1053, Spearman rho=0.1674",
+          "eval_pearson_r": -0.1053,
+          "eval_spearman_rho": 0.1674,
+          "predict_maf_framework": "Pearson r=-0.1053, Spearman rho=0.1674"
+        },
+        {
+          "input": "Estimator: ar1_mle, domain: synthetic, n_pairs=270",
+          "output": "Pearson r=0.0167, Spearman rho=0.0815",
+          "eval_pearson_r": 0.0167,
+          "eval_spearman_rho": 0.0815,
+          "predict_maf_framework": "Pearson r=0.0167, Spearman rho=0.0815"
+        }
+      ]
+    },
+    {
+      "dataset": "analysis_ensemble_correlation",
+      "examples": [
+        {
+          "input": "Condition: diabetes_readmission_strength_0.1, init_corr=0.5831",
+          "output": "final_corr=0.3956, change=-0.1874",
+          "eval_correlation_change": -0.1874,
+          "predict_maf_framework": "final_corr=0.3956, change=-0.1874"
+        },
+        {
+          "input": "Condition: diabetes_readmission_strength_0.3, init_corr=0.5845",
+          "output": "final_corr=0.3574, change=-0.2271",
+          "eval_correlation_change": -0.2271,
+          "predict_maf_framework": "final_corr=0.3574, change=-0.2271"
+        },
+        {
+          "input": "Condition: diabetes_readmission_strength_0.6, init_corr=0.5315",
+          "output": "final_corr=0.3540, change=-0.1775",
+          "eval_correlation_change": -0.1775,
+          "predict_maf_framework": "final_corr=0.3540, change=-0.1775"
+        },
+        {
+          "input": "Condition: give_me_some_credit_strength_0.1, init_corr=0.7054",
+          "output": "final_corr=0.4665, change=-0.2389",
+          "eval_correlation_change": -0.2389,
+          "predict_maf_framework": "final_corr=0.4665, change=-0.2389"
+        },
+        {
+          "input": "Condition: give_me_some_credit_strength_0.3, init_corr=0.6831",
+          "output": "final_corr=0.2472, change=-0.4359",
+          "eval_correlation_change": -0.4359,
+          "predict_maf_framework": "final_corr=0.2472, change=-0.4359"
+        },
+        {
+          "input": "Condition: give_me_some_credit_strength_0.6, init_corr=0.5998",
+          "output": "final_corr=0.0034, change=-0.5964",
+          "eval_correlation_change": -0.5964,
+          "predict_maf_framework": "final_corr=0.0034, change=-0.5964"
+        }
+      ]
+    },
+    {
+      "dataset": "analysis_verdict_table",
+      "examples": [
+        {
+          "input": "Criterion: Method Differentiation (Friedman p < 0.05)",
+          "output": "PASS: p_best=0.000000, p_cls=0.000001, p_reg=0.000000",
+          "eval_criterion_passed": 1.0,
+          "predict_maf_framework": "PASS: p_best=0.000000, p_cls=0.000001, p_reg=0.000000"
+        },
+        {
+          "input": "Criterion: Phase Transition (MAF=1 separates stable from unstable)",
+          "output": "PASS: alignment=0.5000",
+          "eval_criterion_passed": 1.0,
+          "predict_maf_framework": "PASS: alignment=0.5000"
+        },
+        {
+          "input": "Criterion: Cls ordering (Platt < Ensemble)",
+          "output": "PASS: Platt rank=1.20, Ens rank=3.50",
+          "eval_criterion_passed": 1.0,
+          "predict_maf_framework": "PASS: Platt rank=1.20, Ens rank=3.50"
+        },
+        {
+          "input": "Criterion: Reg ordering (Conformal best)",
+          "output": "PASS: Conformal rank=1.0, tau_reg=0.8348",
+          "eval_criterion_passed": 1.0,
+          "predict_maf_framework": "PASS: Conformal rank=1.0, tau_reg=0.8348"
+        },
+        {
+          "input": "Criterion: Monitorability (r > 0.8)",
+          "output": "FAIL",
+          "eval_criterion_passed": 0.0,
+          "predict_maf_framework": "FAIL"
+        },
+        {
+          "input": "Criterion: Real-World Generalization (|d| < 0.8)",
+          "output": "PASS: d=-0.1977",
+          "eval_criterion_passed": 1.0,
+          "predict_maf_framework": "PASS: d=-0.1977"
+        },
+        {
+          "input": "Criterion: Theory-Empirical Agreement (tau > 0.3)",
+          "output": "PASS: tau=0.5937",
+          "eval_criterion_passed": 1.0,
+          "predict_maf_framework": "PASS: tau=0.5937"
+        }
+      ]
+    }
+  ]
+}

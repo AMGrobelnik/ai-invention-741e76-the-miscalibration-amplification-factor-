@@ -1,0 +1,643 @@
+{
+  "metadata": {
+    "evaluation_name": "Definitive Capstone MAF Framework Evaluation",
+    "description": "Comprehensive evaluation synthesizing 5 experiments into publication-ready findings on the Miscalibration Amplification Factor framework.",
+    "experiments_evaluated": [
+      "exp_id1_it2",
+      "exp_id2_it2",
+      "exp_id1_it4",
+      "exp_id2_it4",
+      "exp_id2_it5"
+    ],
+    "total_records": 1659,
+    "primary_metrics": [
+      "grand_friedman_p",
+      "rct_hierarchy_accuracy",
+      "empirical_jacobian_pearson_r",
+      "dtaci_vs_aci_cohens_d",
+      "phase_transition_detection_rate",
+      "kendalls_tau_single_vs_combined",
+      "framework_utility_score"
+    ],
+    "secondary_metrics": [
+      "cohens_d_per_beta",
+      "synthetic_to_real_gap_ratio",
+      "per_method_mean_maf",
+      "nemenyi_significant_pairs",
+      "power_analysis_min_detectable_d"
+    ],
+    "grand_friedman": {
+      "grand_friedman_p": 3.497164582180173e-07,
+      "friedman_statistic": 35.599999999999966,
+      "n_settings": 24,
+      "n_methods": 5,
+      "method_names": [
+        "ensemble_disagreement",
+        "conformal_aci",
+        "platt_scaling",
+        "bootstrap_calibration",
+        "dtaci"
+      ],
+      "mean_ranks": {
+        "ensemble_disagreement": 3.6666666666666665,
+        "conformal_aci": 3.6666666666666665,
+        "platt_scaling": 1.75,
+        "bootstrap_calibration": 2.1666666666666665,
+        "dtaci": 3.75
+      }
+    },
+    "nemenyi_posthoc": {
+      "significant_pairs": [
+        {
+          "method_1": "ensemble_disagreement",
+          "method_2": "platt_scaling",
+          "rank_diff": 1.9166666666666665,
+          "cd": 1.2450529622584734
+        },
+        {
+          "method_1": "ensemble_disagreement",
+          "method_2": "bootstrap_calibration",
+          "rank_diff": 1.5,
+          "cd": 1.2450529622584734
+        },
+        {
+          "method_1": "conformal_aci",
+          "method_2": "platt_scaling",
+          "rank_diff": 1.9166666666666665,
+          "cd": 1.2450529622584734
+        },
+        {
+          "method_1": "conformal_aci",
+          "method_2": "bootstrap_calibration",
+          "rank_diff": 1.5,
+          "cd": 1.2450529622584734
+        },
+        {
+          "method_1": "platt_scaling",
+          "method_2": "dtaci",
+          "rank_diff": 2.0,
+          "cd": 1.2450529622584734
+        },
+        {
+          "method_1": "bootstrap_calibration",
+          "method_2": "dtaci",
+          "rank_diff": 1.5833333333333335,
+          "cd": 1.2450529622584734
+        }
+      ],
+      "cd": 1.2450529622584734,
+      "n_settings": 24,
+      "mean_ranks": {
+        "ensemble_disagreement": 3.6666666666666665,
+        "conformal_aci": 3.6666666666666665,
+        "platt_scaling": 1.75,
+        "bootstrap_calibration": 2.1666666666666665,
+        "dtaci": 3.75
+      }
+    },
+    "rct_hierarchy": {
+      "rct_hierarchy_accuracy": 0.5303030303030303,
+      "n_match": 35,
+      "n_total": 66,
+      "per_setting_results": [
+        {
+          "setting": "('exp_id1_it2', 'cls_fb_0.1', 0.1, 42, 'intervention')",
+          "observed_order": [
+            "platt_scaling",
+            "bootstrap_calibration",
+            "conformal_aci",
+            "ensemble_disagreement"
+          ],
+          "predicted_order": [
+            "platt_scaling",
+            "bootstrap_calibration",
+            "conformal_aci",
+            "ensemble_disagreement"
+          ],
+          "method_values": {
+            "platt_scaling": 0.24317,
+            "bootstrap_calibration": 0.243204,
+            "conformal_aci": 0.34295,
+            "ensemble_disagreement": 0.346549
+          },
+          "match": true
+        },
+        {
+          "setting": "('exp_id1_it2', 'cls_fb_0.3', 0.3, 42, 'intervention')",
+          "observed_order": [
+            "platt_scaling",
+            "bootstrap_calibration",
+            "conformal_aci",
+            "ensemble_disagreement"
+          ],
+          "predicted_order": [
+            "platt_scaling",
+            "bootstrap_calibration",
+            "conformal_aci",
+            "ensemble_disagreement"
+          ],
+          "method_values": {
+            "platt_scaling": 0.202481,
+            "bootstrap_calibration": 0.202677,
+            "conformal_aci": 0.412825,
+            "ensemble_disagreement": 0.413851
+          },
+          "match": true
+        },
+        {
+          "setting": "('exp_id1_it2', 'cls_fb_0.6', 0.6, 42, 'intervention')",
+          "observed_order": [
+            "platt_scaling",
+            "bootstrap_calibration",
+            "conformal_aci",
+            "ensemble_disagreement"
+          ],
+          "predicted_order": [
+            "platt_scaling",
+            "bootstrap_calibration",
+            "conformal_aci",
+            "ensemble_disagreement"
+          ],
+          "method_values": {
+            "platt_scaling": 0.263564,
+            "bootstrap_calibration": 0.264344,
+            "conformal_aci": 0.462099,
+            "ensemble_disagreement": 0.463576
+          },
+          "match": true
+        },
+        {
+          "setting": "('exp_id2_it2', 'reg_fb_0.1', 0.1, 42, 'intervention')",
+          "observed_order": [
+            "conformal_aci",
+            "ensemble_disagreement",
+            "quantile_regression",
+            "heteroscedastic_bootstrap"
+          ],
+          "predicted_order": [
+            "conformal_aci",
+            "quantile_regression",
+            "heteroscedastic_bootstrap",
+            "ensemble_disagreement"
+          ],
+          "method_values": {
+            "conformal_aci": 0.11865,
+            "quantile_regression": 0.26295,
+            "heteroscedastic_bootstrap": 0.28065,
+            "ensemble_disagreement": 0.2148
+          },
+          "match": false
+        },
+        {
+          "setting": "('exp_id2_it2', 'reg_fb_0.3', 0.3, 42, 'intervention')",
+          "observed_order": [
+            "conformal_aci",
+            "ensemble_disagreement",
+            "quantile_regression",
+            "heteroscedastic_bootstrap"
+          ],
+          "predicted_order": [
+            "conformal_aci",
+            "quantile_regression",
+            "heteroscedastic_bootstrap",
+            "ensemble_disagreement"
+          ],
+          "method_values": {
+            "conformal_aci": 0.1406,
+            "quantile_regression": 0.27165,
+            "heteroscedastic_bootstrap": 0.32425,
+            "ensemble_disagreement": 0.25285
+          },
+          "match": false
+        }
+      ]
+    },
+    "empirical_jacobian_correlation": {
+      "empirical_jacobian_pearson_r": 0.6256609831070056,
+      "pearson_p": 2.1701304192281192e-45,
+      "spearman_rho": 0.013546334850150969,
+      "spearman_p": 0.8486326057082589,
+      "n_pairs": 405,
+      "source": "exp_id2_it4_metadata",
+      "all_estimator_correlations": {
+        "windowed_ols": {
+          "pearson_r": 0.1617769198136106,
+          "spearman_rho": 0.19865299744647463,
+          "n_pairs": 405
+        },
+        "ema_ratio": {
+          "pearson_r": 0.6256609831070056,
+          "spearman_rho": 0.2645266500277634,
+          "n_pairs": 405
+        },
+        "rls": {
+          "pearson_r": -0.09808436014829548,
+          "spearman_rho": 0.23623814700207865,
+          "n_pairs": 405
+        },
+        "theil_sen": {
+          "pearson_r": -0.10529682406256252,
+          "spearman_rho": 0.16740341336695566,
+          "n_pairs": 405
+        },
+        "ar1_mle": {
+          "pearson_r": 0.016661518936709536,
+          "spearman_rho": 0.08148237654893076,
+          "n_pairs": 270
+        }
+      },
+      "direct_extraction_n_pairs": 201
+    },
+    "dtaci_vs_aci": {
+      "dtaci_vs_aci_cohens_d": -0.08488150356289774,
+      "wilcoxon_p": 0.8313917154378989,
+      "wilcoxon_stat": 131.0,
+      "n_pairs": 24,
+      "dtaci_mean_ece": 0.16513750000000002,
+      "aci_mean_ece": 0.16489583333333332,
+      "mean_diff": -0.0002416666666666688
+    },
+    "phase_transition": {
+      "phase_transition_detection_rate": 0.2,
+      "n_transition": 4,
+      "n_total": 20
+    },
+    "kendalls_tau": {
+      "kendalls_tau_single_vs_combined": 0.0,
+      "tau_p": 1.0,
+      "ci_lower": -1.0,
+      "ci_upper": 1.0,
+      "n_methods": 4,
+      "single_ranking": {
+        "bootstrap_calibration": 4.0,
+        "conformal_aci": 3.0,
+        "ensemble_disagreement": 2.0,
+        "platt_scaling": 1.0
+      },
+      "combined_ranking": {
+        "bootstrap_calibration": 2.0,
+        "conformal_aci": 3.0,
+        "ensemble_disagreement": 4.0,
+        "platt_scaling": 1.0
+      }
+    },
+    "framework_utility": {
+      "framework_utility_score": 4,
+      "n_green": 4,
+      "n_yellow": 3,
+      "n_red": 3,
+      "criteria": [
+        {
+          "criterion": "Method differentiation (Friedman p<0.05)",
+          "value": 3.497164582180173e-07,
+          "verdict": "green"
+        },
+        {
+          "criterion": "RCT ordering prediction (accuracy\u22650.75)",
+          "value": 0.5303030303030303,
+          "verdict": "yellow"
+        },
+        {
+          "criterion": "MAF monitorability (|r|\u22650.8)",
+          "value": 0.6256609831070056,
+          "verdict": "yellow"
+        },
+        {
+          "criterion": "Phase transition at MAF\u22481 (rate\u22650.70)",
+          "value": 0.2,
+          "verdict": "red"
+        },
+        {
+          "criterion": "DtACI improvement (|d|\u22650.5)",
+          "value": -0.08488150356289774,
+          "verdict": "red"
+        },
+        {
+          "criterion": "Ranking robustness across feedback (\u03c4\u22650.8)",
+          "value": 0.0,
+          "verdict": "red"
+        },
+        {
+          "criterion": "Post-hoc significant pairs (\u22653)",
+          "value": 6,
+          "verdict": "green"
+        },
+        {
+          "criterion": "Real-world generalization (median gap<2.0)",
+          "value": 0.900962713771858,
+          "verdict": "green"
+        },
+        {
+          "criterion": "Statistical power (min d<0.8 in \u22654 experiments)",
+          "value": 2,
+          "verdict": "yellow"
+        },
+        {
+          "criterion": "Platt scaling best/near-best method",
+          "value": 1.0000009671815522,
+          "verdict": "green"
+        }
+      ]
+    },
+    "cohens_d_per_beta": {
+      "real_world_beta_0.1": {
+        "cohens_d": 0.025315574267334398,
+        "best_method": "platt_scaling",
+        "worst_method": "bootstrap_calibration",
+        "best_mean_ece": 0.20258114654739537,
+        "worst_mean_ece": 0.2085285315350999
+      },
+      "real_world_beta_0.3": {
+        "cohens_d": 0.005853839496152915,
+        "best_method": "platt_scaling",
+        "worst_method": "bootstrap_calibration",
+        "best_mean_ece": 0.24117923457833948,
+        "worst_mean_ece": 0.24284105217901153
+      },
+      "real_world_beta_0.5": {
+        "cohens_d": 0.8818336487990673,
+        "best_method": "platt_scaling",
+        "worst_method": "conformal_aci",
+        "best_mean_ece": 0.05135,
+        "worst_mean_ece": 0.153775
+      },
+      "real_world_beta_0.6": {
+        "cohens_d": 0.00243668120362559,
+        "best_method": "ensemble_disagreement",
+        "worst_method": "platt_scaling",
+        "best_mean_ece": 0.2569773518467421,
+        "worst_mean_ece": 0.2577216010703838
+      },
+      "real_world_beta_0.7": {
+        "cohens_d": 0.5477208656031202,
+        "best_method": "platt_scaling",
+        "worst_method": "ensemble_disagreement",
+        "best_mean_ece": 0.09736249999999999,
+        "worst_mean_ece": 0.1708625
+      },
+      "real_world_beta_0.9": {
+        "cohens_d": 0.4503176337562703,
+        "best_method": "bootstrap_calibration",
+        "worst_method": "dtaci",
+        "best_mean_ece": 0.1139,
+        "worst_mean_ece": 0.17607499999999998
+      },
+      "synthetic_beta_0.1": {
+        "cohens_d": 0.7312970986920474,
+        "best_method": "conformal_aci",
+        "worst_method": "heteroscedastic_bootstrap",
+        "best_mean_ece": 0.22262440778405632,
+        "worst_mean_ece": 0.3146818181818181
+      },
+      "synthetic_beta_0.3": {
+        "cohens_d": 1.82711152896397,
+        "best_method": "platt_scaling",
+        "worst_method": "heteroscedastic_bootstrap",
+        "best_mean_ece": 0.19148963657737128,
+        "worst_mean_ece": 0.35977272727272736
+      },
+      "synthetic_beta_0.6": {
+        "cohens_d": 1.548020789073477,
+        "best_method": "platt_scaling",
+        "worst_method": "heteroscedastic_bootstrap",
+        "best_mean_ece": 0.24669593186925737,
+        "worst_mean_ece": 0.39722727272727265
+      }
+    },
+    "synthetic_to_real_gap": {
+      "bootstrap_calibration": {
+        "beta_gap_ratios": {
+          "0.1": 0.8921647430813364,
+          "0.3": 1.2387800436210383,
+          "0.6": 1.0330998008276957
+        },
+        "spearman_rho_gap_vs_beta": 0.5,
+        "spearman_p": 0.6666666666666667
+      },
+      "conformal_aci": {
+        "beta_gap_ratios": {
+          "0.1": 0.9219950413079612,
+          "0.3": 0.9097606844623796,
+          "0.6": 0.8834402485727775
+        },
+        "spearman_rho_gap_vs_beta": -1.0,
+        "spearman_p": 0.0
+      },
+      "ensemble_disagreement": {
+        "beta_gap_ratios": {
+          "0.1": 0.6869023304454521,
+          "0.3": 0.6910949064569653,
+          "0.6": 0.6615129015461507
+        },
+        "spearman_rho_gap_vs_beta": -0.5,
+        "spearman_p": 0.6666666666666667
+      },
+      "platt_scaling": {
+        "beta_gap_ratios": {
+          "0.1": 0.888633388539999,
+          "0.3": 1.2594897504068903,
+          "0.6": 1.044693356382422
+        },
+        "spearman_rho_gap_vs_beta": 0.5,
+        "spearman_p": 0.6666666666666667
+      }
+    },
+    "per_method_mean_maf": {
+      "bootstrap_calibration": {
+        "mean_maf": 1.0104285025649038,
+        "median_maf": 1.0000021582685714,
+        "ci_lower": 1.0018197941756104,
+        "ci_upper": 1.0252512782670404,
+        "n_settings": 48
+      },
+      "conformal_aci": {
+        "mean_maf": 5.019305217597846,
+        "median_maf": 1.0000061172356478,
+        "ci_lower": 2.795939790364827,
+        "ci_upper": 7.509411327783845,
+        "n_settings": 66
+      },
+      "dtaci": {
+        "mean_maf": 1.0011669318264051,
+        "median_maf": 1.0000005777445264,
+        "ci_lower": 1.0001704909387008,
+        "ci_upper": 1.0023549417941253,
+        "n_settings": 24
+      },
+      "ensemble_disagreement": {
+        "mean_maf": 1.0024445293656565,
+        "median_maf": 1.0000449000071772,
+        "ci_lower": 1.0014325857486084,
+        "ci_upper": 1.003559914213222,
+        "n_settings": 66
+      },
+      "heteroscedastic_bootstrap": {
+        "mean_maf": 1.0036939717010362,
+        "median_maf": 1.0037220642974778,
+        "ci_lower": 1.0014502420173752,
+        "ci_upper": 1.0058022080630056,
+        "n_settings": 18
+      },
+      "platt_scaling": {
+        "mean_maf": 1.0142290776736307,
+        "median_maf": 1.0000009671815522,
+        "ci_lower": 0.9899125368998446,
+        "ci_upper": 1.0507645605681064,
+        "n_settings": 48
+      },
+      "quantile_regression": {
+        "mean_maf": 1.0117359992464086,
+        "median_maf": 1.0098292369126085,
+        "ci_lower": 1.0079110426318871,
+        "ci_upper": 1.0162184288059224,
+        "n_settings": 18
+      },
+      "uncalibrated": {
+        "mean_maf": 1.0001059849700904,
+        "median_maf": 1.0000023883032987,
+        "ci_lower": 0.9996967531797551,
+        "ci_upper": 1.000688020484167,
+        "n_settings": 15
+      },
+      "uncalibrated_baseline": {
+        "mean_maf": 1.0029007812634019,
+        "median_maf": 1.0000030497762602,
+        "ci_lower": 1.001449881593383,
+        "ci_upper": 1.0046750413697894,
+        "n_settings": 33
+      }
+    },
+    "power_analysis": {
+      "exp_id1_it2": {
+        "n_settings": 3,
+        "min_detectable_d": 1.6174959798351989,
+        "alpha": 0.05,
+        "power": 0.8
+      },
+      "exp_id1_it4": {
+        "n_settings": 6,
+        "min_detectable_d": 1.1437423758834482,
+        "alpha": 0.05,
+        "power": 0.8
+      },
+      "exp_id2_it2": {
+        "n_settings": 3,
+        "min_detectable_d": 1.6174959798351989,
+        "alpha": 0.05,
+        "power": 0.8
+      },
+      "exp_id2_it4": {
+        "n_settings": 30,
+        "min_detectable_d": 0.5114971402445012,
+        "alpha": 0.05,
+        "power": 0.8
+      },
+      "exp_id2_it5": {
+        "n_settings": 24,
+        "min_detectable_d": 0.5718711879417241,
+        "alpha": 0.05,
+        "power": 0.8
+      }
+    }
+  },
+  "metrics_agg": {
+    "grand_friedman_p": 3.497164582180173e-07,
+    "rct_hierarchy_accuracy": 0.5303030303030303,
+    "empirical_jacobian_pearson_r": 0.6256609831070056,
+    "dtaci_vs_aci_cohens_d": -0.08488150356289774,
+    "phase_transition_detection_rate": 0.2,
+    "kendalls_tau_single_vs_combined": 0.0,
+    "framework_utility_score": 4
+  },
+  "datasets": [
+    {
+      "dataset": "capstone_evaluation",
+      "examples": [
+        {
+          "input": "Grand Friedman chi-square test across all experimental conditions (rows=settings, columns=methods, values=mean ECE)",
+          "output": "Friedman chi-square=35.6000, p=0.000000, n_settings=24, n_methods=5. SIGNIFICANT: Method differences exist.",
+          "eval_grand_friedman_p": 3.497164582180173e-07,
+          "eval_friedman_statistic": 35.599999999999966,
+          "metadata_n_settings": 24,
+          "metadata_n_methods": 5,
+          "metadata_mean_ranks": "{\"ensemble_disagreement\": 3.6666666666666665, \"conformal_aci\": 3.6666666666666665, \"platt_scaling\": 1.75, \"bootstrap_calibration\": 2.1666666666666665, \"dtaci\": 3.75}"
+        },
+        {
+          "input": "Recalibration Contraction Theorem hierarchy accuracy: fraction of settings matching predicted method ordering (Platt \u2264 Conformal \u2264 Bootstrap \u2264 Ensemble)",
+          "output": "RCT hierarchy accuracy = 0.5303 (35/66 settings match). Predictive.",
+          "eval_rct_hierarchy_accuracy": 0.5303030303030303,
+          "metadata_n_match": 35,
+          "metadata_n_total": 66
+        },
+        {
+          "input": "Pearson correlation between empirical MAF (EMA ratio estimator) and Jacobian-based spectral MAF across all method\u00d7setting pairs",
+          "output": "Pearson r = 0.6257 (p=0.000000), Spearman rho = 0.0135 (p=0.848633), n=405 pairs. Monitorability not fully supported (r<0.8).",
+          "eval_empirical_jacobian_pearson_r": 0.6256609831070056,
+          "metadata_spearman_rho": 0.013546334850150969,
+          "metadata_n_pairs": 405
+        },
+        {
+          "input": "Cohen's d effect size comparing DtACI and fixed-gamma ACI MAF distributions with Wilcoxon signed-rank test",
+          "output": "Cohen's d = -0.0849, Wilcoxon p = 0.831392, n_pairs = 24. DtACI mean ECE = 0.165138, ACI mean ECE = 0.164896. Effect size: negligible.",
+          "eval_dtaci_vs_aci_cohens_d": -0.08488150356289774,
+          "metadata_wilcoxon_p": 0.8313917154378989,
+          "metadata_n_pairs": 24
+        },
+        {
+          "input": "Phase transition detection rate: fraction of settings showing clear behavioral change at MAF\u22481 (bounded ECE for MAF<0.95, increasing ECE for MAF>1.05)",
+          "output": "Detection rate = 0.2000 (4/20 settings). MAF=1 threshold does not support spectral radius interpretation.",
+          "eval_phase_transition_detection_rate": 0.2,
+          "metadata_n_transition": 4,
+          "metadata_n_total": 20
+        },
+        {
+          "input": "Kendall's tau rank correlation between method rankings under single-mechanism (intervention only) vs combined-mechanism (intervention+selection_bias) feedback",
+          "output": "Kendall's tau = 0.0000 (p=1.000000), 95% CI = [-1.0000, 1.0000], n_methods = 4. Rankings not robust to feedback mechanism.",
+          "eval_kendalls_tau_single_vs_combined": 0.0,
+          "metadata_tau_p": 1.0,
+          "metadata_n_methods": 4
+        },
+        {
+          "input": "10-criterion traffic-light verdict table summarizing framework validation. Score = count of green verdicts (0-10).",
+          "output": "Framework utility score = 4/10 (4 green, 3 yellow, 3 red). Verdict: INSUFFICIENT evidence. [GREEN] Method differentiation (Friedman p<0.05) | [YELLOW] RCT ordering prediction (accuracy\u22650.75) | [YELLOW] MAF monitorability (|r|\u22650.8) | [RED] Phase transition at MAF\u22481 (rate\u22650.70) | [RED] DtACI improvement (|d|\u22650.5) | [RED] Ranking robustness across feedback (\u03c4\u22650.8) | [GREEN] Post-hoc significant pairs (\u22653) | [GREEN] Real-world generalization (median gap<2.0) | [YELLOW] Statistical power (min d<0.8 in \u22654 experiments) | [GREEN] Platt scaling best/near-best method",
+          "eval_framework_utility_score": 4,
+          "metadata_n_green": 4,
+          "metadata_n_yellow": 3,
+          "metadata_n_red": 3,
+          "metadata_criteria": "[{\"criterion\": \"Method differentiation (Friedman p<0.05)\", \"value\": 3.497164582180173e-07, \"verdict\": \"green\"}, {\"criterion\": \"RCT ordering prediction (accuracy\\u22650.75)\", \"value\": 0.5303030303030303, \"verdict\": \"yellow\"}, {\"criterion\": \"MAF monitorability (|r|\\u22650.8)\", \"value\": 0.6256609831070056, \"verdict\": \"yellow\"}, {\"criterion\": \"Phase transition at MAF\\u22481 (rate\\u22650.70)\", \"value\": 0.2, \"verdict\": \"red\"}, {\"criterion\": \"DtACI improvement (|d|\\u22650.5)\", \"value\": -0.08488150356289774, \"verdict\": \"red\"}, {\"criterion\": \"Ranking robustness across feedback (\\u03c4\\u22650.8)\", \"value\": 0.0, \"verdict\": \"red\"}, {\"criterion\": \"Post-hoc significant pairs (\\u22653)\", \"value\": 6, \"verdict\": \"green\"}, {\"criterion\": \"Real-world generalization (median gap<2.0)\", \"value\": 0.900962713771858, \"verdict\": \"green\"}, {\"criterion\": \"Statistical power (min d<0.8 in \\u22654 experiments)\", \"value\": 2, \"verdict\": \"yellow\"}, {\"criterion\": \"Platt scaling best/near-best method\", \"value\": 1.0000009671815522, \"verdict\": \"green\"}]"
+        },
+        {
+          "input": "Nemenyi post-hoc pairwise comparisons from Grand Friedman test",
+          "output": "Critical Difference (CD) = 1.2451, 6 significant pairs (p<0.05): ensemble_disagreement vs platt_scaling (rank_diff=1.917); ensemble_disagreement vs bootstrap_calibration (rank_diff=1.500); conformal_aci vs platt_scaling (rank_diff=1.917); conformal_aci vs bootstrap_calibration (rank_diff=1.500); platt_scaling vs dtaci (rank_diff=2.000); bootstrap_calibration vs dtaci (rank_diff=1.583).",
+          "eval_nemenyi_n_significant": 6,
+          "metadata_cd": 1.2450529622584734,
+          "metadata_significant_pairs": "[{\"method_1\": \"ensemble_disagreement\", \"method_2\": \"platt_scaling\", \"rank_diff\": 1.9166666666666665, \"cd\": 1.2450529622584734}, {\"method_1\": \"ensemble_disagreement\", \"method_2\": \"bootstrap_calibration\", \"rank_diff\": 1.5, \"cd\": 1.2450529622584734}, {\"method_1\": \"conformal_aci\", \"method_2\": \"platt_scaling\", \"rank_diff\": 1.9166666666666665, \"cd\": 1.2450529622584734}, {\"method_1\": \"conformal_aci\", \"method_2\": \"bootstrap_calibration\", \"rank_diff\": 1.5, \"cd\": 1.2450529622584734}, {\"method_1\": \"platt_scaling\", \"method_2\": \"dtaci\", \"rank_diff\": 2.0, \"cd\": 1.2450529622584734}, {\"method_1\": \"bootstrap_calibration\", \"method_2\": \"dtaci\", \"rank_diff\": 1.5833333333333335, \"cd\": 1.2450529622584734}]"
+        },
+        {
+          "input": "Per-method mean MAF \u00b1 95% CI aggregated across all experimental settings",
+          "output": "bootstrap_calibration: MAF_mean=1.0104, MAF_median=1.0000 [1.0018, 1.0253] (n=48) | conformal_aci: MAF_mean=5.0193, MAF_median=1.0000 [2.7959, 7.5094] (n=66) | dtaci: MAF_mean=1.0012, MAF_median=1.0000 [1.0002, 1.0024] (n=24) | ensemble_disagreement: MAF_mean=1.0024, MAF_median=1.0000 [1.0014, 1.0036] (n=66) | heteroscedastic_bootstrap: MAF_mean=1.0037, MAF_median=1.0037 [1.0015, 1.0058] (n=18) | platt_scaling: MAF_mean=1.0142, MAF_median=1.0000 [0.9899, 1.0508] (n=48) | quantile_regression: MAF_mean=1.0117, MAF_median=1.0098 [1.0079, 1.0162] (n=18) | uncalibrated: MAF_mean=1.0001, MAF_median=1.0000 [0.9997, 1.0007] (n=15) | uncalibrated_baseline: MAF_mean=1.0029, MAF_median=1.0000 [1.0014, 1.0047] (n=33)",
+          "eval_n_methods_evaluated": 9,
+          "metadata_per_method_maf": "{\"bootstrap_calibration\": {\"mean_maf\": 1.0104285025649038, \"median_maf\": 1.0000021582685714, \"ci_lower\": 1.0018197941756104, \"ci_upper\": 1.0252512782670404, \"n_settings\": 48}, \"conformal_aci\": {\"mean_maf\": 5.019305217597846, \"median_maf\": 1.0000061172356478, \"ci_lower\": 2.795939790364827, \"ci_upper\": 7.509411327783845, \"n_settings\": 66}, \"dtaci\": {\"mean_maf\": 1.0011669318264051, \"median_maf\": 1.0000005777445264, \"ci_lower\": 1.0001704909387008, \"ci_upper\": 1.0023549417941253, \"n_settings\": 24}, \"ensemble_disagreement\": {\"mean_maf\": 1.0024445293656565, \"median_maf\": 1.0000449000071772, \"ci_lower\": 1.0014325857486084, \"ci_upper\": 1.003559914213222, \"n_settings\": 66}, \"heteroscedastic_bootstrap\": {\"mean_maf\": 1.0036939717010362, \"median_maf\": 1.0037220642974778, \"ci_lower\": 1.0014502420173752, \"ci_upper\": 1.0058022080630056, \"n_settings\": 18}, \"platt_scaling\": {\"mean_maf\": 1.0142290776736307, \"median_maf\": 1.0000009671815522, \"ci_lower\": 0.9899125368998446, \"ci_upper\": 1.0507645605681064, \"n_settings\": 48}, \"quantile_regression\": {\"mean_maf\": 1.0117359992464086, \"median_maf\": 1.0098292369126085, \"ci_lower\": 1.0079110426318871, \"ci_upper\": 1.0162184288059224, \"n_settings\": 18}, \"uncalibrated\": {\"mean_maf\": 1.0001059849700904, \"median_maf\": 1.0000023883032987, \"ci_lower\": 0.9996967531797551, \"ci_upper\": 1.000688020484167, \"n_settings\": 15}, \"uncalibrated_baseline\": {\"mean_maf\": 1.0029007812634019, \"median_maf\": 1.0000030497762602, \"ci_lower\": 1.001449881593383, \"ci_upper\": 1.0046750413697894, \"n_settings\": 33}}"
+        },
+        {
+          "input": "Cohen's d between best and worst uncertainty method at each feedback strength level, split by synthetic vs real-world",
+          "output": "real_world_beta_0.1: d=0.025 (bootstrap_calibration vs platt_scaling) | real_world_beta_0.3: d=0.006 (bootstrap_calibration vs platt_scaling) | real_world_beta_0.5: d=0.882 (conformal_aci vs platt_scaling) | real_world_beta_0.6: d=0.002 (platt_scaling vs ensemble_disagreement) | real_world_beta_0.7: d=0.548 (ensemble_disagreement vs platt_scaling) | real_world_beta_0.9: d=0.450 (dtaci vs bootstrap_calibration) | synthetic_beta_0.1: d=0.731 (heteroscedastic_bootstrap vs conformal_aci) | synthetic_beta_0.3: d=1.827 (heteroscedastic_bootstrap vs platt_scaling) | synthetic_beta_0.6: d=1.548 (heteroscedastic_bootstrap vs platt_scaling)",
+          "eval_n_beta_levels": 9,
+          "metadata_cohens_d_per_beta": "{\"real_world_beta_0.1\": {\"cohens_d\": 0.025315574267334398, \"best_method\": \"platt_scaling\", \"worst_method\": \"bootstrap_calibration\", \"best_mean_ece\": 0.20258114654739537, \"worst_mean_ece\": 0.2085285315350999}, \"real_world_beta_0.3\": {\"cohens_d\": 0.005853839496152915, \"best_method\": \"platt_scaling\", \"worst_method\": \"bootstrap_calibration\", \"best_mean_ece\": 0.24117923457833948, \"worst_mean_ece\": 0.24284105217901153}, \"real_world_beta_0.5\": {\"cohens_d\": 0.8818336487990673, \"best_method\": \"platt_scaling\", \"worst_method\": \"conformal_aci\", \"best_mean_ece\": 0.05135, \"worst_mean_ece\": 0.153775}, \"real_world_beta_0.6\": {\"cohens_d\": 0.00243668120362559, \"best_method\": \"ensemble_disagreement\", \"worst_method\": \"platt_scaling\", \"best_mean_ece\": 0.2569773518467421, \"worst_mean_ece\": 0.2577216010703838}, \"real_world_beta_0.7\": {\"cohens_d\": 0.5477208656031202, \"best_method\": \"platt_scaling\", \"worst_method\": \"ensemble_disagreement\", \"best_mean_ece\": 0.09736249999999999, \"worst_mean_ece\": 0.1708625}, \"real_world_beta_0.9\": {\"cohens_d\": 0.4503176337562703, \"best_method\": \"bootstrap_calibration\", \"worst_method\": \"dtaci\", \"best_mean_ece\": 0.1139, \"worst_mean_ece\": 0.17607499999999998}, \"synthetic_beta_0.1\": {\"cohens_d\": 0.7312970986920474, \"best_method\": \"conformal_aci\", \"worst_method\": \"heteroscedastic_bootstrap\", \"best_mean_ece\": 0.22262440778405632, \"worst_mean_ece\": 0.3146818181818181}, \"synthetic_beta_0.3\": {\"cohens_d\": 1.82711152896397, \"best_method\": \"platt_scaling\", \"worst_method\": \"heteroscedastic_bootstrap\", \"best_mean_ece\": 0.19148963657737128, \"worst_mean_ece\": 0.35977272727272736}, \"synthetic_beta_0.6\": {\"cohens_d\": 1.548020789073477, \"best_method\": \"platt_scaling\", \"worst_method\": \"heteroscedastic_bootstrap\", \"best_mean_ece\": 0.24669593186925737, \"worst_mean_ece\": 0.39722727272727265}}"
+        },
+        {
+          "input": "Synthetic-to-real ECE gap ratio per method at matched beta levels, with Spearman correlation testing convergence hypothesis",
+          "output": "bootstrap_calibration: ratios={'0.1': 0.8921647430813364, '0.3': 1.2387800436210383, '0.6': 1.0330998008276957}, Spearman(gap_vs_beta)=0.500 | conformal_aci: ratios={'0.1': 0.9219950413079612, '0.3': 0.9097606844623796, '0.6': 0.8834402485727775}, Spearman(gap_vs_beta)=-1.000 | ensemble_disagreement: ratios={'0.1': 0.6869023304454521, '0.3': 0.6910949064569653, '0.6': 0.6615129015461507}, Spearman(gap_vs_beta)=-0.500 | platt_scaling: ratios={'0.1': 0.888633388539999, '0.3': 1.2594897504068903, '0.6': 1.044693356382422}, Spearman(gap_vs_beta)=0.500",
+          "eval_n_methods_with_gap": 4,
+          "metadata_gap_ratios": "{\"bootstrap_calibration\": {\"beta_gap_ratios\": {\"0.1\": 0.8921647430813364, \"0.3\": 1.2387800436210383, \"0.6\": 1.0330998008276957}, \"spearman_rho_gap_vs_beta\": 0.5, \"spearman_p\": 0.6666666666666667}, \"conformal_aci\": {\"beta_gap_ratios\": {\"0.1\": 0.9219950413079612, \"0.3\": 0.9097606844623796, \"0.6\": 0.8834402485727775}, \"spearman_rho_gap_vs_beta\": -1.0, \"spearman_p\": 0.0}, \"ensemble_disagreement\": {\"beta_gap_ratios\": {\"0.1\": 0.6869023304454521, \"0.3\": 0.6910949064569653, \"0.6\": 0.6615129015461507}, \"spearman_rho_gap_vs_beta\": -0.5, \"spearman_p\": 0.6666666666666667}, \"platt_scaling\": {\"beta_gap_ratios\": {\"0.1\": 0.888633388539999, \"0.3\": 1.2594897504068903, \"0.6\": 1.044693356382422}, \"spearman_rho_gap_vs_beta\": 0.5, \"spearman_p\": 0.6666666666666667}}"
+        },
+        {
+          "input": "Statistical power analysis: minimum detectable Cohen's d at alpha=0.05, power=0.80 for each experiment given actual sample sizes",
+          "output": "exp_id1_it2: n=3, min_d=1.617 | exp_id1_it4: n=6, min_d=1.144 | exp_id2_it2: n=3, min_d=1.617 | exp_id2_it4: n=30, min_d=0.511 | exp_id2_it5: n=24, min_d=0.572",
+          "eval_n_experiments": 5,
+          "metadata_power_analysis": "{\"exp_id1_it2\": {\"n_settings\": 3, \"min_detectable_d\": 1.6174959798351989, \"alpha\": 0.05, \"power\": 0.8}, \"exp_id1_it4\": {\"n_settings\": 6, \"min_detectable_d\": 1.1437423758834482, \"alpha\": 0.05, \"power\": 0.8}, \"exp_id2_it2\": {\"n_settings\": 3, \"min_detectable_d\": 1.6174959798351989, \"alpha\": 0.05, \"power\": 0.8}, \"exp_id2_it4\": {\"n_settings\": 30, \"min_detectable_d\": 0.5114971402445012, \"alpha\": 0.05, \"power\": 0.8}, \"exp_id2_it5\": {\"n_settings\": 24, \"min_detectable_d\": 0.5718711879417241, \"alpha\": 0.05, \"power\": 0.8}}"
+        }
+      ]
+    }
+  ]
+}

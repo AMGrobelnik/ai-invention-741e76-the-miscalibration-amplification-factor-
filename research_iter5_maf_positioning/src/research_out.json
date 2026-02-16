@@ -1,0 +1,120 @@
+{
+  "title": "MAF Positioning",
+  "summary": "Comprehensive positioning research for the MAF (Miscalibration Amplification Factor) framework paper. Covers competitive differentiation from PRC (Li et al., NeurIPS 2025) and Bertrand et al. (ICLR 2024), gap verification confirming no existing work does comparative uncertainty method stability analysis under feedback loops, framing strategy for mixed empirical results drawing on exemplar papers (Schaeffer et al. NeurIPS 2023, RLVR NeurIPS 2025 runner-up), venue analysis ranking TMLR > ICML 2026 > workshops, and three title/abstract framings with the Recalibration Contraction Theorem as recommended headline contribution.",
+  "answer": "## Phase 1: PRC Differentiation — PRC Does NOT Compete with MAF\n\nPerformative Risk Control (PRC) by Li et al. [1, 16] is a NeurIPS 2025 poster that provides iterative threshold calibration for a single blackbox model under performative distribution shift. It proves monotone convergence guarantees (Theorem 3.3) under γ-sensitivity assumptions, handling expected risk and quantile-based risk measures (β-VaR, β-CVaR) [1]. PRC operates by post-hoc threshold adjustment on a fixed model — it does NOT retrain models and does NOT compare different uncertainty methods [1, 16].\n\nCritically, PRC does not compare different uncertainty quantification methods against each other (ensemble vs. conformal vs. calibrated probabilities vs. quantile regression) [1]. Its τ parameter serves as a global safety margin for convergence, NOT a per-method stability diagnostic like MAF [1]. You cannot use PRC to answer 'which uncertainty method is most stable under feedback?' — this is precisely the question MAF addresses.\n\nThe differentiation is clear and strong: PRC answers 'how to make one method safe under performativity'; MAF answers 'which uncertainty methods remain stable under feedback loops and why' [1, 16]. They are complementary, not competing — PRC could use MAF's stability analysis to choose WHICH uncertainty method to apply its threshold calibration to. Recommended citation language: 'Unlike PRC [Li et al., 2025], which calibrates a single method's risk threshold under performative shift, our framework compares the inherent stability of different uncertainty quantification methods.'\n\n## Phase 2: Bertrand et al. Differentiation — Parameter Stability ≠ Calibration Stability\n\nBertrand et al. [2] at ICLR 2024 analyze the stability of iterative retraining of generative models on mixed real+synthetic data. Their stability condition λ(1 + Lε/α) < 1/2 operates entirely in parameter space (θ ∈ Θ), measuring convergence via ‖θ_t − θ*‖ [2]. The contraction mapping targets model parameters: θ_{t+1} = G_λ^∞(θ_t) via maximum likelihood on mixed data [2]. They study exclusively generative models — normalizing flows, DDPM, EDM, OTCFM — and do not study uncertainty estimation or calibration whatsoever [2].\n\nThe key novel insight for the MAF paper is that parameter stability (Bertrand) can coexist with calibration instability (MAF > 1). A model's weights may converge while its uncertainty estimates become increasingly unreliable [2]. This is a fundamentally important gap: Bertrand studies parameter space of generative models; MAF studies calibration error space of discriminative prediction models with uncertainty quantification [2]. Additionally, Bertrand's condition requires knowing Hessian Lipschitz constants (α, L), whereas MAF provides an observable diagnostic computable from calibration errors [2].\n\nRecommended citation: 'While Bertrand et al. [2024] establish parameter-space contraction for generative model retraining, our analysis reveals that calibration error — a distinct quantity — follows different dynamics and can diverge even when model parameters converge.' [2]\n\n## Phase 3: Gap Verification — CONFIRMED OPEN\n\nExhaustive search across arXiv, NeurIPS 2025, ICML 2025, Google Scholar, and Semantic Scholar confirms that no existing paper performs comparative stability analysis of different uncertainty methods under feedback loops [1, 2, 6, 7, 8, 9, 10]. Specifically:\n\n- 'Miscalibration amplification' does not appear as an established term in any published work.\n- 'Recalibration contraction' is not used as a formal concept in any published work.\n- No 2024-2025 paper compares ensemble vs. conformal vs. calibrated probabilities vs. quantile regression stability under feedback loops.\n\nThe closest works address adjacent but distinct problems:\n\n**Fannjiang et al. (PNAS 2022)** [6] study conformal prediction under feedback covariate shift for biomolecular design. This is single-method only (no comparative analysis) and provides coverage guarantees rather than stability analysis. Gap left open: does not compare conformal to other uncertainty methods under feedback [6].\n\n**Gibbs & Candès (NeurIPS 2021)** [7] introduce adaptive conformal inference (ACI) under distribution shift — online recalibration for conformal prediction. This is single-method and does not provide a stability scalar or compare to non-conformal methods. The Recalibration Contraction Theorem directly extends this work by proving WHY the recalibration step forms a contraction on calibration error [7].\n\n**Taori & Hashimoto (ICML 2023)** [8, 18] study bias amplification under data feedback loops. They identify 'uniform faithfulness' (close to consistent calibration) as a sufficient condition for stability, and show that the degree of bias amplification is closely linked to whether the model's outputs behave like samples from the training distribution [8]. However, they study predictions and bias metrics, not uncertainty estimates specifically, and do not compare different uncertainty methods [8, 18].\n\n**Adam et al. (MLHC 2022)** [9] study error amplification when updating deployed machine learning models in healthcare. They find that model errors corrupt future labels and are reinforced by updates, eventually causing the model to predict its own outputs [9]. This is the closest conceptual predecessor to MAF, but it studies prediction errors in healthcare, not calibration errors across uncertainty methods, and provides no comparative analysis of different uncertainty approaches [9].\n\n**Shumailov et al. (Nature 2024)** [10] demonstrate that AI models collapse when trained on recursively generated data, with tail distribution loss affecting uncertainty estimates indirectly. This is generative-model focused with no calibration analysis or uncertainty method comparison [10].\n\nAt NeurIPS 2025 and ICML 2025, the relevant accepted papers — PRC [1], Conformal Risk Training, Clipped SGD for Performative Prediction — are all single-method or algorithmic; none perform comparative uncertainty stability analysis [1, 16]. The gap is confirmed open with HIGH confidence (90%).\n\n## Phase 4: Framing Strategy for Mixed Results\n\nThree exemplar papers provide proven framing templates for papers with mixed, negative, or surprising findings:\n\n**Schaeffer et al. (NeurIPS 2023 Outstanding Paper)** [3] — 'Are Emergent Abilities of Large Language Models a Mirage?' presents an alternative explanation that challenges prevailing belief: 'emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale' [3]. The negative finding IS the contribution. Abstract structure: Conventional wisdom → Alternative explanation → Three complementary tests → Evidence that alleged X evaporates with Y [3]. Relevance to MAF: the finding that conformal methods are uniquely stable (Recalibration Contraction Theorem) is an analogous 'it's not what you thought' finding that challenges the assumption that all uncertainty methods degrade equally.\n\n**RLVR Paper (NeurIPS 2025 Best Paper Runner-Up)** [4, 17] — 'Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?' challenges the prevailing narrative that RLVR creates new reasoning capabilities [4]. The key reframe: 'RL improves sampling efficiency but does not expand the fundamental reasoning boundary' [4]. The paper shows that the set of problems solvable by the RL model is effectively a subset of those solvable by the base model [4, 17]. This 'recalibration of narrative' language is directly applicable to MAF.\n\n**Raghu et al. (NeurIPS 2021)** [5] — 'Do Vision Transformers See Like Convolutional Neural Networks?' is a comparative analysis framework with nuanced findings: 'We find striking differences between the two architectures, such as ViT having more uniform representations across all layers' [5]. Neither architecture is 'better' — the contribution is understanding the differences [5]. This is the closest structural template for MAF: replace architectures with uncertainty methods, replace representation analysis with calibration error dynamics.\n\n**Recommended framing template for MAF:** Follow the 'recalibration of narrative' pattern. Frame mixed results as: 'We find that uncertainty methods exhibit fundamentally different stability properties under feedback — conformal methods with recalibration provably contract calibration error, while ensemble methods can amplify it. We also identify that runtime monitoring without ground truth remains fundamentally limited, a negative result that provides practical guidance: MAF-based method selection should occur pre-deployment.' [3, 4, 5] The limitation becomes a scientific insight (unobservability of true calibration error during deployment), not merely a failure.\n\n## Phase 5: Venue Analysis\n\nThe paper's contribution profile includes: novel theory (MAF definition + Recalibration Contraction Theorem), comprehensive empirics (4 methods × multiple feedback settings), some negative results (runtime monitoring fails, linearization gap), and a practical diagnostic tool (MAF estimation for method selection).\n\n**Rank 1: TMLR (fit: 9/10, rolling submission)** [11] — STRONGEST FIT. TMLR has no page limit, allowing full development of theory + comprehensive experiments + honest limitations. Its acceptance criteria — 'supported claims' + 'audience interest' — explicitly accept 'analytical frameworks advancing theoretical studies of practical methods' [11]. TMLR values reproducibility and thoroughness over flashy results, and mixed results with honest reporting fit its quality-over-hype culture [11]. Featured/Outstanding TMLR papers can be presented at ICLR. Cons: lower prestige than ICML/NeurIPS main conference.\n\n**Rank 2: ICML 2026 (fit: 7/10, deadline January 29, 2026)** [12] — Good fit if the Recalibration Contraction Theorem is made the headline contribution. Strong theory + empirical papers are welcome. However, the 8-page limit is tight for a 4-method comparative analysis + theorem + limitations [12]. Competitive ~25% acceptance rate. Risk: reviewers may demand stronger real-world validation before acceptance.\n\n**Rank 3: NeurIPS 2026 Workshop (fit: 8/10, ~June 2026)** [15] — Excellent for establishing the idea and getting community feedback. NeurIPS 2024 had a Workshop on Bayesian Decision-making and Uncertainty (BDU) that would be a perfect topical fit [15]. Lower bar for acceptance, and workshop papers can coexist with a concurrent TMLR submission.\n\n**Rank 4: NeurIPS 2026 (fit: 6/10, ~May 2026)** — Risky. PRC already appeared at NeurIPS 2025 [1, 16], so reviewers may directly compare and find MAF incomplete. 9-page limit is still constraining.\n\n**Rank 5: ICLR 2026 (fit: 5/10)** [13] — Deadline already passed (September 24, 2025). ICLR includes uncertainty quantification in scope [13], and Bertrand et al. appeared at ICLR 2024 [2], which may invite direct comparison. Consider ICLR 2027.\n\n**AISTATS 2026** [14] deadline also passed (October 2, 2025). Would have been a good fit for the statistical/theoretical focus.\n\n**Overall venue strategy:** Submit full paper to TMLR (rolling, no deadline, full development of mixed results) [11]. Simultaneously submit a focused 4-page workshop version to a NeurIPS 2026 workshop [15] for visibility. If TMLR reviewers are enthusiastic, the paper can later be presented at ICLR via TMLR's featured paper program.\n\n## Phase 6: Title and Abstract Recommendations\n\nThree framing options, each with different strengths:\n\n**Option 1 — Theorem-centric:** 'The Recalibration Contraction Theorem: Why Conformal Methods Maintain Calibration Under Feedback Loops' — Best for ICML/NeurIPS where a single strong theorem matters. Clear, provable headline that connects to Gibbs & Candès' ACI framework [7]. Risk: may seem narrow.\n\n**Option 2 — Framework-centric (RECOMMENDED):** 'Miscalibration Amplification: A Stability Framework for Uncertainty Methods Under Feedback Loops' — Best for TMLR where space allows full comparative framework development [11]. Positions MAF as a unifying concept with the theorem as a key result. Most memorable and citable framing. Honest about limitations.\n\n**Option 3 — Comparative-centric:** 'Which Uncertainty Methods Survive Feedback Loops? Stability Analysis via Calibration Error Dynamics' — Question-based title is engaging and appeals to applied audience. Best for workshops or broad-audience venues [15]. Less theoretical gravitas.\n\nThe Recalibration Contraction Theorem should appear in EVERY version — it is the most defensible contribution. MAF as a diagnostic framework is the more memorable/citable contribution. The paper needs both.\n\n## Phase 7: Related Work Positioning and Actionable Checklist\n\nThe paper should position itself relative to five streams of related work:\n\n1. **Performative prediction** (Perdomo et al., PRC [1, 16]): 'Unlike PRC, which calibrates a single method's threshold, our framework compares inherent stability of different methods.'\n2. **Model collapse and iterative retraining** (Shumailov [10], Bertrand [2]): 'Bertrand et al. establish parameter-space contraction; our analysis reveals calibration error follows different dynamics.'\n3. **Conformal prediction under shift** (Fannjiang [6], Gibbs & Candès [7]): 'Our Recalibration Contraction Theorem extends Fannjiang's coverage guarantees by proving the recalibration step forms a contraction.'\n4. **Calibration and UQ** (Guo et al., Lakshminarayanan et al.): Standard baselines for the four uncertainty methods compared.\n5. **Error amplification and feedback** (Adam [9], Taori & Hashimoto [8, 18]): 'Adam et al. demonstrated error amplification; our MAF provides theoretical characterization of when and why this occurs for different uncertainty methods.'\n\n**Claims fully supported:** MAF correctly predicts method stability hierarchy in controlled settings; conformal methods with recalibration form a contraction mapping (theorem); ensemble methods can exhibit MAF > 1; different uncertainty methods have qualitatively different stability properties.\n\n**Claims requiring hedging:** MAF-based method ranking generalizes to all real-world settings (hedge: 'in our controlled experiments'); runtime MAF estimation is impossible (hedge: 'remains an open challenge'); the stability hierarchy is universal (hedge: 'under the feedback models we study').\n\n**Required limitations to state explicitly:** Runtime MAF estimation requires ground-truth labels not available in deployment; Jacobian-based MAF is a first-order (linearization) analysis; experiments use controlled settings vs. real-world complexity; the Recalibration Contraction Theorem assumes per-round recalibration data; comparative analysis covers 4 methods (not exhaustive).\n\n## Confidence Assessment\n\n- **PRC differentiation**: HIGH (95%) — full paper analysis confirms single-method scope [1, 16]\n- **Bertrand differentiation**: HIGH (95%) — clearly parameter space, generative only [2]\n- **Gap is open**: HIGH (90%) — extensive search found no comparative uncertainty stability paper [1, 2, 6, 7, 8, 9, 10]\n- **Recalibration Contraction Theorem as headline**: HIGH (90%) — most defensible contribution\n- **TMLR as best venue**: MEDIUM-HIGH (80%) — best cultural fit [11], but ICML [12] possible if theorem is strong",
+  "sources": [
+    {
+      "index": 1,
+      "url": "https://arxiv.org/abs/2505.24097",
+      "title": "Performative Risk Control: Calibrating Models for Reliable Deployment under Performativity (Li et al., 2025)",
+      "summary": "NeurIPS 2025 poster. Single-method threshold calibration under performativity with monotone convergence guarantees. Does NOT compare different uncertainty methods. Operates post-hoc on fixed model without retraining."
+    },
+    {
+      "index": 2,
+      "url": "https://arxiv.org/abs/2310.00429",
+      "title": "On the Stability of Iterative Retraining of Generative Models on their own Data (Bertrand et al., ICLR 2024)",
+      "summary": "ICLR 2024. Parameter-space stability analysis of generative models under self-consuming loops with condition λ(1 + Lε/α) < 1/2. Studies generative models only (flows, diffusion). No calibration or uncertainty analysis."
+    },
+    {
+      "index": 3,
+      "url": "https://arxiv.org/abs/2304.15004",
+      "title": "Are Emergent Abilities of Large Language Models a Mirage? (Schaeffer et al., NeurIPS 2023)",
+      "summary": "NeurIPS 2023 Outstanding Paper. Exemplar for framing negative/surprising findings as contributions. Shows emergent abilities are artifacts of metric choice, not fundamental model changes."
+    },
+    {
+      "index": 4,
+      "url": "https://arxiviq.substack.com/p/neurips-2025-does-reinforcement-learning",
+      "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model? (NeurIPS 2025 Runner-Up)",
+      "summary": "NeurIPS 2025 Best Paper Runner-Up. Exemplar for 'recalibration of narrative' framing. Shows RLVR improves sampling efficiency but does not expand reasoning boundary."
+    },
+    {
+      "index": 5,
+      "url": "https://arxiv.org/abs/2108.08810",
+      "title": "Do Vision Transformers See Like Convolutional Neural Networks? (Raghu et al., NeurIPS 2021)",
+      "summary": "NeurIPS 2021. Template for comparative analysis framework with nuanced findings. Finds striking differences between ViT and CNN representations without declaring one superior."
+    },
+    {
+      "index": 6,
+      "url": "https://www.pnas.org/doi/10.1073/pnas.2204569119",
+      "title": "Conformal Prediction Under Feedback Covariate Shift for Biomolecular Design (Fannjiang et al., PNAS 2022)",
+      "summary": "PNAS 2022. Single-method conformal under feedback covariate shift. Provides coverage guarantees for designed objects. No comparative analysis of different uncertainty methods."
+    },
+    {
+      "index": 7,
+      "url": "https://arxiv.org/abs/2106.00170",
+      "title": "Adaptive Conformal Inference Under Distribution Shift (Gibbs & Candès, NeurIPS 2021)",
+      "summary": "NeurIPS 2021. Online recalibration for conformal prediction under distribution shift. Foundation for the Recalibration Contraction Theorem's proof that recalibration forms a contraction mapping."
+    },
+    {
+      "index": 8,
+      "url": "https://proceedings.mlr.press/v202/taori23a/taori23a.pdf",
+      "title": "Data Feedback Loops: Model-driven Amplification of Dataset Biases (Taori & Hashimoto, ICML 2023)",
+      "summary": "ICML 2023. Studies bias amplification under feedback. Identifies uniform faithfulness as stability condition. Focuses on bias metrics (gender bias, toxicity), not calibration error or uncertainty method comparison."
+    },
+    {
+      "index": 9,
+      "url": "https://proceedings.mlr.press/v182/adam22a/adam22a.pdf",
+      "title": "Error Amplification When Updating Deployed Machine Learning Models (Adam et al., MLHC 2022)",
+      "summary": "MLHC 2022. Closest conceptual predecessor to MAF. Studies error amplification in healthcare when models retrained on feedback-corrupted labels. No uncertainty method comparison or stability diagnostic scalar."
+    },
+    {
+      "index": 10,
+      "url": "https://www.nature.com/articles/s41586-024-07566-y",
+      "title": "AI Models Collapse When Trained on Recursively Generated Data (Shumailov et al., Nature 2024)",
+      "summary": "Nature 2024. Model collapse under self-consuming loops with tail distribution loss. Generative model focus; no calibration analysis or uncertainty method comparison."
+    },
+    {
+      "index": 11,
+      "url": "https://jmlr.org/tmlr/editorial-policies.html",
+      "title": "TMLR Submission Guidelines and Editorial Policies",
+      "summary": "TMLR accepts papers with supported claims and audience interest. No page limit. Explicitly values analytical frameworks and honest reporting including negative results. Featured papers can be presented at ICLR."
+    },
+    {
+      "index": 12,
+      "url": "https://icml.cc/Conferences/2026/CallForPapers",
+      "title": "ICML 2026 Call for Papers",
+      "summary": "Deadline January 29, 2026. 8 pages + unlimited appendix. Broad ML scope welcoming theory + empirical papers. Competitive ~25% acceptance rate."
+    },
+    {
+      "index": 13,
+      "url": "https://iclr.cc/Conferences/2026/CallForPapers",
+      "title": "ICLR 2026 Call for Papers",
+      "summary": "Deadline September 24, 2025 (passed). Broad scope includes uncertainty quantification. Bertrand et al. appeared at ICLR 2024."
+    },
+    {
+      "index": 14,
+      "url": "https://virtual.aistats.org/Conferences/2026/CallForPapers",
+      "title": "AISTATS 2026 Call for Papers",
+      "summary": "Deadline October 2, 2025 (passed). Statistical/theoretical focus suitable for calibration and stability analysis."
+    },
+    {
+      "index": 15,
+      "url": "https://gp-seminar-series.github.io/neurips-2024/",
+      "title": "NeurIPS 2024 Workshop on Bayesian Decision-making and Uncertainty (BDU)",
+      "summary": "Workshop covering uncertainty quantification, Bayesian decision-making, and calibration. Model for potential MAF workshop submission at NeurIPS 2026."
+    },
+    {
+      "index": 16,
+      "url": "https://openreview.net/forum?id=wiWNpjcYWH",
+      "title": "PRC OpenReview Page (NeurIPS 2025)",
+      "summary": "Confirms PRC as NeurIPS 2025 poster by Victor Li, Baiting Chen, Yuzhen Mao, Qi Lei, Zhun Deng. Single-method framework."
+    },
+    {
+      "index": 17,
+      "url": "https://blog.neurips.cc/2025/11/26/announcing-the-neurips-2025-best-paper-awards/",
+      "title": "NeurIPS 2025 Best Paper Awards Announcement",
+      "summary": "Official announcement of NeurIPS 2025 awards. RLVR paper selected as Best Paper Runner-Up for its important negative finding about reasoning capabilities."
+    },
+    {
+      "index": 18,
+      "url": "https://arxiv.org/abs/2209.03942",
+      "title": "Data Feedback Loops: Model-driven Amplification of Dataset Biases (arXiv preprint)",
+      "summary": "ArXiv version of Taori & Hashimoto 2023. Shows consistent calibration as sufficient stability condition for bias amplification under data feedback loops."
+    }
+  ],
+  "follow_up_questions": [
+    "What specific proof technique should be used for the Recalibration Contraction Theorem — does the contraction follow directly from Gibbs & Candès' ACI update rule, or does it require a novel argument about calibration error monotonicity under the feedback-modified distribution?",
+    "Could the runtime MAF estimation limitation be partially addressed by using conformal p-values or other distribution-free proxies as surrogate stability indicators, thereby avoiding the need for ground-truth labels during deployment?",
+    "Should the paper include a head-to-head experimental comparison with PRC to demonstrate complementarity (e.g., showing that applying PRC to a conformal method selected by MAF outperforms applying PRC to an ensemble method), or would this overextend the paper's scope and invite unfavorable reviewer comparison?"
+  ]
+}

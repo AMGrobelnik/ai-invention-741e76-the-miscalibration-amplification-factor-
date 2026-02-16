@@ -1,0 +1,1438 @@
+2026-02-16 00:33:30.698 | INFO     | method:load_datasets:108 - Dataset cls_fb_0.1: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.1
+2026-02-16 00:33:30.708 | INFO     | method:load_datasets:108 - Dataset cls_fb_0.3: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.3
+2026-02-16 00:33:30.718 | INFO     | method:load_datasets:108 - Dataset cls_fb_0.6: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.6
+2026-02-16 00:33:30.719 | INFO     | method:run_feedback_loop:709 - Round 0/3 | fb_strength=0.1 | labels_flipped_train=0
+2026-02-16 00:33:34.862 | DEBUG    | method:run_feedback_loop:820 -   Round 0 took 4.1s
+2026-02-16 00:33:34.862 | INFO     | method:run_feedback_loop:709 - Round 1/3 | fb_strength=0.1 | labels_flipped_train=47
+2026-02-16 00:33:39.769 | DEBUG    | method:run_feedback_loop:820 -   Round 1 took 4.9s
+2026-02-16 00:33:39.770 | INFO     | method:run_feedback_loop:709 - Round 2/3 | fb_strength=0.1 | labels_flipped_train=105
+2026-02-16 00:33:45.424 | DEBUG    | method:run_feedback_loop:820 -   Round 2 took 5.7s
+2026-02-16 00:33:56.017 | INFO     | __main__:main:1104 - ============================================================
+2026-02-16 00:33:56.017 | INFO     | __main__:main:1105 - MAF Classification Experiment: Feedback Loop Calibration Stability
+2026-02-16 00:33:56.017 | INFO     | __main__:main:1106 - ============================================================
+2026-02-16 00:33:56.017 | INFO     | __main__:main:1114 - Using full data: /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_data_out.json
+2026-02-16 00:33:56.047 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.1: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.1
+2026-02-16 00:33:56.056 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.3: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.3
+2026-02-16 00:33:56.066 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.6: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.6
+2026-02-16 00:33:56.067 | INFO     | __main__:main:1124 - Loaded 3 datasets
+2026-02-16 00:33:56.067 | INFO     | __main__:main:1132 - 
+========================================
+2026-02-16 00:33:56.067 | INFO     | __main__:main:1133 - Processing dataset: cls_fb_0.1 (fb_strength=0.1)
+2026-02-16 00:33:56.067 | INFO     | __main__:main:1134 - ========================================
+2026-02-16 00:33:56.067 | INFO     | __main__:run_feedback_loop:709 - Round 0/50 | fb_strength=0.1 | labels_flipped_train=0
+2026-02-16 00:34:00.693 | DEBUG    | __main__:run_feedback_loop:820 -   Round 0 took 4.6s
+2026-02-16 00:34:00.694 | INFO     | __main__:run_feedback_loop:709 - Round 1/50 | fb_strength=0.1 | labels_flipped_train=47
+2026-02-16 00:34:05.053 | DEBUG    | __main__:run_feedback_loop:820 -   Round 1 took 4.4s
+2026-02-16 00:34:05.053 | INFO     | __main__:run_feedback_loop:709 - Round 2/50 | fb_strength=0.1 | labels_flipped_train=105
+2026-02-16 00:34:09.501 | DEBUG    | __main__:run_feedback_loop:820 -   Round 2 took 4.4s
+2026-02-16 00:34:09.501 | INFO     | __main__:run_feedback_loop:709 - Round 3/50 | fb_strength=0.1 | labels_flipped_train=150
+2026-02-16 00:34:13.742 | DEBUG    | __main__:run_feedback_loop:820 -   Round 3 took 4.2s
+2026-02-16 00:34:13.743 | INFO     | __main__:run_feedback_loop:709 - Round 4/50 | fb_strength=0.1 | labels_flipped_train=185
+2026-02-16 00:34:18.422 | DEBUG    | __main__:run_feedback_loop:820 -   Round 4 took 4.7s
+2026-02-16 00:34:18.422 | INFO     | __main__:run_feedback_loop:709 - Round 5/50 | fb_strength=0.1 | labels_flipped_train=229
+2026-02-16 00:34:23.986 | INFO     | __main__:run_feedback_loop:777 -   Computing Jacobian MAF at round 5...
+2026-02-16 00:34:38.917 | INFO     | __main__:run_feedback_loop:792 -     ensemble_disagreement: Jacobian MAF = 1.0131
+2026-02-16 00:34:55.099 | INFO     | __main__:run_feedback_loop:792 -     conformal_aci: Jacobian MAF = 1.0131
+2026-02-16 00:35:11.320 | INFO     | __main__:run_feedback_loop:792 -     platt_scaling: Jacobian MAF = 1.0131
+2026-02-16 00:35:28.001 | INFO     | __main__:run_feedback_loop:792 -     bootstrap_calibration: Jacobian MAF = 1.0131
+2026-02-16 00:35:43.132 | INFO     | __main__:run_feedback_loop:792 -     uncalibrated_baseline: Jacobian MAF = 1.0131
+2026-02-16 00:35:43.132 | INFO     | __main__:run_feedback_loop:797 -   Jacobian computation took 79.1s
+2026-02-16 00:35:43.304 | DEBUG    | __main__:run_feedback_loop:820 -   Round 5 took 84.9s
+2026-02-16 00:35:43.304 | INFO     | __main__:run_feedback_loop:709 - Round 6/50 | fb_strength=0.1 | labels_flipped_train=267
+2026-02-16 00:35:47.817 | DEBUG    | __main__:run_feedback_loop:820 -   Round 6 took 4.5s
+2026-02-16 00:35:47.818 | INFO     | __main__:run_feedback_loop:709 - Round 7/50 | fb_strength=0.1 | labels_flipped_train=299
+2026-02-16 00:35:52.662 | DEBUG    | __main__:run_feedback_loop:820 -   Round 7 took 4.8s
+2026-02-16 00:35:52.662 | INFO     | __main__:run_feedback_loop:709 - Round 8/50 | fb_strength=0.1 | labels_flipped_train=327
+2026-02-16 00:35:57.235 | DEBUG    | __main__:run_feedback_loop:820 -   Round 8 took 4.6s
+2026-02-16 00:35:57.235 | INFO     | __main__:run_feedback_loop:709 - Round 9/50 | fb_strength=0.1 | labels_flipped_train=344
+2026-02-16 00:36:02.913 | DEBUG    | __main__:run_feedback_loop:820 -   Round 9 took 5.7s
+2026-02-16 00:36:02.913 | INFO     | __main__:run_feedback_loop:709 - Round 10/50 | fb_strength=0.1 | labels_flipped_train=358
+2026-02-16 00:36:07.658 | DEBUG    | __main__:run_feedback_loop:820 -   Round 10 took 4.7s
+2026-02-16 00:36:07.658 | INFO     | __main__:run_feedback_loop:709 - Round 11/50 | fb_strength=0.1 | labels_flipped_train=369
+2026-02-16 00:36:12.333 | DEBUG    | __main__:run_feedback_loop:820 -   Round 11 took 4.7s
+2026-02-16 00:36:12.334 | INFO     | __main__:run_feedback_loop:709 - Round 12/50 | fb_strength=0.1 | labels_flipped_train=383
+2026-02-16 00:36:16.796 | DEBUG    | __main__:run_feedback_loop:820 -   Round 12 took 4.5s
+2026-02-16 00:36:16.796 | INFO     | __main__:run_feedback_loop:709 - Round 13/50 | fb_strength=0.1 | labels_flipped_train=392
+2026-02-16 00:36:21.762 | DEBUG    | __main__:run_feedback_loop:820 -   Round 13 took 5.0s
+2026-02-16 00:36:21.762 | INFO     | __main__:run_feedback_loop:709 - Round 14/50 | fb_strength=0.1 | labels_flipped_train=402
+2026-02-16 00:36:26.783 | DEBUG    | __main__:run_feedback_loop:820 -   Round 14 took 5.0s
+2026-02-16 00:36:26.783 | INFO     | __main__:run_feedback_loop:709 - Round 15/50 | fb_strength=0.1 | labels_flipped_train=409
+2026-02-16 00:36:32.058 | INFO     | __main__:run_feedback_loop:777 -   Computing Jacobian MAF at round 15...
+2026-02-16 00:36:48.511 | INFO     | __main__:run_feedback_loop:792 -     ensemble_disagreement: Jacobian MAF = 0.6630
+2026-02-16 00:37:03.678 | INFO     | __main__:run_feedback_loop:792 -     conformal_aci: Jacobian MAF = 0.6630
+2026-02-16 00:37:20.447 | INFO     | __main__:run_feedback_loop:792 -     platt_scaling: Jacobian MAF = 0.6630
+2026-02-16 00:37:35.830 | INFO     | __main__:run_feedback_loop:792 -     bootstrap_calibration: Jacobian MAF = 0.6630
+2026-02-16 00:37:52.705 | INFO     | __main__:run_feedback_loop:792 -     uncalibrated_baseline: Jacobian MAF = 0.6630
+2026-02-16 00:37:52.706 | INFO     | __main__:run_feedback_loop:797 -   Jacobian computation took 80.6s
+2026-02-16 00:37:52.885 | DEBUG    | __main__:run_feedback_loop:820 -   Round 15 took 86.1s
+2026-02-16 00:37:52.885 | INFO     | __main__:run_feedback_loop:709 - Round 16/50 | fb_strength=0.1 | labels_flipped_train=413
+2026-02-16 00:37:57.454 | DEBUG    | __main__:run_feedback_loop:820 -   Round 16 took 4.6s
+2026-02-16 00:37:57.454 | INFO     | __main__:run_feedback_loop:709 - Round 17/50 | fb_strength=0.1 | labels_flipped_train=421
+2026-02-16 00:38:02.041 | DEBUG    | __main__:run_feedback_loop:820 -   Round 17 took 4.6s
+2026-02-16 00:38:02.041 | INFO     | __main__:run_feedback_loop:709 - Round 18/50 | fb_strength=0.1 | labels_flipped_train=428
+2026-02-16 00:38:06.477 | DEBUG    | __main__:run_feedback_loop:820 -   Round 18 took 4.4s
+2026-02-16 00:38:06.478 | INFO     | __main__:run_feedback_loop:709 - Round 19/50 | fb_strength=0.1 | labels_flipped_train=433
+2026-02-16 00:38:11.839 | DEBUG    | __main__:run_feedback_loop:820 -   Round 19 took 5.4s
+2026-02-16 00:38:11.839 | INFO     | __main__:run_feedback_loop:709 - Round 20/50 | fb_strength=0.1 | labels_flipped_train=438
+2026-02-16 00:38:17.784 | DEBUG    | __main__:run_feedback_loop:820 -   Round 20 took 5.9s
+2026-02-16 00:38:17.784 | INFO     | __main__:run_feedback_loop:709 - Round 21/50 | fb_strength=0.1 | labels_flipped_train=442
+2026-02-16 00:38:22.351 | DEBUG    | __main__:run_feedback_loop:820 -   Round 21 took 4.6s
+2026-02-16 00:38:22.351 | INFO     | __main__:run_feedback_loop:709 - Round 22/50 | fb_strength=0.1 | labels_flipped_train=450
+2026-02-16 00:38:26.970 | DEBUG    | __main__:run_feedback_loop:820 -   Round 22 took 4.6s
+2026-02-16 00:38:26.971 | INFO     | __main__:run_feedback_loop:709 - Round 23/50 | fb_strength=0.1 | labels_flipped_train=453
+2026-02-16 00:38:31.369 | DEBUG    | __main__:run_feedback_loop:820 -   Round 23 took 4.4s
+2026-02-16 00:38:31.369 | INFO     | __main__:run_feedback_loop:709 - Round 24/50 | fb_strength=0.1 | labels_flipped_train=454
+2026-02-16 00:38:35.838 | DEBUG    | __main__:run_feedback_loop:820 -   Round 24 took 4.5s
+2026-02-16 00:38:35.838 | INFO     | __main__:run_feedback_loop:709 - Round 25/50 | fb_strength=0.1 | labels_flipped_train=456
+2026-02-16 00:38:40.417 | INFO     | __main__:run_feedback_loop:777 -   Computing Jacobian MAF at round 25...
+2026-02-16 00:38:56.071 | INFO     | __main__:run_feedback_loop:792 -     ensemble_disagreement: Jacobian MAF = 0.9422
+2026-02-16 00:39:10.351 | INFO     | __main__:run_feedback_loop:792 -     conformal_aci: Jacobian MAF = 0.9422
+2026-02-16 00:39:28.522 | INFO     | __main__:run_feedback_loop:792 -     platt_scaling: Jacobian MAF = 0.9422
+2026-02-16 00:39:43.541 | INFO     | __main__:run_feedback_loop:792 -     bootstrap_calibration: Jacobian MAF = 0.9422
+2026-02-16 00:39:59.813 | INFO     | __main__:run_feedback_loop:792 -     uncalibrated_baseline: Jacobian MAF = 0.9422
+2026-02-16 00:39:59.813 | INFO     | __main__:run_feedback_loop:797 -   Jacobian computation took 79.4s
+2026-02-16 00:39:59.976 | DEBUG    | __main__:run_feedback_loop:820 -   Round 25 took 84.1s
+2026-02-16 00:39:59.976 | INFO     | __main__:run_feedback_loop:709 - Round 26/50 | fb_strength=0.1 | labels_flipped_train=458
+2026-02-16 00:40:04.430 | DEBUG    | __main__:run_feedback_loop:820 -   Round 26 took 4.5s
+2026-02-16 00:40:04.431 | INFO     | __main__:run_feedback_loop:709 - Round 27/50 | fb_strength=0.1 | labels_flipped_train=462
+2026-02-16 00:40:09.396 | DEBUG    | __main__:run_feedback_loop:820 -   Round 27 took 5.0s
+2026-02-16 00:40:09.397 | INFO     | __main__:run_feedback_loop:709 - Round 28/50 | fb_strength=0.1 | labels_flipped_train=463
+2026-02-16 00:40:14.151 | DEBUG    | __main__:run_feedback_loop:820 -   Round 28 took 4.8s
+2026-02-16 00:40:14.152 | INFO     | __main__:run_feedback_loop:709 - Round 29/50 | fb_strength=0.1 | labels_flipped_train=468
+2026-02-16 00:40:19.461 | DEBUG    | __main__:run_feedback_loop:820 -   Round 29 took 5.3s
+2026-02-16 00:40:19.461 | INFO     | __main__:run_feedback_loop:709 - Round 30/50 | fb_strength=0.1 | labels_flipped_train=472
+2026-02-16 00:40:24.119 | DEBUG    | __main__:run_feedback_loop:820 -   Round 30 took 4.7s
+2026-02-16 00:40:24.119 | INFO     | __main__:run_feedback_loop:709 - Round 31/50 | fb_strength=0.1 | labels_flipped_train=475
+2026-02-16 00:40:30.372 | DEBUG    | __main__:run_feedback_loop:820 -   Round 31 took 6.3s
+2026-02-16 00:40:30.372 | INFO     | __main__:run_feedback_loop:709 - Round 32/50 | fb_strength=0.1 | labels_flipped_train=481
+2026-02-16 00:40:35.551 | DEBUG    | __main__:run_feedback_loop:820 -   Round 32 took 5.2s
+2026-02-16 00:40:35.551 | INFO     | __main__:run_feedback_loop:709 - Round 33/50 | fb_strength=0.1 | labels_flipped_train=482
+2026-02-16 00:40:41.773 | DEBUG    | __main__:run_feedback_loop:820 -   Round 33 took 6.2s
+2026-02-16 00:40:41.773 | INFO     | __main__:run_feedback_loop:709 - Round 34/50 | fb_strength=0.1 | labels_flipped_train=486
+2026-02-16 00:40:46.643 | DEBUG    | __main__:run_feedback_loop:820 -   Round 34 took 4.9s
+2026-02-16 00:40:46.643 | INFO     | __main__:run_feedback_loop:709 - Round 35/50 | fb_strength=0.1 | labels_flipped_train=486
+2026-02-16 00:40:51.178 | INFO     | __main__:run_feedback_loop:777 -   Computing Jacobian MAF at round 35...
+2026-02-16 00:41:07.422 | INFO     | __main__:run_feedback_loop:792 -     ensemble_disagreement: Jacobian MAF = 1.1851
+2026-02-16 00:41:22.188 | INFO     | __main__:run_feedback_loop:792 -     conformal_aci: Jacobian MAF = 1.1851
+2026-02-16 00:41:37.838 | INFO     | __main__:run_feedback_loop:792 -     platt_scaling: Jacobian MAF = 1.1851
+2026-02-16 00:41:52.126 | INFO     | __main__:run_feedback_loop:792 -     bootstrap_calibration: Jacobian MAF = 1.1851
+2026-02-16 00:42:07.660 | INFO     | __main__:run_feedback_loop:792 -     uncalibrated_baseline: Jacobian MAF = 1.1851
+2026-02-16 00:42:07.660 | INFO     | __main__:run_feedback_loop:797 -   Jacobian computation took 76.5s
+2026-02-16 00:42:07.823 | DEBUG    | __main__:run_feedback_loop:820 -   Round 35 took 81.2s
+2026-02-16 00:42:07.824 | INFO     | __main__:run_feedback_loop:709 - Round 36/50 | fb_strength=0.1 | labels_flipped_train=486
+2026-02-16 00:42:13.031 | DEBUG    | __main__:run_feedback_loop:820 -   Round 36 took 5.2s
+2026-02-16 00:42:13.031 | INFO     | __main__:run_feedback_loop:709 - Round 37/50 | fb_strength=0.1 | labels_flipped_train=487
+2026-02-16 00:42:17.431 | DEBUG    | __main__:run_feedback_loop:820 -   Round 37 took 4.4s
+2026-02-16 00:42:17.432 | INFO     | __main__:run_feedback_loop:709 - Round 38/50 | fb_strength=0.1 | labels_flipped_train=489
+2026-02-16 00:42:22.220 | DEBUG    | __main__:run_feedback_loop:820 -   Round 38 took 4.8s
+2026-02-16 00:42:22.220 | INFO     | __main__:run_feedback_loop:709 - Round 39/50 | fb_strength=0.1 | labels_flipped_train=490
+2026-02-16 00:42:26.558 | DEBUG    | __main__:run_feedback_loop:820 -   Round 39 took 4.3s
+2026-02-16 00:42:26.558 | INFO     | __main__:run_feedback_loop:709 - Round 40/50 | fb_strength=0.1 | labels_flipped_train=491
+2026-02-16 00:42:30.782 | DEBUG    | __main__:run_feedback_loop:820 -   Round 40 took 4.2s
+2026-02-16 00:42:30.782 | INFO     | __main__:run_feedback_loop:709 - Round 41/50 | fb_strength=0.1 | labels_flipped_train=493
+2026-02-16 00:42:35.092 | DEBUG    | __main__:run_feedback_loop:820 -   Round 41 took 4.3s
+2026-02-16 00:42:35.092 | INFO     | __main__:run_feedback_loop:709 - Round 42/50 | fb_strength=0.1 | labels_flipped_train=494
+2026-02-16 00:42:39.277 | DEBUG    | __main__:run_feedback_loop:820 -   Round 42 took 4.2s
+2026-02-16 00:42:39.277 | INFO     | __main__:run_feedback_loop:709 - Round 43/50 | fb_strength=0.1 | labels_flipped_train=495
+2026-02-16 00:42:44.527 | DEBUG    | __main__:run_feedback_loop:820 -   Round 43 took 5.3s
+2026-02-16 00:42:44.527 | INFO     | __main__:run_feedback_loop:709 - Round 44/50 | fb_strength=0.1 | labels_flipped_train=497
+2026-02-16 00:42:48.571 | DEBUG    | __main__:run_feedback_loop:820 -   Round 44 took 4.0s
+2026-02-16 00:42:48.571 | INFO     | __main__:run_feedback_loop:709 - Round 45/50 | fb_strength=0.1 | labels_flipped_train=498
+2026-02-16 00:42:52.554 | INFO     | __main__:run_feedback_loop:777 -   Computing Jacobian MAF at round 45...
+2026-02-16 00:45:46.674 | INFO     | method:load_datasets:108 - Dataset cls_fb_0.1: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.1
+2026-02-16 00:45:46.688 | INFO     | method:load_datasets:108 - Dataset cls_fb_0.3: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.3
+2026-02-16 00:45:46.699 | INFO     | method:load_datasets:108 - Dataset cls_fb_0.6: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.6
+2026-02-16 00:45:46.701 | INFO     | method:run_feedback_loop:801 - Round 0/2 | fb_strength=0.1 | labels_flipped_train=0
+2026-02-16 00:45:51.006 | DEBUG    | method:run_feedback_loop:915 -   Round 0 took 4.3s
+2026-02-16 00:45:51.007 | INFO     | method:run_feedback_loop:801 - Round 1/2 | fb_strength=0.1 | labels_flipped_train=47
+2026-02-16 00:45:54.931 | DEBUG    | method:run_feedback_loop:915 -   Round 1 took 3.9s
+2026-02-16 00:45:59.797 | INFO     | __main__:main:1205 - ============================================================
+2026-02-16 00:45:59.798 | INFO     | __main__:main:1206 - MAF Classification Experiment: Feedback Loop Calibration Stability
+2026-02-16 00:45:59.798 | INFO     | __main__:main:1207 - ============================================================
+2026-02-16 00:45:59.798 | INFO     | __main__:main:1215 - Using full data: /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_data_out.json
+2026-02-16 00:45:59.829 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.1: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.1
+2026-02-16 00:45:59.838 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.3: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.3
+2026-02-16 00:45:59.848 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.6: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.6
+2026-02-16 00:45:59.849 | INFO     | __main__:main:1225 - Loaded 3 datasets
+2026-02-16 00:45:59.849 | INFO     | __main__:main:1233 - 
+========================================
+2026-02-16 00:45:59.849 | INFO     | __main__:main:1234 - Processing dataset: cls_fb_0.1 (fb_strength=0.1)
+2026-02-16 00:45:59.849 | INFO     | __main__:main:1235 - ========================================
+2026-02-16 00:45:59.849 | INFO     | __main__:run_feedback_loop:801 - Round 0/50 | fb_strength=0.1 | labels_flipped_train=0
+2026-02-16 00:46:05.511 | DEBUG    | __main__:run_feedback_loop:915 -   Round 0 took 5.7s
+2026-02-16 00:46:05.511 | INFO     | __main__:run_feedback_loop:801 - Round 1/50 | fb_strength=0.1 | labels_flipped_train=47
+2026-02-16 00:46:09.546 | DEBUG    | __main__:run_feedback_loop:915 -   Round 1 took 4.0s
+2026-02-16 00:46:09.546 | INFO     | __main__:run_feedback_loop:801 - Round 2/50 | fb_strength=0.1 | labels_flipped_train=105
+2026-02-16 00:46:15.237 | DEBUG    | __main__:run_feedback_loop:915 -   Round 2 took 5.7s
+2026-02-16 00:46:15.237 | INFO     | __main__:run_feedback_loop:801 - Round 3/50 | fb_strength=0.1 | labels_flipped_train=150
+2026-02-16 00:46:19.858 | DEBUG    | __main__:run_feedback_loop:915 -   Round 3 took 4.6s
+2026-02-16 00:46:19.858 | INFO     | __main__:run_feedback_loop:801 - Round 4/50 | fb_strength=0.1 | labels_flipped_train=185
+2026-02-16 00:46:24.071 | DEBUG    | __main__:run_feedback_loop:915 -   Round 4 took 4.2s
+2026-02-16 00:46:24.071 | INFO     | __main__:run_feedback_loop:801 - Round 5/50 | fb_strength=0.1 | labels_flipped_train=229
+2026-02-16 00:46:28.544 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 5...
+2026-02-16 00:47:03.464 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 0.9837
+2026-02-16 00:47:19.699 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.0131
+2026-02-16 00:47:37.721 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 0.7201
+2026-02-16 00:48:03.322 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 0.9324
+2026-02-16 00:48:19.494 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.0131
+2026-02-16 00:48:19.494 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 110.9s
+2026-02-16 00:48:19.681 | DEBUG    | __main__:run_feedback_loop:915 -   Round 5 took 115.6s
+2026-02-16 00:48:19.681 | INFO     | __main__:run_feedback_loop:801 - Round 6/50 | fb_strength=0.1 | labels_flipped_train=267
+2026-02-16 00:48:24.065 | DEBUG    | __main__:run_feedback_loop:915 -   Round 6 took 4.4s
+2026-02-16 00:48:24.065 | INFO     | __main__:run_feedback_loop:801 - Round 7/50 | fb_strength=0.1 | labels_flipped_train=299
+2026-02-16 00:48:28.639 | DEBUG    | __main__:run_feedback_loop:915 -   Round 7 took 4.6s
+2026-02-16 00:48:28.640 | INFO     | __main__:run_feedback_loop:801 - Round 8/50 | fb_strength=0.1 | labels_flipped_train=327
+2026-02-16 00:48:33.473 | DEBUG    | __main__:run_feedback_loop:915 -   Round 8 took 4.8s
+2026-02-16 00:48:33.473 | INFO     | __main__:run_feedback_loop:801 - Round 9/50 | fb_strength=0.1 | labels_flipped_train=344
+2026-02-16 00:48:38.069 | DEBUG    | __main__:run_feedback_loop:915 -   Round 9 took 4.6s
+2026-02-16 00:48:38.069 | INFO     | __main__:run_feedback_loop:801 - Round 10/50 | fb_strength=0.1 | labels_flipped_train=358
+2026-02-16 00:48:42.692 | DEBUG    | __main__:run_feedback_loop:915 -   Round 10 took 4.6s
+2026-02-16 00:48:42.692 | INFO     | __main__:run_feedback_loop:801 - Round 11/50 | fb_strength=0.1 | labels_flipped_train=369
+2026-02-16 00:48:46.697 | DEBUG    | __main__:run_feedback_loop:915 -   Round 11 took 4.0s
+2026-02-16 00:48:46.697 | INFO     | __main__:run_feedback_loop:801 - Round 12/50 | fb_strength=0.1 | labels_flipped_train=383
+2026-02-16 00:48:51.792 | DEBUG    | __main__:run_feedback_loop:915 -   Round 12 took 5.1s
+2026-02-16 00:48:51.792 | INFO     | __main__:run_feedback_loop:801 - Round 13/50 | fb_strength=0.1 | labels_flipped_train=392
+2026-02-16 00:48:55.756 | DEBUG    | __main__:run_feedback_loop:915 -   Round 13 took 4.0s
+2026-02-16 00:48:55.756 | INFO     | __main__:run_feedback_loop:801 - Round 14/50 | fb_strength=0.1 | labels_flipped_train=402
+2026-02-16 00:49:01.310 | DEBUG    | __main__:run_feedback_loop:915 -   Round 14 took 5.6s
+2026-02-16 00:49:01.310 | INFO     | __main__:run_feedback_loop:801 - Round 15/50 | fb_strength=0.1 | labels_flipped_train=409
+2026-02-16 00:49:06.249 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 15...
+2026-02-16 00:49:41.032 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 0.7531
+2026-02-16 00:49:56.134 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 0.6630
+2026-02-16 00:50:15.411 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 0.5179
+2026-02-16 00:50:44.805 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 0.5376
+2026-02-16 00:51:00.397 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 0.6630
+2026-02-16 00:51:00.397 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 114.1s
+2026-02-16 00:51:00.564 | DEBUG    | __main__:run_feedback_loop:915 -   Round 15 took 119.3s
+2026-02-16 00:51:00.564 | INFO     | __main__:run_feedback_loop:801 - Round 16/50 | fb_strength=0.1 | labels_flipped_train=413
+2026-02-16 00:51:06.613 | DEBUG    | __main__:run_feedback_loop:915 -   Round 16 took 6.0s
+2026-02-16 00:51:06.613 | INFO     | __main__:run_feedback_loop:801 - Round 17/50 | fb_strength=0.1 | labels_flipped_train=421
+2026-02-16 00:51:10.629 | DEBUG    | __main__:run_feedback_loop:915 -   Round 17 took 4.0s
+2026-02-16 00:51:10.629 | INFO     | __main__:run_feedback_loop:801 - Round 18/50 | fb_strength=0.1 | labels_flipped_train=428
+2026-02-16 00:51:15.076 | DEBUG    | __main__:run_feedback_loop:915 -   Round 18 took 4.4s
+2026-02-16 00:51:15.076 | INFO     | __main__:run_feedback_loop:801 - Round 19/50 | fb_strength=0.1 | labels_flipped_train=433
+2026-02-16 00:51:19.791 | DEBUG    | __main__:run_feedback_loop:915 -   Round 19 took 4.7s
+2026-02-16 00:51:19.791 | INFO     | __main__:run_feedback_loop:801 - Round 20/50 | fb_strength=0.1 | labels_flipped_train=438
+2026-02-16 00:51:24.128 | DEBUG    | __main__:run_feedback_loop:915 -   Round 20 took 4.3s
+2026-02-16 00:51:24.128 | INFO     | __main__:run_feedback_loop:801 - Round 21/50 | fb_strength=0.1 | labels_flipped_train=442
+2026-02-16 00:51:28.438 | DEBUG    | __main__:run_feedback_loop:915 -   Round 21 took 4.3s
+2026-02-16 00:51:28.438 | INFO     | __main__:run_feedback_loop:801 - Round 22/50 | fb_strength=0.1 | labels_flipped_train=450
+2026-02-16 00:51:32.802 | DEBUG    | __main__:run_feedback_loop:915 -   Round 22 took 4.4s
+2026-02-16 00:51:32.803 | INFO     | __main__:run_feedback_loop:801 - Round 23/50 | fb_strength=0.1 | labels_flipped_train=453
+2026-02-16 00:51:37.205 | DEBUG    | __main__:run_feedback_loop:915 -   Round 23 took 4.4s
+2026-02-16 00:51:37.205 | INFO     | __main__:run_feedback_loop:801 - Round 24/50 | fb_strength=0.1 | labels_flipped_train=454
+2026-02-16 00:51:43.167 | DEBUG    | __main__:run_feedback_loop:915 -   Round 24 took 6.0s
+2026-02-16 00:51:43.167 | INFO     | __main__:run_feedback_loop:801 - Round 25/50 | fb_strength=0.1 | labels_flipped_train=456
+2026-02-16 00:51:48.796 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 25...
+2026-02-16 00:52:23.385 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 0.7642
+2026-02-16 00:52:38.290 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 0.9422
+2026-02-16 00:52:56.794 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 1.4814
+2026-02-16 00:53:25.783 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 1.5091
+2026-02-16 00:53:40.829 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 0.9422
+2026-02-16 00:53:40.830 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 112.0s
+2026-02-16 00:53:40.993 | DEBUG    | __main__:run_feedback_loop:915 -   Round 25 took 117.8s
+2026-02-16 00:53:40.993 | INFO     | __main__:run_feedback_loop:801 - Round 26/50 | fb_strength=0.1 | labels_flipped_train=458
+2026-02-16 00:53:45.524 | DEBUG    | __main__:run_feedback_loop:915 -   Round 26 took 4.5s
+2026-02-16 00:53:45.524 | INFO     | __main__:run_feedback_loop:801 - Round 27/50 | fb_strength=0.1 | labels_flipped_train=462
+2026-02-16 00:53:49.700 | DEBUG    | __main__:run_feedback_loop:915 -   Round 27 took 4.2s
+2026-02-16 00:53:49.700 | INFO     | __main__:run_feedback_loop:801 - Round 28/50 | fb_strength=0.1 | labels_flipped_train=463
+2026-02-16 00:53:55.418 | DEBUG    | __main__:run_feedback_loop:915 -   Round 28 took 5.7s
+2026-02-16 00:53:55.419 | INFO     | __main__:run_feedback_loop:801 - Round 29/50 | fb_strength=0.1 | labels_flipped_train=468
+2026-02-16 00:54:00.035 | DEBUG    | __main__:run_feedback_loop:915 -   Round 29 took 4.6s
+2026-02-16 00:54:00.035 | INFO     | __main__:run_feedback_loop:801 - Round 30/50 | fb_strength=0.1 | labels_flipped_train=472
+2026-02-16 00:54:04.604 | DEBUG    | __main__:run_feedback_loop:915 -   Round 30 took 4.6s
+2026-02-16 00:54:04.605 | INFO     | __main__:run_feedback_loop:801 - Round 31/50 | fb_strength=0.1 | labels_flipped_train=475
+2026-02-16 00:54:09.036 | DEBUG    | __main__:run_feedback_loop:915 -   Round 31 took 4.4s
+2026-02-16 00:54:09.036 | INFO     | __main__:run_feedback_loop:801 - Round 32/50 | fb_strength=0.1 | labels_flipped_train=481
+2026-02-16 00:54:13.605 | DEBUG    | __main__:run_feedback_loop:915 -   Round 32 took 4.6s
+2026-02-16 00:54:13.605 | INFO     | __main__:run_feedback_loop:801 - Round 33/50 | fb_strength=0.1 | labels_flipped_train=482
+2026-02-16 00:54:18.245 | DEBUG    | __main__:run_feedback_loop:915 -   Round 33 took 4.6s
+2026-02-16 00:54:18.245 | INFO     | __main__:run_feedback_loop:801 - Round 34/50 | fb_strength=0.1 | labels_flipped_train=486
+2026-02-16 00:54:22.320 | DEBUG    | __main__:run_feedback_loop:915 -   Round 34 took 4.1s
+2026-02-16 00:54:22.320 | INFO     | __main__:run_feedback_loop:801 - Round 35/50 | fb_strength=0.1 | labels_flipped_train=486
+2026-02-16 00:54:27.841 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 35...
+2026-02-16 00:55:01.703 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 1.0167
+2026-02-16 00:55:15.929 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.1851
+2026-02-16 00:55:31.321 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 0.9552
+2026-02-16 00:55:56.091 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 1.0766
+2026-02-16 00:56:12.867 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.1851
+2026-02-16 00:56:12.867 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 105.0s
+2026-02-16 00:56:13.036 | DEBUG    | __main__:run_feedback_loop:915 -   Round 35 took 110.7s
+2026-02-16 00:56:13.036 | INFO     | __main__:run_feedback_loop:801 - Round 36/50 | fb_strength=0.1 | labels_flipped_train=486
+2026-02-16 00:56:17.338 | DEBUG    | __main__:run_feedback_loop:915 -   Round 36 took 4.3s
+2026-02-16 00:56:17.338 | INFO     | __main__:run_feedback_loop:801 - Round 37/50 | fb_strength=0.1 | labels_flipped_train=487
+2026-02-16 00:56:22.017 | DEBUG    | __main__:run_feedback_loop:915 -   Round 37 took 4.7s
+2026-02-16 00:56:22.017 | INFO     | __main__:run_feedback_loop:801 - Round 38/50 | fb_strength=0.1 | labels_flipped_train=489
+2026-02-16 00:56:26.295 | DEBUG    | __main__:run_feedback_loop:915 -   Round 38 took 4.3s
+2026-02-16 00:56:26.295 | INFO     | __main__:run_feedback_loop:801 - Round 39/50 | fb_strength=0.1 | labels_flipped_train=490
+2026-02-16 00:56:30.521 | DEBUG    | __main__:run_feedback_loop:915 -   Round 39 took 4.2s
+2026-02-16 00:56:30.521 | INFO     | __main__:run_feedback_loop:801 - Round 40/50 | fb_strength=0.1 | labels_flipped_train=491
+2026-02-16 00:56:34.871 | DEBUG    | __main__:run_feedback_loop:915 -   Round 40 took 4.3s
+2026-02-16 00:56:34.871 | INFO     | __main__:run_feedback_loop:801 - Round 41/50 | fb_strength=0.1 | labels_flipped_train=493
+2026-02-16 00:56:39.117 | DEBUG    | __main__:run_feedback_loop:915 -   Round 41 took 4.2s
+2026-02-16 00:56:39.117 | INFO     | __main__:run_feedback_loop:801 - Round 42/50 | fb_strength=0.1 | labels_flipped_train=494
+2026-02-16 00:56:44.316 | DEBUG    | __main__:run_feedback_loop:915 -   Round 42 took 5.2s
+2026-02-16 00:56:44.316 | INFO     | __main__:run_feedback_loop:801 - Round 43/50 | fb_strength=0.1 | labels_flipped_train=495
+2026-02-16 00:56:48.688 | DEBUG    | __main__:run_feedback_loop:915 -   Round 43 took 4.4s
+2026-02-16 00:56:48.688 | INFO     | __main__:run_feedback_loop:801 - Round 44/50 | fb_strength=0.1 | labels_flipped_train=497
+2026-02-16 00:56:53.019 | DEBUG    | __main__:run_feedback_loop:915 -   Round 44 took 4.3s
+2026-02-16 00:56:53.019 | INFO     | __main__:run_feedback_loop:801 - Round 45/50 | fb_strength=0.1 | labels_flipped_train=498
+2026-02-16 00:56:56.925 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 45...
+2026-02-16 00:57:30.015 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 0.5416
+2026-02-16 00:57:44.245 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 0.9897
+2026-02-16 00:58:02.532 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 1.5713
+2026-02-16 00:58:29.043 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 1.1716
+2026-02-16 00:58:43.114 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 0.9897
+2026-02-16 00:58:43.114 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 106.2s
+2026-02-16 00:58:43.282 | DEBUG    | __main__:run_feedback_loop:915 -   Round 45 took 110.3s
+2026-02-16 00:58:43.282 | INFO     | __main__:run_feedback_loop:801 - Round 46/50 | fb_strength=0.1 | labels_flipped_train=499
+2026-02-16 00:58:48.205 | DEBUG    | __main__:run_feedback_loop:915 -   Round 46 took 4.9s
+2026-02-16 00:58:48.205 | INFO     | __main__:run_feedback_loop:801 - Round 47/50 | fb_strength=0.1 | labels_flipped_train=502
+2026-02-16 00:58:52.268 | DEBUG    | __main__:run_feedback_loop:915 -   Round 47 took 4.1s
+2026-02-16 00:58:52.269 | INFO     | __main__:run_feedback_loop:801 - Round 48/50 | fb_strength=0.1 | labels_flipped_train=502
+2026-02-16 00:58:57.802 | DEBUG    | __main__:run_feedback_loop:915 -   Round 48 took 5.5s
+2026-02-16 00:58:57.803 | INFO     | __main__:run_feedback_loop:801 - Round 49/50 | fb_strength=0.1 | labels_flipped_train=503
+2026-02-16 00:59:02.088 | DEBUG    | __main__:run_feedback_loop:915 -   Round 49 took 4.3s
+2026-02-16 00:59:02.091 | INFO     | __main__:main:1248 - Dataset cls_fb_0.1 completed 50 rounds in 782.2s
+2026-02-16 00:59:02.091 | INFO     | __main__:main:1233 - 
+========================================
+2026-02-16 00:59:02.091 | INFO     | __main__:main:1234 - Processing dataset: cls_fb_0.3 (fb_strength=0.3)
+2026-02-16 00:59:02.091 | INFO     | __main__:main:1235 - ========================================
+2026-02-16 00:59:02.092 | INFO     | __main__:run_feedback_loop:801 - Round 0/50 | fb_strength=0.3 | labels_flipped_train=0
+2026-02-16 00:59:06.206 | DEBUG    | __main__:run_feedback_loop:915 -   Round 0 took 4.1s
+2026-02-16 00:59:06.207 | INFO     | __main__:run_feedback_loop:801 - Round 1/50 | fb_strength=0.3 | labels_flipped_train=161
+2026-02-16 00:59:10.373 | DEBUG    | __main__:run_feedback_loop:915 -   Round 1 took 4.2s
+2026-02-16 00:59:10.373 | INFO     | __main__:run_feedback_loop:801 - Round 2/50 | fb_strength=0.3 | labels_flipped_train=282
+2026-02-16 00:59:14.749 | DEBUG    | __main__:run_feedback_loop:915 -   Round 2 took 4.4s
+2026-02-16 00:59:14.749 | INFO     | __main__:run_feedback_loop:801 - Round 3/50 | fb_strength=0.3 | labels_flipped_train=364
+2026-02-16 00:59:19.199 | DEBUG    | __main__:run_feedback_loop:915 -   Round 3 took 4.5s
+2026-02-16 00:59:19.200 | INFO     | __main__:run_feedback_loop:801 - Round 4/50 | fb_strength=0.3 | labels_flipped_train=401
+2026-02-16 00:59:23.655 | DEBUG    | __main__:run_feedback_loop:915 -   Round 4 took 4.5s
+2026-02-16 00:59:23.655 | INFO     | __main__:run_feedback_loop:801 - Round 5/50 | fb_strength=0.3 | labels_flipped_train=421
+2026-02-16 00:59:29.213 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 5...
+2026-02-16 01:00:02.686 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 1.4116
+2026-02-16 01:00:19.006 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 0.7591
+2026-02-16 01:00:38.309 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 0.6581
+2026-02-16 01:01:01.088 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 0.6402
+2026-02-16 01:01:17.119 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 0.7591
+2026-02-16 01:01:17.119 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 107.9s
+2026-02-16 01:01:17.296 | DEBUG    | __main__:run_feedback_loop:915 -   Round 5 took 113.6s
+2026-02-16 01:01:17.296 | INFO     | __main__:run_feedback_loop:801 - Round 6/50 | fb_strength=0.3 | labels_flipped_train=436
+2026-02-16 01:01:21.419 | DEBUG    | __main__:run_feedback_loop:915 -   Round 6 took 4.1s
+2026-02-16 01:01:21.419 | INFO     | __main__:run_feedback_loop:801 - Round 7/50 | fb_strength=0.3 | labels_flipped_train=443
+2026-02-16 01:01:25.862 | DEBUG    | __main__:run_feedback_loop:915 -   Round 7 took 4.4s
+2026-02-16 01:01:25.863 | INFO     | __main__:run_feedback_loop:801 - Round 8/50 | fb_strength=0.3 | labels_flipped_train=453
+2026-02-16 01:01:29.809 | DEBUG    | __main__:run_feedback_loop:915 -   Round 8 took 3.9s
+2026-02-16 01:01:29.809 | INFO     | __main__:run_feedback_loop:801 - Round 9/50 | fb_strength=0.3 | labels_flipped_train=462
+2026-02-16 01:01:34.907 | DEBUG    | __main__:run_feedback_loop:915 -   Round 9 took 5.1s
+2026-02-16 01:01:34.907 | INFO     | __main__:run_feedback_loop:801 - Round 10/50 | fb_strength=0.3 | labels_flipped_train=470
+2026-02-16 01:01:39.888 | DEBUG    | __main__:run_feedback_loop:915 -   Round 10 took 5.0s
+2026-02-16 01:01:39.888 | INFO     | __main__:run_feedback_loop:801 - Round 11/50 | fb_strength=0.3 | labels_flipped_train=476
+2026-02-16 01:01:45.409 | DEBUG    | __main__:run_feedback_loop:915 -   Round 11 took 5.5s
+2026-02-16 01:01:45.409 | INFO     | __main__:run_feedback_loop:801 - Round 12/50 | fb_strength=0.3 | labels_flipped_train=480
+2026-02-16 01:01:49.883 | DEBUG    | __main__:run_feedback_loop:915 -   Round 12 took 4.5s
+2026-02-16 01:01:49.883 | INFO     | __main__:run_feedback_loop:801 - Round 13/50 | fb_strength=0.3 | labels_flipped_train=483
+2026-02-16 01:01:54.089 | DEBUG    | __main__:run_feedback_loop:915 -   Round 13 took 4.2s
+2026-02-16 01:01:54.089 | INFO     | __main__:run_feedback_loop:801 - Round 14/50 | fb_strength=0.3 | labels_flipped_train=486
+2026-02-16 01:01:58.356 | DEBUG    | __main__:run_feedback_loop:915 -   Round 14 took 4.3s
+2026-02-16 01:01:58.356 | INFO     | __main__:run_feedback_loop:801 - Round 15/50 | fb_strength=0.3 | labels_flipped_train=487
+2026-02-16 01:02:02.337 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 15...
+2026-02-16 01:02:35.127 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 0.9626
+2026-02-16 01:02:50.582 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.1452
+2026-02-16 01:03:09.299 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 0.8326
+2026-02-16 01:03:34.947 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 0.8467
+2026-02-16 01:03:50.146 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.1452
+2026-02-16 01:03:50.146 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 107.8s
+2026-02-16 01:03:50.323 | DEBUG    | __main__:run_feedback_loop:915 -   Round 15 took 112.0s
+2026-02-16 01:03:50.323 | INFO     | __main__:run_feedback_loop:801 - Round 16/50 | fb_strength=0.3 | labels_flipped_train=489
+2026-02-16 01:03:54.757 | DEBUG    | __main__:run_feedback_loop:915 -   Round 16 took 4.4s
+2026-02-16 01:03:54.757 | INFO     | __main__:run_feedback_loop:801 - Round 17/50 | fb_strength=0.3 | labels_flipped_train=491
+2026-02-16 01:04:00.458 | DEBUG    | __main__:run_feedback_loop:915 -   Round 17 took 5.7s
+2026-02-16 01:04:00.458 | INFO     | __main__:run_feedback_loop:801 - Round 18/50 | fb_strength=0.3 | labels_flipped_train=499
+2026-02-16 01:04:04.851 | DEBUG    | __main__:run_feedback_loop:915 -   Round 18 took 4.4s
+2026-02-16 01:04:04.851 | INFO     | __main__:run_feedback_loop:801 - Round 19/50 | fb_strength=0.3 | labels_flipped_train=501
+2026-02-16 01:04:09.196 | DEBUG    | __main__:run_feedback_loop:915 -   Round 19 took 4.3s
+2026-02-16 01:04:09.197 | INFO     | __main__:run_feedback_loop:801 - Round 20/50 | fb_strength=0.3 | labels_flipped_train=504
+2026-02-16 01:04:13.516 | DEBUG    | __main__:run_feedback_loop:915 -   Round 20 took 4.3s
+2026-02-16 01:04:13.516 | INFO     | __main__:run_feedback_loop:801 - Round 21/50 | fb_strength=0.3 | labels_flipped_train=509
+2026-02-16 01:04:18.407 | DEBUG    | __main__:run_feedback_loop:915 -   Round 21 took 4.9s
+2026-02-16 01:04:18.407 | INFO     | __main__:run_feedback_loop:801 - Round 22/50 | fb_strength=0.3 | labels_flipped_train=512
+2026-02-16 01:04:24.707 | DEBUG    | __main__:run_feedback_loop:915 -   Round 22 took 6.3s
+2026-02-16 01:04:24.707 | INFO     | __main__:run_feedback_loop:801 - Round 23/50 | fb_strength=0.3 | labels_flipped_train=515
+2026-02-16 01:04:29.425 | DEBUG    | __main__:run_feedback_loop:915 -   Round 23 took 4.7s
+2026-02-16 01:04:29.425 | INFO     | __main__:run_feedback_loop:801 - Round 24/50 | fb_strength=0.3 | labels_flipped_train=516
+2026-02-16 01:04:34.887 | DEBUG    | __main__:run_feedback_loop:915 -   Round 24 took 5.5s
+2026-02-16 01:04:34.888 | INFO     | __main__:run_feedback_loop:801 - Round 25/50 | fb_strength=0.3 | labels_flipped_train=521
+2026-02-16 01:04:38.966 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 25...
+2026-02-16 01:05:11.329 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 1.5386
+2026-02-16 01:05:25.659 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.2705
+2026-02-16 01:05:44.361 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 1.0269
+2026-02-16 01:06:12.744 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 0.8505
+2026-02-16 01:06:26.657 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.2705
+2026-02-16 01:06:26.657 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 107.7s
+2026-02-16 01:06:26.832 | DEBUG    | __main__:run_feedback_loop:915 -   Round 25 took 111.9s
+2026-02-16 01:06:26.832 | INFO     | __main__:run_feedback_loop:801 - Round 26/50 | fb_strength=0.3 | labels_flipped_train=528
+2026-02-16 01:06:31.164 | DEBUG    | __main__:run_feedback_loop:915 -   Round 26 took 4.3s
+2026-02-16 01:06:31.164 | INFO     | __main__:run_feedback_loop:801 - Round 27/50 | fb_strength=0.3 | labels_flipped_train=530
+2026-02-16 01:06:35.686 | DEBUG    | __main__:run_feedback_loop:915 -   Round 27 took 4.5s
+2026-02-16 01:06:35.686 | INFO     | __main__:run_feedback_loop:801 - Round 28/50 | fb_strength=0.3 | labels_flipped_train=534
+2026-02-16 01:06:39.610 | DEBUG    | __main__:run_feedback_loop:915 -   Round 28 took 3.9s
+2026-02-16 01:06:39.610 | INFO     | __main__:run_feedback_loop:801 - Round 29/50 | fb_strength=0.3 | labels_flipped_train=536
+2026-02-16 01:06:44.901 | DEBUG    | __main__:run_feedback_loop:915 -   Round 29 took 5.3s
+2026-02-16 01:06:44.901 | INFO     | __main__:run_feedback_loop:801 - Round 30/50 | fb_strength=0.3 | labels_flipped_train=542
+2026-02-16 01:06:49.101 | DEBUG    | __main__:run_feedback_loop:915 -   Round 30 took 4.2s
+2026-02-16 01:06:49.102 | INFO     | __main__:run_feedback_loop:801 - Round 31/50 | fb_strength=0.3 | labels_flipped_train=546
+2026-02-16 01:06:53.175 | DEBUG    | __main__:run_feedback_loop:915 -   Round 31 took 4.1s
+2026-02-16 01:06:53.175 | INFO     | __main__:run_feedback_loop:801 - Round 32/50 | fb_strength=0.3 | labels_flipped_train=549
+2026-02-16 01:06:57.150 | DEBUG    | __main__:run_feedback_loop:915 -   Round 32 took 4.0s
+2026-02-16 01:06:57.151 | INFO     | __main__:run_feedback_loop:801 - Round 33/50 | fb_strength=0.3 | labels_flipped_train=551
+2026-02-16 01:07:01.008 | DEBUG    | __main__:run_feedback_loop:915 -   Round 33 took 3.9s
+2026-02-16 01:07:01.008 | INFO     | __main__:run_feedback_loop:801 - Round 34/50 | fb_strength=0.3 | labels_flipped_train=553
+2026-02-16 01:07:04.682 | DEBUG    | __main__:run_feedback_loop:915 -   Round 34 took 3.7s
+2026-02-16 01:07:04.682 | INFO     | __main__:run_feedback_loop:801 - Round 35/50 | fb_strength=0.3 | labels_flipped_train=557
+2026-02-16 01:07:09.976 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 35...
+2026-02-16 01:07:40.643 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 1.4330
+2026-02-16 01:07:54.457 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.9829
+2026-02-16 01:08:10.804 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 1.5345
+2026-02-16 01:08:37.946 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 1.4802
+2026-02-16 01:08:51.251 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.9829
+2026-02-16 01:08:51.251 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 101.3s
+2026-02-16 01:08:51.426 | DEBUG    | __main__:run_feedback_loop:915 -   Round 35 took 106.7s
+2026-02-16 01:08:51.426 | INFO     | __main__:run_feedback_loop:801 - Round 36/50 | fb_strength=0.3 | labels_flipped_train=563
+2026-02-16 01:08:55.409 | DEBUG    | __main__:run_feedback_loop:915 -   Round 36 took 4.0s
+2026-02-16 01:08:55.409 | INFO     | __main__:run_feedback_loop:801 - Round 37/50 | fb_strength=0.3 | labels_flipped_train=566
+2026-02-16 01:09:00.602 | DEBUG    | __main__:run_feedback_loop:915 -   Round 37 took 5.2s
+2026-02-16 01:09:00.602 | INFO     | __main__:run_feedback_loop:801 - Round 38/50 | fb_strength=0.3 | labels_flipped_train=569
+2026-02-16 01:09:04.376 | DEBUG    | __main__:run_feedback_loop:915 -   Round 38 took 3.8s
+2026-02-16 01:09:04.376 | INFO     | __main__:run_feedback_loop:801 - Round 39/50 | fb_strength=0.3 | labels_flipped_train=570
+2026-02-16 01:09:08.455 | DEBUG    | __main__:run_feedback_loop:915 -   Round 39 took 4.1s
+2026-02-16 01:09:08.455 | INFO     | __main__:run_feedback_loop:801 - Round 40/50 | fb_strength=0.3 | labels_flipped_train=574
+2026-02-16 01:09:12.094 | DEBUG    | __main__:run_feedback_loop:915 -   Round 40 took 3.6s
+2026-02-16 01:09:12.094 | INFO     | __main__:run_feedback_loop:801 - Round 41/50 | fb_strength=0.3 | labels_flipped_train=578
+2026-02-16 01:09:15.652 | DEBUG    | __main__:run_feedback_loop:915 -   Round 41 took 3.6s
+2026-02-16 01:09:15.652 | INFO     | __main__:run_feedback_loop:801 - Round 42/50 | fb_strength=0.3 | labels_flipped_train=580
+2026-02-16 01:09:19.801 | DEBUG    | __main__:run_feedback_loop:915 -   Round 42 took 4.1s
+2026-02-16 01:09:19.802 | INFO     | __main__:run_feedback_loop:801 - Round 43/50 | fb_strength=0.3 | labels_flipped_train=585
+2026-02-16 01:09:23.073 | DEBUG    | __main__:run_feedback_loop:915 -   Round 43 took 3.3s
+2026-02-16 01:09:23.073 | INFO     | __main__:run_feedback_loop:801 - Round 44/50 | fb_strength=0.3 | labels_flipped_train=586
+2026-02-16 01:09:26.462 | DEBUG    | __main__:run_feedback_loop:915 -   Round 44 took 3.4s
+2026-02-16 01:09:26.463 | INFO     | __main__:run_feedback_loop:801 - Round 45/50 | fb_strength=0.3 | labels_flipped_train=587
+2026-02-16 01:09:29.833 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 45...
+2026-02-16 01:09:58.886 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 1.2164
+2026-02-16 01:10:13.555 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.9137
+2026-02-16 01:10:29.394 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 2.3975
+2026-02-16 01:10:52.050 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 2.1704
+2026-02-16 01:11:04.004 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.9137
+2026-02-16 01:11:04.004 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 94.2s
+2026-02-16 01:11:04.150 | DEBUG    | __main__:run_feedback_loop:915 -   Round 45 took 97.7s
+2026-02-16 01:11:04.150 | INFO     | __main__:run_feedback_loop:801 - Round 46/50 | fb_strength=0.3 | labels_flipped_train=588
+2026-02-16 01:11:07.405 | DEBUG    | __main__:run_feedback_loop:915 -   Round 46 took 3.3s
+2026-02-16 01:11:07.405 | INFO     | __main__:run_feedback_loop:801 - Round 47/50 | fb_strength=0.3 | labels_flipped_train=590
+2026-02-16 01:11:10.874 | DEBUG    | __main__:run_feedback_loop:915 -   Round 47 took 3.5s
+2026-02-16 01:11:10.874 | INFO     | __main__:run_feedback_loop:801 - Round 48/50 | fb_strength=0.3 | labels_flipped_train=590
+2026-02-16 01:11:15.296 | DEBUG    | __main__:run_feedback_loop:915 -   Round 48 took 4.4s
+2026-02-16 01:11:15.296 | INFO     | __main__:run_feedback_loop:801 - Round 49/50 | fb_strength=0.3 | labels_flipped_train=591
+2026-02-16 01:11:18.794 | DEBUG    | __main__:run_feedback_loop:915 -   Round 49 took 3.5s
+2026-02-16 01:11:18.798 | INFO     | __main__:main:1248 - Dataset cls_fb_0.3 completed 50 rounds in 736.7s
+2026-02-16 01:11:18.798 | INFO     | __main__:main:1233 - 
+========================================
+2026-02-16 01:11:18.798 | INFO     | __main__:main:1234 - Processing dataset: cls_fb_0.6 (fb_strength=0.6)
+2026-02-16 01:11:18.798 | INFO     | __main__:main:1235 - ========================================
+2026-02-16 01:11:18.799 | INFO     | __main__:run_feedback_loop:801 - Round 0/50 | fb_strength=0.6 | labels_flipped_train=0
+2026-02-16 01:11:25.853 | DEBUG    | __main__:run_feedback_loop:915 -   Round 0 took 7.1s
+2026-02-16 01:11:25.853 | INFO     | __main__:run_feedback_loop:801 - Round 1/50 | fb_strength=0.6 | labels_flipped_train=347
+2026-02-16 01:11:31.058 | DEBUG    | __main__:run_feedback_loop:915 -   Round 1 took 5.2s
+2026-02-16 01:11:31.058 | INFO     | __main__:run_feedback_loop:801 - Round 2/50 | fb_strength=0.6 | labels_flipped_train=444
+2026-02-16 01:11:36.039 | DEBUG    | __main__:run_feedback_loop:915 -   Round 2 took 5.0s
+2026-02-16 01:11:36.039 | INFO     | __main__:run_feedback_loop:801 - Round 3/50 | fb_strength=0.6 | labels_flipped_train=470
+2026-02-16 01:11:41.025 | DEBUG    | __main__:run_feedback_loop:915 -   Round 3 took 5.0s
+2026-02-16 01:11:41.025 | INFO     | __main__:run_feedback_loop:801 - Round 4/50 | fb_strength=0.6 | labels_flipped_train=490
+2026-02-16 01:11:47.195 | DEBUG    | __main__:run_feedback_loop:915 -   Round 4 took 6.2s
+2026-02-16 01:11:47.196 | INFO     | __main__:run_feedback_loop:801 - Round 5/50 | fb_strength=0.6 | labels_flipped_train=507
+2026-02-16 01:11:51.886 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 5...
+2026-02-16 01:12:30.448 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 1.1642
+2026-02-16 01:12:47.983 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.4920
+2026-02-16 01:13:09.755 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 1.4842
+2026-02-16 01:13:39.911 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 1.5553
+2026-02-16 01:13:56.247 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.4920
+2026-02-16 01:13:56.248 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 124.4s
+2026-02-16 01:13:56.443 | DEBUG    | __main__:run_feedback_loop:915 -   Round 5 took 129.2s
+2026-02-16 01:13:56.444 | INFO     | __main__:run_feedback_loop:801 - Round 6/50 | fb_strength=0.6 | labels_flipped_train=515
+2026-02-16 01:14:02.595 | DEBUG    | __main__:run_feedback_loop:915 -   Round 6 took 6.2s
+2026-02-16 01:14:02.595 | INFO     | __main__:run_feedback_loop:801 - Round 7/50 | fb_strength=0.6 | labels_flipped_train=522
+2026-02-16 01:14:08.288 | DEBUG    | __main__:run_feedback_loop:915 -   Round 7 took 5.7s
+2026-02-16 01:14:08.288 | INFO     | __main__:run_feedback_loop:801 - Round 8/50 | fb_strength=0.6 | labels_flipped_train=532
+2026-02-16 01:14:14.287 | DEBUG    | __main__:run_feedback_loop:915 -   Round 8 took 6.0s
+2026-02-16 01:14:14.287 | INFO     | __main__:run_feedback_loop:801 - Round 9/50 | fb_strength=0.6 | labels_flipped_train=536
+2026-02-16 01:14:19.448 | DEBUG    | __main__:run_feedback_loop:915 -   Round 9 took 5.2s
+2026-02-16 01:14:19.448 | INFO     | __main__:run_feedback_loop:801 - Round 10/50 | fb_strength=0.6 | labels_flipped_train=545
+2026-02-16 01:14:24.464 | DEBUG    | __main__:run_feedback_loop:915 -   Round 10 took 5.0s
+2026-02-16 01:14:24.464 | INFO     | __main__:run_feedback_loop:801 - Round 11/50 | fb_strength=0.6 | labels_flipped_train=552
+2026-02-16 01:14:28.790 | DEBUG    | __main__:run_feedback_loop:915 -   Round 11 took 4.3s
+2026-02-16 01:14:28.790 | INFO     | __main__:run_feedback_loop:801 - Round 12/50 | fb_strength=0.6 | labels_flipped_train=559
+2026-02-16 01:14:34.617 | DEBUG    | __main__:run_feedback_loop:915 -   Round 12 took 5.8s
+2026-02-16 01:14:34.617 | INFO     | __main__:run_feedback_loop:801 - Round 13/50 | fb_strength=0.6 | labels_flipped_train=566
+2026-02-16 01:14:38.975 | DEBUG    | __main__:run_feedback_loop:915 -   Round 13 took 4.4s
+2026-02-16 01:14:38.976 | INFO     | __main__:run_feedback_loop:801 - Round 14/50 | fb_strength=0.6 | labels_flipped_train=571
+2026-02-16 01:14:43.633 | DEBUG    | __main__:run_feedback_loop:915 -   Round 14 took 4.7s
+2026-02-16 01:14:43.633 | INFO     | __main__:run_feedback_loop:801 - Round 15/50 | fb_strength=0.6 | labels_flipped_train=575
+2026-02-16 01:14:47.829 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 15...
+2026-02-16 01:15:20.266 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 1.5542
+2026-02-16 01:15:35.278 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.9792
+2026-02-16 01:15:54.263 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 1.5326
+2026-02-16 01:25:30.183 | INFO     | __main__:main:1205 - ============================================================
+2026-02-16 01:25:30.184 | INFO     | __main__:main:1206 - MAF Classification Experiment: Feedback Loop Calibration Stability
+2026-02-16 01:25:30.184 | INFO     | __main__:main:1207 - ============================================================
+2026-02-16 01:25:30.184 | INFO     | __main__:main:1215 - Using full data: /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_data_out.json
+2026-02-16 01:25:30.219 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.1: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.1
+2026-02-16 01:25:30.232 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.3: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.3
+2026-02-16 01:25:30.246 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.6: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.6
+2026-02-16 01:25:30.247 | INFO     | __main__:main:1225 - Loaded 3 datasets
+2026-02-16 01:25:30.247 | INFO     | __main__:main:1233 - 
+========================================
+2026-02-16 01:25:30.247 | INFO     | __main__:main:1234 - Processing dataset: cls_fb_0.1 (fb_strength=0.1)
+2026-02-16 01:25:30.247 | INFO     | __main__:main:1235 - ========================================
+2026-02-16 01:25:30.247 | INFO     | __main__:run_feedback_loop:801 - Round 0/50 | fb_strength=0.1 | labels_flipped_train=0
+2026-02-16 01:25:34.679 | DEBUG    | __main__:run_feedback_loop:915 -   Round 0 took 4.4s
+2026-02-16 01:25:34.679 | INFO     | __main__:run_feedback_loop:801 - Round 1/50 | fb_strength=0.1 | labels_flipped_train=47
+2026-02-16 01:26:10.230 | INFO     | __main__:main:1205 - ============================================================
+2026-02-16 01:26:10.231 | INFO     | __main__:main:1206 - MAF Classification Experiment: Feedback Loop Calibration Stability
+2026-02-16 01:26:10.231 | INFO     | __main__:main:1207 - ============================================================
+2026-02-16 01:26:10.231 | INFO     | __main__:main:1215 - Using full data: /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_data_out.json
+2026-02-16 01:26:10.267 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.1: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.1
+2026-02-16 01:26:10.280 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.3: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.3
+2026-02-16 01:26:10.294 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.6: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.6
+2026-02-16 01:26:10.295 | INFO     | __main__:main:1225 - Loaded 3 datasets
+2026-02-16 01:26:10.295 | INFO     | __main__:main:1233 - 
+========================================
+2026-02-16 01:26:10.295 | INFO     | __main__:main:1234 - Processing dataset: cls_fb_0.1 (fb_strength=0.1)
+2026-02-16 01:26:10.295 | INFO     | __main__:main:1235 - ========================================
+2026-02-16 01:26:10.295 | INFO     | __main__:run_feedback_loop:801 - Round 0/50 | fb_strength=0.1 | labels_flipped_train=0
+2026-02-16 01:26:14.861 | DEBUG    | __main__:run_feedback_loop:915 -   Round 0 took 4.6s
+2026-02-16 01:26:14.861 | INFO     | __main__:run_feedback_loop:801 - Round 1/50 | fb_strength=0.1 | labels_flipped_train=47
+2026-02-16 01:26:20.328 | DEBUG    | __main__:run_feedback_loop:915 -   Round 1 took 5.5s
+2026-02-16 01:26:20.328 | INFO     | __main__:run_feedback_loop:801 - Round 2/50 | fb_strength=0.1 | labels_flipped_train=105
+2026-02-16 01:26:24.756 | DEBUG    | __main__:run_feedback_loop:915 -   Round 2 took 4.4s
+2026-02-16 01:26:24.757 | INFO     | __main__:run_feedback_loop:801 - Round 3/50 | fb_strength=0.1 | labels_flipped_train=150
+2026-02-16 01:26:29.318 | DEBUG    | __main__:run_feedback_loop:915 -   Round 3 took 4.6s
+2026-02-16 01:26:29.318 | INFO     | __main__:run_feedback_loop:801 - Round 4/50 | fb_strength=0.1 | labels_flipped_train=185
+2026-02-16 01:26:33.648 | DEBUG    | __main__:run_feedback_loop:915 -   Round 4 took 4.3s
+2026-02-16 01:26:33.648 | INFO     | __main__:run_feedback_loop:801 - Round 5/50 | fb_strength=0.1 | labels_flipped_train=229
+2026-02-16 01:26:38.208 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 5...
+2026-02-16 01:26:52.879 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 1.2333
+2026-02-16 01:27:02.589 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 0.9112
+2026-02-16 01:27:13.368 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 0.9791
+2026-02-16 01:27:29.444 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 1.3225
+2026-02-16 01:27:38.732 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 0.9112
+2026-02-16 01:27:38.733 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 60.5s
+2026-02-16 01:27:38.909 | DEBUG    | __main__:run_feedback_loop:915 -   Round 5 took 65.3s
+2026-02-16 01:27:38.909 | INFO     | __main__:run_feedback_loop:801 - Round 6/50 | fb_strength=0.1 | labels_flipped_train=267
+2026-02-16 01:27:43.458 | DEBUG    | __main__:run_feedback_loop:915 -   Round 6 took 4.5s
+2026-02-16 01:27:43.458 | INFO     | __main__:run_feedback_loop:801 - Round 7/50 | fb_strength=0.1 | labels_flipped_train=299
+2026-02-16 01:27:48.398 | DEBUG    | __main__:run_feedback_loop:915 -   Round 7 took 4.9s
+2026-02-16 01:27:48.398 | INFO     | __main__:run_feedback_loop:801 - Round 8/50 | fb_strength=0.1 | labels_flipped_train=327
+2026-02-16 01:27:53.130 | DEBUG    | __main__:run_feedback_loop:915 -   Round 8 took 4.7s
+2026-02-16 01:27:53.130 | INFO     | __main__:run_feedback_loop:801 - Round 9/50 | fb_strength=0.1 | labels_flipped_train=344
+2026-02-16 01:27:57.532 | DEBUG    | __main__:run_feedback_loop:915 -   Round 9 took 4.4s
+2026-02-16 01:27:57.532 | INFO     | __main__:run_feedback_loop:801 - Round 10/50 | fb_strength=0.1 | labels_flipped_train=358
+2026-02-16 01:28:04.532 | DEBUG    | __main__:run_feedback_loop:915 -   Round 10 took 7.0s
+2026-02-16 01:28:04.533 | INFO     | __main__:run_feedback_loop:801 - Round 11/50 | fb_strength=0.1 | labels_flipped_train=369
+2026-02-16 01:28:10.113 | DEBUG    | __main__:run_feedback_loop:915 -   Round 11 took 5.6s
+2026-02-16 01:28:10.113 | INFO     | __main__:run_feedback_loop:801 - Round 12/50 | fb_strength=0.1 | labels_flipped_train=383
+2026-02-16 01:28:14.591 | DEBUG    | __main__:run_feedback_loop:915 -   Round 12 took 4.5s
+2026-02-16 01:28:14.591 | INFO     | __main__:run_feedback_loop:801 - Round 13/50 | fb_strength=0.1 | labels_flipped_train=392
+2026-02-16 01:28:18.991 | DEBUG    | __main__:run_feedback_loop:915 -   Round 13 took 4.4s
+2026-02-16 01:28:18.991 | INFO     | __main__:run_feedback_loop:801 - Round 14/50 | fb_strength=0.1 | labels_flipped_train=402
+2026-02-16 01:28:23.237 | DEBUG    | __main__:run_feedback_loop:915 -   Round 14 took 4.2s
+2026-02-16 01:28:23.237 | INFO     | __main__:run_feedback_loop:801 - Round 15/50 | fb_strength=0.1 | labels_flipped_train=409
+2026-02-16 01:28:28.294 | DEBUG    | __main__:run_feedback_loop:915 -   Round 15 took 5.1s
+2026-02-16 01:28:28.294 | INFO     | __main__:run_feedback_loop:801 - Round 16/50 | fb_strength=0.1 | labels_flipped_train=413
+2026-02-16 01:28:34.023 | DEBUG    | __main__:run_feedback_loop:915 -   Round 16 took 5.7s
+2026-02-16 01:28:34.023 | INFO     | __main__:run_feedback_loop:801 - Round 17/50 | fb_strength=0.1 | labels_flipped_train=421
+2026-02-16 01:28:38.596 | DEBUG    | __main__:run_feedback_loop:915 -   Round 17 took 4.6s
+2026-02-16 01:28:38.596 | INFO     | __main__:run_feedback_loop:801 - Round 18/50 | fb_strength=0.1 | labels_flipped_train=428
+2026-02-16 01:28:43.067 | DEBUG    | __main__:run_feedback_loop:915 -   Round 18 took 4.5s
+2026-02-16 01:28:43.068 | INFO     | __main__:run_feedback_loop:801 - Round 19/50 | fb_strength=0.1 | labels_flipped_train=433
+2026-02-16 01:28:47.397 | DEBUG    | __main__:run_feedback_loop:915 -   Round 19 took 4.3s
+2026-02-16 01:28:47.397 | INFO     | __main__:run_feedback_loop:801 - Round 20/50 | fb_strength=0.1 | labels_flipped_train=438
+2026-02-16 01:28:51.794 | DEBUG    | __main__:run_feedback_loop:915 -   Round 20 took 4.4s
+2026-02-16 01:28:51.794 | INFO     | __main__:run_feedback_loop:801 - Round 21/50 | fb_strength=0.1 | labels_flipped_train=442
+2026-02-16 01:28:56.169 | DEBUG    | __main__:run_feedback_loop:915 -   Round 21 took 4.4s
+2026-02-16 01:28:56.169 | INFO     | __main__:run_feedback_loop:801 - Round 22/50 | fb_strength=0.1 | labels_flipped_train=450
+2026-02-16 01:29:00.866 | DEBUG    | __main__:run_feedback_loop:915 -   Round 22 took 4.7s
+2026-02-16 01:29:00.867 | INFO     | __main__:run_feedback_loop:801 - Round 23/50 | fb_strength=0.1 | labels_flipped_train=453
+2026-02-16 01:29:06.686 | DEBUG    | __main__:run_feedback_loop:915 -   Round 23 took 5.8s
+2026-02-16 01:29:06.686 | INFO     | __main__:run_feedback_loop:801 - Round 24/50 | fb_strength=0.1 | labels_flipped_train=454
+2026-02-16 01:29:11.218 | DEBUG    | __main__:run_feedback_loop:915 -   Round 24 took 4.5s
+2026-02-16 01:29:11.218 | INFO     | __main__:run_feedback_loop:801 - Round 25/50 | fb_strength=0.1 | labels_flipped_train=456
+2026-02-16 01:29:15.819 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 25...
+2026-02-16 01:29:28.783 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 1.0491
+2026-02-16 01:29:38.305 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.5920
+2026-02-16 01:29:50.491 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 1.3970
+2026-02-16 01:30:05.886 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 1.3729
+2026-02-16 01:30:16.362 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.5920
+2026-02-16 01:30:16.362 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 60.5s
+2026-02-16 01:30:16.532 | DEBUG    | __main__:run_feedback_loop:915 -   Round 25 took 65.3s
+2026-02-16 01:30:16.532 | INFO     | __main__:run_feedback_loop:801 - Round 26/50 | fb_strength=0.1 | labels_flipped_train=458
+2026-02-16 01:30:21.200 | DEBUG    | __main__:run_feedback_loop:915 -   Round 26 took 4.7s
+2026-02-16 01:30:21.200 | INFO     | __main__:run_feedback_loop:801 - Round 27/50 | fb_strength=0.1 | labels_flipped_train=462
+2026-02-16 01:30:25.677 | DEBUG    | __main__:run_feedback_loop:915 -   Round 27 took 4.5s
+2026-02-16 01:30:25.677 | INFO     | __main__:run_feedback_loop:801 - Round 28/50 | fb_strength=0.1 | labels_flipped_train=463
+2026-02-16 01:30:30.024 | DEBUG    | __main__:run_feedback_loop:915 -   Round 28 took 4.3s
+2026-02-16 01:30:30.024 | INFO     | __main__:run_feedback_loop:801 - Round 29/50 | fb_strength=0.1 | labels_flipped_train=468
+2026-02-16 01:30:34.061 | DEBUG    | __main__:run_feedback_loop:915 -   Round 29 took 4.0s
+2026-02-16 01:30:34.061 | INFO     | __main__:run_feedback_loop:801 - Round 30/50 | fb_strength=0.1 | labels_flipped_train=472
+2026-02-16 01:30:38.612 | DEBUG    | __main__:run_feedback_loop:915 -   Round 30 took 4.6s
+2026-02-16 01:30:38.613 | INFO     | __main__:run_feedback_loop:801 - Round 31/50 | fb_strength=0.1 | labels_flipped_train=475
+2026-02-16 01:30:43.109 | DEBUG    | __main__:run_feedback_loop:915 -   Round 31 took 4.5s
+2026-02-16 01:30:43.109 | INFO     | __main__:run_feedback_loop:801 - Round 32/50 | fb_strength=0.1 | labels_flipped_train=481
+2026-02-16 01:30:48.673 | DEBUG    | __main__:run_feedback_loop:915 -   Round 32 took 5.6s
+2026-02-16 01:30:48.673 | INFO     | __main__:run_feedback_loop:801 - Round 33/50 | fb_strength=0.1 | labels_flipped_train=482
+2026-02-16 01:30:53.823 | DEBUG    | __main__:run_feedback_loop:915 -   Round 33 took 5.1s
+2026-02-16 01:30:53.823 | INFO     | __main__:run_feedback_loop:801 - Round 34/50 | fb_strength=0.1 | labels_flipped_train=486
+2026-02-16 01:30:58.354 | DEBUG    | __main__:run_feedback_loop:915 -   Round 34 took 4.5s
+2026-02-16 01:30:58.354 | INFO     | __main__:run_feedback_loop:801 - Round 35/50 | fb_strength=0.1 | labels_flipped_train=486
+2026-02-16 01:31:02.557 | DEBUG    | __main__:run_feedback_loop:915 -   Round 35 took 4.2s
+2026-02-16 01:31:02.557 | INFO     | __main__:run_feedback_loop:801 - Round 36/50 | fb_strength=0.1 | labels_flipped_train=486
+2026-02-16 01:31:07.021 | DEBUG    | __main__:run_feedback_loop:915 -   Round 36 took 4.5s
+2026-02-16 01:31:07.021 | INFO     | __main__:run_feedback_loop:801 - Round 37/50 | fb_strength=0.1 | labels_flipped_train=487
+2026-02-16 01:31:11.597 | DEBUG    | __main__:run_feedback_loop:915 -   Round 37 took 4.6s
+2026-02-16 01:31:11.598 | INFO     | __main__:run_feedback_loop:801 - Round 38/50 | fb_strength=0.1 | labels_flipped_train=489
+2026-02-16 01:31:15.643 | DEBUG    | __main__:run_feedback_loop:915 -   Round 38 took 4.0s
+2026-02-16 01:31:15.644 | INFO     | __main__:run_feedback_loop:801 - Round 39/50 | fb_strength=0.1 | labels_flipped_train=490
+2026-02-16 01:31:21.340 | DEBUG    | __main__:run_feedback_loop:915 -   Round 39 took 5.7s
+2026-02-16 01:31:21.340 | INFO     | __main__:run_feedback_loop:801 - Round 40/50 | fb_strength=0.1 | labels_flipped_train=491
+2026-02-16 01:31:25.490 | DEBUG    | __main__:run_feedback_loop:915 -   Round 40 took 4.2s
+2026-02-16 01:31:25.491 | INFO     | __main__:run_feedback_loop:801 - Round 41/50 | fb_strength=0.1 | labels_flipped_train=493
+2026-02-16 01:31:29.358 | DEBUG    | __main__:run_feedback_loop:915 -   Round 41 took 3.9s
+2026-02-16 01:31:29.358 | INFO     | __main__:run_feedback_loop:801 - Round 42/50 | fb_strength=0.1 | labels_flipped_train=494
+2026-02-16 01:31:33.374 | DEBUG    | __main__:run_feedback_loop:915 -   Round 42 took 4.0s
+2026-02-16 01:31:33.375 | INFO     | __main__:run_feedback_loop:801 - Round 43/50 | fb_strength=0.1 | labels_flipped_train=495
+2026-02-16 01:31:37.333 | DEBUG    | __main__:run_feedback_loop:915 -   Round 43 took 4.0s
+2026-02-16 01:31:37.333 | INFO     | __main__:run_feedback_loop:801 - Round 44/50 | fb_strength=0.1 | labels_flipped_train=497
+2026-02-16 01:31:42.271 | DEBUG    | __main__:run_feedback_loop:915 -   Round 44 took 4.9s
+2026-02-16 01:31:42.271 | INFO     | __main__:run_feedback_loop:801 - Round 45/50 | fb_strength=0.1 | labels_flipped_train=498
+2026-02-16 01:31:47.983 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 45...
+2026-02-16 01:32:01.130 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 3.5548
+2026-02-16 01:32:10.196 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.6956
+2026-02-16 01:32:22.867 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 1.3333
+2026-02-16 01:32:39.824 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 1.4062
+2026-02-16 01:32:48.786 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.6956
+2026-02-16 01:32:48.786 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 60.8s
+2026-02-16 01:32:48.956 | DEBUG    | __main__:run_feedback_loop:915 -   Round 45 took 66.7s
+2026-02-16 01:32:48.956 | INFO     | __main__:run_feedback_loop:801 - Round 46/50 | fb_strength=0.1 | labels_flipped_train=499
+2026-02-16 01:32:53.508 | DEBUG    | __main__:run_feedback_loop:915 -   Round 46 took 4.6s
+2026-02-16 01:32:53.508 | INFO     | __main__:run_feedback_loop:801 - Round 47/50 | fb_strength=0.1 | labels_flipped_train=502
+2026-02-16 01:32:58.137 | DEBUG    | __main__:run_feedback_loop:915 -   Round 47 took 4.6s
+2026-02-16 01:32:58.137 | INFO     | __main__:run_feedback_loop:801 - Round 48/50 | fb_strength=0.1 | labels_flipped_train=502
+2026-02-16 01:33:04.027 | DEBUG    | __main__:run_feedback_loop:915 -   Round 48 took 5.9s
+2026-02-16 01:33:04.028 | INFO     | __main__:run_feedback_loop:801 - Round 49/50 | fb_strength=0.1 | labels_flipped_train=503
+2026-02-16 01:33:09.332 | DEBUG    | __main__:run_feedback_loop:915 -   Round 49 took 5.3s
+2026-02-16 01:33:09.336 | INFO     | __main__:main:1248 - Dataset cls_fb_0.1 completed 50 rounds in 419.0s
+2026-02-16 01:33:09.340 | INFO     | __main__:main:1264 - Checkpoint saved: ['cls_fb_0.1']
+2026-02-16 01:33:09.341 | INFO     | __main__:main:1233 - 
+========================================
+2026-02-16 01:33:09.341 | INFO     | __main__:main:1234 - Processing dataset: cls_fb_0.3 (fb_strength=0.3)
+2026-02-16 01:33:09.341 | INFO     | __main__:main:1235 - ========================================
+2026-02-16 01:33:09.341 | INFO     | __main__:run_feedback_loop:801 - Round 0/50 | fb_strength=0.3 | labels_flipped_train=0
+2026-02-16 01:33:14.608 | DEBUG    | __main__:run_feedback_loop:915 -   Round 0 took 5.3s
+2026-02-16 01:33:14.608 | INFO     | __main__:run_feedback_loop:801 - Round 1/50 | fb_strength=0.3 | labels_flipped_train=161
+2026-02-16 01:33:19.442 | DEBUG    | __main__:run_feedback_loop:915 -   Round 1 took 4.8s
+2026-02-16 01:33:19.443 | INFO     | __main__:run_feedback_loop:801 - Round 2/50 | fb_strength=0.3 | labels_flipped_train=282
+2026-02-16 01:33:24.400 | DEBUG    | __main__:run_feedback_loop:915 -   Round 2 took 5.0s
+2026-02-16 01:33:24.401 | INFO     | __main__:run_feedback_loop:801 - Round 3/50 | fb_strength=0.3 | labels_flipped_train=364
+2026-02-16 01:33:29.473 | DEBUG    | __main__:run_feedback_loop:915 -   Round 3 took 5.1s
+2026-02-16 01:33:29.474 | INFO     | __main__:run_feedback_loop:801 - Round 4/50 | fb_strength=0.3 | labels_flipped_train=401
+2026-02-16 01:33:35.433 | DEBUG    | __main__:run_feedback_loop:915 -   Round 4 took 6.0s
+2026-02-16 01:33:35.433 | INFO     | __main__:run_feedback_loop:801 - Round 5/50 | fb_strength=0.3 | labels_flipped_train=421
+2026-02-16 01:33:41.926 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 5...
+2026-02-16 01:33:55.310 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 1.3280
+2026-02-16 01:34:05.262 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.9786
+2026-02-16 01:34:18.688 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 0.8833
+2026-02-16 01:34:27.548 | INFO     | __main__:main:1205 - ============================================================
+2026-02-16 01:34:27.559 | INFO     | __main__:main:1206 - MAF Classification Experiment: Feedback Loop Calibration Stability
+2026-02-16 01:34:27.559 | INFO     | __main__:main:1207 - ============================================================
+2026-02-16 01:34:27.559 | INFO     | __main__:main:1215 - Using full data: /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_data_out.json
+2026-02-16 01:34:27.622 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.1: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.1
+2026-02-16 01:34:27.647 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.3: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.3
+2026-02-16 01:34:27.657 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.6: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.6
+2026-02-16 01:34:27.659 | INFO     | __main__:main:1225 - Loaded 3 datasets
+2026-02-16 01:34:27.675 | INFO     | __main__:main:1239 - Resumed from checkpoint: completed={'cls_fb_0.1'}
+2026-02-16 01:34:27.675 | INFO     | __main__:main:1248 - Skipping cls_fb_0.1 — already completed in checkpoint
+2026-02-16 01:34:27.675 | INFO     | __main__:main:1251 - 
+========================================
+2026-02-16 01:34:27.675 | INFO     | __main__:main:1252 - Processing dataset: cls_fb_0.3 (fb_strength=0.3)
+2026-02-16 01:34:27.675 | INFO     | __main__:main:1253 - ========================================
+2026-02-16 01:34:27.676 | INFO     | __main__:run_feedback_loop:801 - Round 0/50 | fb_strength=0.3 | labels_flipped_train=0
+2026-02-16 01:34:34.240 | DEBUG    | __main__:run_feedback_loop:915 -   Round 0 took 6.6s
+2026-02-16 01:34:34.241 | INFO     | __main__:run_feedback_loop:801 - Round 1/50 | fb_strength=0.3 | labels_flipped_train=161
+2026-02-16 01:34:39.052 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 1.2267
+2026-02-16 01:34:41.649 | DEBUG    | __main__:run_feedback_loop:915 -   Round 1 took 7.4s
+2026-02-16 01:34:41.649 | INFO     | __main__:run_feedback_loop:801 - Round 2/50 | fb_strength=0.3 | labels_flipped_train=282
+2026-02-16 01:34:47.020 | DEBUG    | __main__:run_feedback_loop:915 -   Round 2 took 5.4s
+2026-02-16 01:34:47.020 | INFO     | __main__:run_feedback_loop:801 - Round 3/50 | fb_strength=0.3 | labels_flipped_train=364
+2026-02-16 01:34:51.370 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.9786
+2026-02-16 01:34:51.370 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 69.4s
+2026-02-16 01:34:51.662 | DEBUG    | __main__:run_feedback_loop:915 -   Round 5 took 76.2s
+2026-02-16 01:34:51.662 | INFO     | __main__:run_feedback_loop:801 - Round 6/50 | fb_strength=0.3 | labels_flipped_train=436
+2026-02-16 01:34:52.838 | DEBUG    | __main__:run_feedback_loop:915 -   Round 3 took 5.8s
+2026-02-16 01:34:52.838 | INFO     | __main__:run_feedback_loop:801 - Round 4/50 | fb_strength=0.3 | labels_flipped_train=401
+2026-02-16 01:34:58.149 | DEBUG    | __main__:run_feedback_loop:915 -   Round 6 took 6.5s
+2026-02-16 01:34:58.149 | INFO     | __main__:run_feedback_loop:801 - Round 7/50 | fb_strength=0.3 | labels_flipped_train=443
+2026-02-16 01:34:58.349 | DEBUG    | __main__:run_feedback_loop:915 -   Round 4 took 5.5s
+2026-02-16 01:34:58.350 | INFO     | __main__:run_feedback_loop:801 - Round 5/50 | fb_strength=0.3 | labels_flipped_train=421
+2026-02-16 01:35:06.217 | DEBUG    | __main__:run_feedback_loop:915 -   Round 7 took 8.1s
+2026-02-16 01:35:06.217 | INFO     | __main__:run_feedback_loop:801 - Round 8/50 | fb_strength=0.3 | labels_flipped_train=453
+2026-02-16 01:35:06.604 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 5...
+2026-02-16 01:35:11.515 | DEBUG    | __main__:run_feedback_loop:915 -   Round 8 took 5.3s
+2026-02-16 01:35:11.515 | INFO     | __main__:run_feedback_loop:801 - Round 9/50 | fb_strength=0.3 | labels_flipped_train=462
+2026-02-16 01:35:18.618 | DEBUG    | __main__:run_feedback_loop:915 -   Round 9 took 7.1s
+2026-02-16 01:35:18.618 | INFO     | __main__:run_feedback_loop:801 - Round 10/50 | fb_strength=0.3 | labels_flipped_train=470
+2026-02-16 01:35:24.214 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 1.3280
+2026-02-16 01:35:24.680 | DEBUG    | __main__:run_feedback_loop:915 -   Round 10 took 6.1s
+2026-02-16 01:35:24.680 | INFO     | __main__:run_feedback_loop:801 - Round 11/50 | fb_strength=0.3 | labels_flipped_train=476
+2026-02-16 01:35:30.206 | DEBUG    | __main__:run_feedback_loop:915 -   Round 11 took 5.5s
+2026-02-16 01:35:30.206 | INFO     | __main__:run_feedback_loop:801 - Round 12/50 | fb_strength=0.3 | labels_flipped_train=480
+2026-02-16 01:35:35.302 | DEBUG    | __main__:run_feedback_loop:915 -   Round 12 took 5.1s
+2026-02-16 01:35:35.303 | INFO     | __main__:run_feedback_loop:801 - Round 13/50 | fb_strength=0.3 | labels_flipped_train=483
+2026-02-16 01:35:35.350 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.9786
+2026-02-16 01:35:42.009 | DEBUG    | __main__:run_feedback_loop:915 -   Round 13 took 6.7s
+2026-02-16 01:35:42.009 | INFO     | __main__:run_feedback_loop:801 - Round 14/50 | fb_strength=0.3 | labels_flipped_train=486
+2026-02-16 01:35:49.495 | DEBUG    | __main__:run_feedback_loop:915 -   Round 14 took 7.5s
+2026-02-16 01:35:49.495 | INFO     | __main__:run_feedback_loop:801 - Round 15/50 | fb_strength=0.3 | labels_flipped_train=487
+2026-02-16 01:35:51.437 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 0.8833
+2026-02-16 01:35:55.971 | DEBUG    | __main__:run_feedback_loop:915 -   Round 15 took 6.5s
+2026-02-16 01:35:55.971 | INFO     | __main__:run_feedback_loop:801 - Round 16/50 | fb_strength=0.3 | labels_flipped_train=489
+2026-02-16 01:36:02.909 | DEBUG    | __main__:run_feedback_loop:915 -   Round 16 took 6.9s
+2026-02-16 01:36:02.909 | INFO     | __main__:run_feedback_loop:801 - Round 17/50 | fb_strength=0.3 | labels_flipped_train=491
+2026-02-16 01:36:09.315 | DEBUG    | __main__:run_feedback_loop:915 -   Round 17 took 6.4s
+2026-02-16 01:36:09.315 | INFO     | __main__:run_feedback_loop:801 - Round 18/50 | fb_strength=0.3 | labels_flipped_train=499
+2026-02-16 01:36:15.963 | DEBUG    | __main__:run_feedback_loop:915 -   Round 18 took 6.6s
+2026-02-16 01:36:15.963 | INFO     | __main__:run_feedback_loop:801 - Round 19/50 | fb_strength=0.3 | labels_flipped_train=501
+2026-02-16 01:36:17.435 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 1.2267
+2026-02-16 01:36:22.406 | DEBUG    | __main__:run_feedback_loop:915 -   Round 19 took 6.4s
+2026-02-16 01:36:22.406 | INFO     | __main__:run_feedback_loop:801 - Round 20/50 | fb_strength=0.3 | labels_flipped_train=504
+2026-02-16 01:36:28.931 | DEBUG    | __main__:run_feedback_loop:915 -   Round 20 took 6.5s
+2026-02-16 01:36:28.931 | INFO     | __main__:run_feedback_loop:801 - Round 21/50 | fb_strength=0.3 | labels_flipped_train=509
+2026-02-16 01:36:31.602 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.9786
+2026-02-16 01:36:31.603 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 85.0s
+2026-02-16 01:36:31.831 | DEBUG    | __main__:run_feedback_loop:915 -   Round 5 took 93.5s
+2026-02-16 01:36:31.831 | INFO     | __main__:run_feedback_loop:801 - Round 6/50 | fb_strength=0.3 | labels_flipped_train=436
+2026-02-16 01:36:35.214 | DEBUG    | __main__:run_feedback_loop:915 -   Round 21 took 6.3s
+2026-02-16 01:36:35.214 | INFO     | __main__:run_feedback_loop:801 - Round 22/50 | fb_strength=0.3 | labels_flipped_train=512
+2026-02-16 01:36:38.114 | DEBUG    | __main__:run_feedback_loop:915 -   Round 6 took 6.3s
+2026-02-16 01:36:38.114 | INFO     | __main__:run_feedback_loop:801 - Round 7/50 | fb_strength=0.3 | labels_flipped_train=443
+2026-02-16 01:36:40.655 | DEBUG    | __main__:run_feedback_loop:915 -   Round 22 took 5.4s
+2026-02-16 01:36:40.655 | INFO     | __main__:run_feedback_loop:801 - Round 23/50 | fb_strength=0.3 | labels_flipped_train=515
+2026-02-16 01:36:43.378 | DEBUG    | __main__:run_feedback_loop:915 -   Round 7 took 5.3s
+2026-02-16 01:36:43.378 | INFO     | __main__:run_feedback_loop:801 - Round 8/50 | fb_strength=0.3 | labels_flipped_train=453
+2026-02-16 01:36:46.426 | DEBUG    | __main__:run_feedback_loop:915 -   Round 23 took 5.8s
+2026-02-16 01:36:46.427 | INFO     | __main__:run_feedback_loop:801 - Round 24/50 | fb_strength=0.3 | labels_flipped_train=516
+2026-02-16 01:36:49.706 | DEBUG    | __main__:run_feedback_loop:915 -   Round 8 took 6.3s
+2026-02-16 01:36:49.707 | INFO     | __main__:run_feedback_loop:801 - Round 9/50 | fb_strength=0.3 | labels_flipped_train=462
+2026-02-16 01:36:52.401 | DEBUG    | __main__:run_feedback_loop:915 -   Round 24 took 6.0s
+2026-02-16 01:36:52.402 | INFO     | __main__:run_feedback_loop:801 - Round 25/50 | fb_strength=0.3 | labels_flipped_train=521
+2026-02-16 01:36:57.162 | DEBUG    | __main__:run_feedback_loop:915 -   Round 9 took 7.5s
+2026-02-16 01:36:57.162 | INFO     | __main__:run_feedback_loop:801 - Round 10/50 | fb_strength=0.3 | labels_flipped_train=470
+2026-02-16 01:36:59.787 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 25...
+2026-02-16 01:37:03.653 | DEBUG    | __main__:run_feedback_loop:915 -   Round 10 took 6.5s
+2026-02-16 01:37:03.653 | INFO     | __main__:run_feedback_loop:801 - Round 11/50 | fb_strength=0.3 | labels_flipped_train=476
+2026-02-16 01:37:08.754 | DEBUG    | __main__:run_feedback_loop:915 -   Round 11 took 5.1s
+2026-02-16 01:37:08.754 | INFO     | __main__:run_feedback_loop:801 - Round 12/50 | fb_strength=0.3 | labels_flipped_train=480
+2026-02-16 01:37:13.291 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 2.0156
+2026-02-16 01:37:14.477 | DEBUG    | __main__:run_feedback_loop:915 -   Round 12 took 5.7s
+2026-02-16 01:37:14.477 | INFO     | __main__:run_feedback_loop:801 - Round 13/50 | fb_strength=0.3 | labels_flipped_train=483
+2026-02-16 01:37:20.371 | DEBUG    | __main__:run_feedback_loop:915 -   Round 13 took 5.9s
+2026-02-16 01:37:20.371 | INFO     | __main__:run_feedback_loop:801 - Round 14/50 | fb_strength=0.3 | labels_flipped_train=486
+2026-02-16 01:37:23.784 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 2.0583
+2026-02-16 01:37:26.381 | DEBUG    | __main__:run_feedback_loop:915 -   Round 14 took 6.0s
+2026-02-16 01:37:26.381 | INFO     | __main__:run_feedback_loop:801 - Round 15/50 | fb_strength=0.3 | labels_flipped_train=487
+2026-02-16 01:37:33.587 | DEBUG    | __main__:run_feedback_loop:915 -   Round 15 took 7.2s
+2026-02-16 01:37:33.587 | INFO     | __main__:run_feedback_loop:801 - Round 16/50 | fb_strength=0.3 | labels_flipped_train=489
+2026-02-16 01:37:39.897 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 1.7406
+2026-02-16 01:37:40.943 | DEBUG    | __main__:run_feedback_loop:915 -   Round 16 took 7.4s
+2026-02-16 01:37:40.944 | INFO     | __main__:run_feedback_loop:801 - Round 17/50 | fb_strength=0.3 | labels_flipped_train=491
+2026-02-16 01:37:46.909 | DEBUG    | __main__:run_feedback_loop:915 -   Round 17 took 6.0s
+2026-02-16 01:37:46.909 | INFO     | __main__:run_feedback_loop:801 - Round 18/50 | fb_strength=0.3 | labels_flipped_train=499
+2026-02-16 01:37:56.544 | DEBUG    | __main__:run_feedback_loop:915 -   Round 18 took 9.6s
+2026-02-16 01:37:56.544 | INFO     | __main__:run_feedback_loop:801 - Round 19/50 | fb_strength=0.3 | labels_flipped_train=501
+2026-02-16 01:38:04.661 | DEBUG    | __main__:run_feedback_loop:915 -   Round 19 took 8.1s
+2026-02-16 01:38:04.661 | INFO     | __main__:run_feedback_loop:801 - Round 20/50 | fb_strength=0.3 | labels_flipped_train=504
+2026-02-16 01:38:08.642 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 2.0909
+2026-02-16 01:38:11.497 | DEBUG    | __main__:run_feedback_loop:915 -   Round 20 took 6.8s
+2026-02-16 01:38:11.497 | INFO     | __main__:run_feedback_loop:801 - Round 21/50 | fb_strength=0.3 | labels_flipped_train=509
+2026-02-16 01:38:16.775 | DEBUG    | __main__:run_feedback_loop:915 -   Round 21 took 5.3s
+2026-02-16 01:38:16.775 | INFO     | __main__:run_feedback_loop:801 - Round 22/50 | fb_strength=0.3 | labels_flipped_train=512
+2026-02-16 01:38:19.716 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 2.0583
+2026-02-16 01:38:19.716 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 79.9s
+2026-02-16 01:38:19.926 | DEBUG    | __main__:run_feedback_loop:915 -   Round 25 took 87.5s
+2026-02-16 01:38:19.926 | INFO     | __main__:run_feedback_loop:801 - Round 26/50 | fb_strength=0.3 | labels_flipped_train=528
+2026-02-16 01:38:21.885 | DEBUG    | __main__:run_feedback_loop:915 -   Round 22 took 5.1s
+2026-02-16 01:38:21.886 | INFO     | __main__:run_feedback_loop:801 - Round 23/50 | fb_strength=0.3 | labels_flipped_train=515
+2026-02-16 01:38:25.873 | DEBUG    | __main__:run_feedback_loop:915 -   Round 26 took 5.9s
+2026-02-16 01:38:25.873 | INFO     | __main__:run_feedback_loop:801 - Round 27/50 | fb_strength=0.3 | labels_flipped_train=530
+2026-02-16 01:38:27.192 | DEBUG    | __main__:run_feedback_loop:915 -   Round 23 took 5.3s
+2026-02-16 01:38:27.192 | INFO     | __main__:run_feedback_loop:801 - Round 24/50 | fb_strength=0.3 | labels_flipped_train=516
+2026-02-16 01:38:31.063 | DEBUG    | __main__:run_feedback_loop:915 -   Round 27 took 5.2s
+2026-02-16 01:38:31.063 | INFO     | __main__:run_feedback_loop:801 - Round 28/50 | fb_strength=0.3 | labels_flipped_train=534
+2026-02-16 01:38:32.786 | DEBUG    | __main__:run_feedback_loop:915 -   Round 24 took 5.6s
+2026-02-16 01:38:32.786 | INFO     | __main__:run_feedback_loop:801 - Round 25/50 | fb_strength=0.3 | labels_flipped_train=521
+2026-02-16 01:38:38.009 | DEBUG    | __main__:run_feedback_loop:915 -   Round 28 took 6.9s
+2026-02-16 01:38:38.009 | INFO     | __main__:run_feedback_loop:801 - Round 29/50 | fb_strength=0.3 | labels_flipped_train=536
+2026-02-16 01:38:39.367 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 25...
+2026-02-16 01:38:43.367 | DEBUG    | __main__:run_feedback_loop:915 -   Round 29 took 5.4s
+2026-02-16 01:38:43.367 | INFO     | __main__:run_feedback_loop:801 - Round 30/50 | fb_strength=0.3 | labels_flipped_train=542
+2026-02-16 01:38:48.100 | DEBUG    | __main__:run_feedback_loop:915 -   Round 30 took 4.7s
+2026-02-16 01:38:48.100 | INFO     | __main__:run_feedback_loop:801 - Round 31/50 | fb_strength=0.3 | labels_flipped_train=546
+2026-02-16 01:38:53.253 | DEBUG    | __main__:run_feedback_loop:915 -   Round 31 took 5.2s
+2026-02-16 01:38:53.253 | INFO     | __main__:run_feedback_loop:801 - Round 32/50 | fb_strength=0.3 | labels_flipped_train=549
+2026-02-16 01:38:53.288 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 2.0156
+2026-02-16 01:38:58.243 | DEBUG    | __main__:run_feedback_loop:915 -   Round 32 took 5.0s
+2026-02-16 01:38:58.243 | INFO     | __main__:run_feedback_loop:801 - Round 33/50 | fb_strength=0.3 | labels_flipped_train=551
+2026-02-16 01:39:03.017 | DEBUG    | __main__:run_feedback_loop:915 -   Round 33 took 4.8s
+2026-02-16 01:39:03.017 | INFO     | __main__:run_feedback_loop:801 - Round 34/50 | fb_strength=0.3 | labels_flipped_train=553
+2026-02-16 01:39:03.241 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 2.0583
+2026-02-16 01:39:08.135 | DEBUG    | __main__:run_feedback_loop:915 -   Round 34 took 5.1s
+2026-02-16 01:39:08.135 | INFO     | __main__:run_feedback_loop:801 - Round 35/50 | fb_strength=0.3 | labels_flipped_train=557
+2026-02-16 01:39:14.132 | DEBUG    | __main__:run_feedback_loop:915 -   Round 35 took 6.0s
+2026-02-16 01:39:14.132 | INFO     | __main__:run_feedback_loop:801 - Round 36/50 | fb_strength=0.3 | labels_flipped_train=563
+2026-02-16 01:39:21.770 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 1.7406
+2026-02-16 01:39:23.338 | DEBUG    | __main__:run_feedback_loop:915 -   Round 36 took 9.2s
+2026-02-16 01:39:23.338 | INFO     | __main__:run_feedback_loop:801 - Round 37/50 | fb_strength=0.3 | labels_flipped_train=566
+2026-02-16 01:39:29.805 | DEBUG    | __main__:run_feedback_loop:915 -   Round 37 took 6.5s
+2026-02-16 01:39:29.805 | INFO     | __main__:run_feedback_loop:801 - Round 38/50 | fb_strength=0.3 | labels_flipped_train=569
+2026-02-16 01:39:36.455 | DEBUG    | __main__:run_feedback_loop:915 -   Round 38 took 6.7s
+2026-02-16 01:39:36.455 | INFO     | __main__:run_feedback_loop:801 - Round 39/50 | fb_strength=0.3 | labels_flipped_train=570
+2026-02-16 01:39:40.976 | DEBUG    | __main__:run_feedback_loop:915 -   Round 39 took 4.5s
+2026-02-16 01:39:40.976 | INFO     | __main__:run_feedback_loop:801 - Round 40/50 | fb_strength=0.3 | labels_flipped_train=574
+2026-02-16 01:39:47.455 | DEBUG    | __main__:run_feedback_loop:915 -   Round 40 took 6.5s
+2026-02-16 01:39:47.455 | INFO     | __main__:run_feedback_loop:801 - Round 41/50 | fb_strength=0.3 | labels_flipped_train=578
+2026-02-16 01:39:48.751 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 2.0909
+2026-02-16 01:39:51.866 | DEBUG    | __main__:run_feedback_loop:915 -   Round 41 took 4.4s
+2026-02-16 01:39:51.866 | INFO     | __main__:run_feedback_loop:801 - Round 42/50 | fb_strength=0.3 | labels_flipped_train=580
+2026-02-16 01:39:56.797 | DEBUG    | __main__:run_feedback_loop:915 -   Round 42 took 4.9s
+2026-02-16 01:39:56.797 | INFO     | __main__:run_feedback_loop:801 - Round 43/50 | fb_strength=0.3 | labels_flipped_train=585
+2026-02-16 01:39:59.238 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 2.0583
+2026-02-16 01:39:59.239 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 79.9s
+2026-02-16 01:39:59.428 | DEBUG    | __main__:run_feedback_loop:915 -   Round 25 took 86.6s
+2026-02-16 01:39:59.429 | INFO     | __main__:run_feedback_loop:801 - Round 26/50 | fb_strength=0.3 | labels_flipped_train=528
+2026-02-16 01:40:00.543 | DEBUG    | __main__:run_feedback_loop:915 -   Round 43 took 3.7s
+2026-02-16 01:40:00.544 | INFO     | __main__:run_feedback_loop:801 - Round 44/50 | fb_strength=0.3 | labels_flipped_train=586
+2026-02-16 01:40:04.993 | DEBUG    | __main__:run_feedback_loop:915 -   Round 26 took 5.6s
+2026-02-16 01:40:04.993 | INFO     | __main__:run_feedback_loop:801 - Round 27/50 | fb_strength=0.3 | labels_flipped_train=530
+2026-02-16 01:40:05.258 | DEBUG    | __main__:run_feedback_loop:915 -   Round 44 took 4.7s
+2026-02-16 01:40:05.258 | INFO     | __main__:run_feedback_loop:801 - Round 45/50 | fb_strength=0.3 | labels_flipped_train=587
+2026-02-16 01:40:10.268 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 45...
+2026-02-16 01:40:11.073 | DEBUG    | __main__:run_feedback_loop:915 -   Round 27 took 6.1s
+2026-02-16 01:40:11.073 | INFO     | __main__:run_feedback_loop:801 - Round 28/50 | fb_strength=0.3 | labels_flipped_train=534
+2026-02-16 01:40:17.880 | DEBUG    | __main__:run_feedback_loop:915 -   Round 28 took 6.8s
+2026-02-16 01:40:17.881 | INFO     | __main__:run_feedback_loop:801 - Round 29/50 | fb_strength=0.3 | labels_flipped_train=536
+2026-02-16 01:40:23.172 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 2.5273
+2026-02-16 01:40:23.235 | DEBUG    | __main__:run_feedback_loop:915 -   Round 29 took 5.4s
+2026-02-16 01:40:23.235 | INFO     | __main__:run_feedback_loop:801 - Round 30/50 | fb_strength=0.3 | labels_flipped_train=542
+2026-02-16 01:40:28.199 | DEBUG    | __main__:run_feedback_loop:915 -   Round 30 took 5.0s
+2026-02-16 01:40:28.200 | INFO     | __main__:run_feedback_loop:801 - Round 31/50 | fb_strength=0.3 | labels_flipped_train=546
+2026-02-16 01:40:30.823 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.8435
+2026-02-16 01:40:33.462 | DEBUG    | __main__:run_feedback_loop:915 -   Round 31 took 5.3s
+2026-02-16 01:40:33.462 | INFO     | __main__:run_feedback_loop:801 - Round 32/50 | fb_strength=0.3 | labels_flipped_train=549
+2026-02-16 01:40:41.179 | DEBUG    | __main__:run_feedback_loop:915 -   Round 32 took 7.7s
+2026-02-16 01:40:41.179 | INFO     | __main__:run_feedback_loop:801 - Round 33/50 | fb_strength=0.3 | labels_flipped_train=551
+2026-02-16 01:40:46.257 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 1.5677
+2026-02-16 01:40:47.912 | DEBUG    | __main__:run_feedback_loop:915 -   Round 33 took 6.7s
+2026-02-16 01:40:47.912 | INFO     | __main__:run_feedback_loop:801 - Round 34/50 | fb_strength=0.3 | labels_flipped_train=553
+2026-02-16 01:40:55.833 | DEBUG    | __main__:run_feedback_loop:915 -   Round 34 took 7.9s
+2026-02-16 01:40:55.833 | INFO     | __main__:run_feedback_loop:801 - Round 35/50 | fb_strength=0.3 | labels_flipped_train=557
+2026-02-16 01:41:03.421 | DEBUG    | __main__:run_feedback_loop:915 -   Round 35 took 7.6s
+2026-02-16 01:41:03.421 | INFO     | __main__:run_feedback_loop:801 - Round 36/50 | fb_strength=0.3 | labels_flipped_train=563
+2026-02-16 01:41:08.833 | DEBUG    | __main__:run_feedback_loop:915 -   Round 36 took 5.4s
+2026-02-16 01:41:08.833 | INFO     | __main__:run_feedback_loop:801 - Round 37/50 | fb_strength=0.3 | labels_flipped_train=566
+2026-02-16 01:41:09.575 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 1.9524
+2026-02-16 01:41:14.045 | DEBUG    | __main__:run_feedback_loop:915 -   Round 37 took 5.2s
+2026-02-16 01:41:14.045 | INFO     | __main__:run_feedback_loop:801 - Round 38/50 | fb_strength=0.3 | labels_flipped_train=569
+2026-02-16 01:41:18.351 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.8435
+2026-02-16 01:41:18.351 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 68.1s
+2026-02-16 01:41:18.486 | DEBUG    | __main__:run_feedback_loop:915 -   Round 45 took 73.2s
+2026-02-16 01:41:18.486 | INFO     | __main__:run_feedback_loop:801 - Round 46/50 | fb_strength=0.3 | labels_flipped_train=588
+2026-02-16 01:41:19.218 | DEBUG    | __main__:run_feedback_loop:915 -   Round 38 took 5.2s
+2026-02-16 01:41:19.218 | INFO     | __main__:run_feedback_loop:801 - Round 39/50 | fb_strength=0.3 | labels_flipped_train=570
+2026-02-16 01:41:23.168 | DEBUG    | __main__:run_feedback_loop:915 -   Round 46 took 4.7s
+2026-02-16 01:41:23.169 | INFO     | __main__:run_feedback_loop:801 - Round 47/50 | fb_strength=0.3 | labels_flipped_train=590
+2026-02-16 01:41:24.848 | DEBUG    | __main__:run_feedback_loop:915 -   Round 39 took 5.6s
+2026-02-16 01:41:24.848 | INFO     | __main__:run_feedback_loop:801 - Round 40/50 | fb_strength=0.3 | labels_flipped_train=574
+2026-02-16 01:41:28.858 | DEBUG    | __main__:run_feedback_loop:915 -   Round 47 took 5.7s
+2026-02-16 01:41:28.858 | INFO     | __main__:run_feedback_loop:801 - Round 48/50 | fb_strength=0.3 | labels_flipped_train=590
+2026-02-16 01:41:29.511 | DEBUG    | __main__:run_feedback_loop:915 -   Round 40 took 4.7s
+2026-02-16 01:41:29.511 | INFO     | __main__:run_feedback_loop:801 - Round 41/50 | fb_strength=0.3 | labels_flipped_train=578
+2026-02-16 01:41:32.517 | DEBUG    | __main__:run_feedback_loop:915 -   Round 48 took 3.7s
+2026-02-16 01:41:32.517 | INFO     | __main__:run_feedback_loop:801 - Round 49/50 | fb_strength=0.3 | labels_flipped_train=591
+2026-02-16 01:41:33.744 | DEBUG    | __main__:run_feedback_loop:915 -   Round 41 took 4.2s
+2026-02-16 01:41:33.744 | INFO     | __main__:run_feedback_loop:801 - Round 42/50 | fb_strength=0.3 | labels_flipped_train=580
+2026-02-16 01:41:36.284 | DEBUG    | __main__:run_feedback_loop:915 -   Round 49 took 3.8s
+2026-02-16 01:41:36.287 | INFO     | __main__:main:1248 - Dataset cls_fb_0.3 completed 50 rounds in 506.9s
+2026-02-16 01:41:36.296 | INFO     | __main__:main:1264 - Checkpoint saved: ['cls_fb_0.1', 'cls_fb_0.3']
+2026-02-16 01:41:36.296 | INFO     | __main__:main:1233 - 
+========================================
+2026-02-16 01:41:36.296 | INFO     | __main__:main:1234 - Processing dataset: cls_fb_0.6 (fb_strength=0.6)
+2026-02-16 01:41:36.296 | INFO     | __main__:main:1235 - ========================================
+2026-02-16 01:41:36.297 | INFO     | __main__:run_feedback_loop:801 - Round 0/50 | fb_strength=0.6 | labels_flipped_train=0
+2026-02-16 01:41:38.454 | DEBUG    | __main__:run_feedback_loop:915 -   Round 42 took 4.7s
+2026-02-16 01:41:38.454 | INFO     | __main__:run_feedback_loop:801 - Round 43/50 | fb_strength=0.3 | labels_flipped_train=585
+2026-02-16 01:41:43.092 | DEBUG    | __main__:run_feedback_loop:915 -   Round 0 took 6.8s
+2026-02-16 01:41:43.093 | INFO     | __main__:run_feedback_loop:801 - Round 1/50 | fb_strength=0.6 | labels_flipped_train=347
+2026-02-16 01:41:43.190 | DEBUG    | __main__:run_feedback_loop:915 -   Round 43 took 4.7s
+2026-02-16 01:41:43.190 | INFO     | __main__:run_feedback_loop:801 - Round 44/50 | fb_strength=0.3 | labels_flipped_train=586
+2026-02-16 01:41:47.866 | DEBUG    | __main__:run_feedback_loop:915 -   Round 44 took 4.7s
+2026-02-16 01:41:47.866 | INFO     | __main__:run_feedback_loop:801 - Round 45/50 | fb_strength=0.3 | labels_flipped_train=587
+2026-02-16 01:41:49.079 | DEBUG    | __main__:run_feedback_loop:915 -   Round 1 took 6.0s
+2026-02-16 01:41:49.080 | INFO     | __main__:run_feedback_loop:801 - Round 2/50 | fb_strength=0.6 | labels_flipped_train=444
+2026-02-16 01:41:51.592 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 45...
+2026-02-16 01:41:55.685 | DEBUG    | __main__:run_feedback_loop:915 -   Round 2 took 6.6s
+2026-02-16 01:41:55.685 | INFO     | __main__:run_feedback_loop:801 - Round 3/50 | fb_strength=0.6 | labels_flipped_train=470
+2026-02-16 01:42:04.828 | DEBUG    | __main__:run_feedback_loop:915 -   Round 3 took 9.1s
+2026-02-16 01:42:04.829 | INFO     | __main__:run_feedback_loop:801 - Round 4/50 | fb_strength=0.6 | labels_flipped_train=490
+2026-02-16 01:42:05.854 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 2.5273
+2026-02-16 01:42:11.218 | DEBUG    | __main__:run_feedback_loop:915 -   Round 4 took 6.4s
+2026-02-16 01:42:11.218 | INFO     | __main__:run_feedback_loop:801 - Round 5/50 | fb_strength=0.6 | labels_flipped_train=507
+2026-02-16 01:42:14.590 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.8435
+2026-02-16 01:42:17.434 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 5...
+2026-02-16 01:42:27.284 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 1.5677
+2026-02-16 01:42:35.157 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 1.5943
+2026-02-16 01:42:46.770 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.2735
+2026-02-16 01:42:47.323 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 1.9524
+2026-02-16 01:42:55.577 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.8435
+2026-02-16 01:42:55.577 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 64.0s
+2026-02-16 01:42:55.715 | DEBUG    | __main__:run_feedback_loop:915 -   Round 45 took 67.8s
+2026-02-16 01:42:55.715 | INFO     | __main__:run_feedback_loop:801 - Round 46/50 | fb_strength=0.3 | labels_flipped_train=588
+2026-02-16 01:43:00.051 | DEBUG    | __main__:run_feedback_loop:915 -   Round 46 took 4.3s
+2026-02-16 01:43:00.051 | INFO     | __main__:run_feedback_loop:801 - Round 47/50 | fb_strength=0.3 | labels_flipped_train=590
+2026-02-16 01:43:01.231 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 1.2788
+2026-02-16 01:43:06.272 | DEBUG    | __main__:run_feedback_loop:915 -   Round 47 took 6.2s
+2026-02-16 01:43:06.272 | INFO     | __main__:run_feedback_loop:801 - Round 48/50 | fb_strength=0.3 | labels_flipped_train=590
+2026-02-16 01:43:10.867 | DEBUG    | __main__:run_feedback_loop:915 -   Round 48 took 4.6s
+2026-02-16 01:43:10.867 | INFO     | __main__:run_feedback_loop:801 - Round 49/50 | fb_strength=0.3 | labels_flipped_train=591
+2026-02-16 01:43:15.613 | DEBUG    | __main__:run_feedback_loop:915 -   Round 49 took 4.7s
+2026-02-16 01:43:15.617 | INFO     | __main__:main:1266 - Dataset cls_fb_0.3 completed 50 rounds in 527.9s
+2026-02-16 01:43:15.627 | INFO     | __main__:main:1281 - Checkpoint saved: ['cls_fb_0.1', 'cls_fb_0.3']
+2026-02-16 01:43:15.628 | INFO     | __main__:main:1251 - 
+========================================
+2026-02-16 01:43:15.628 | INFO     | __main__:main:1252 - Processing dataset: cls_fb_0.6 (fb_strength=0.6)
+2026-02-16 01:43:15.629 | INFO     | __main__:main:1253 - ========================================
+2026-02-16 01:43:15.629 | INFO     | __main__:run_feedback_loop:801 - Round 0/50 | fb_strength=0.6 | labels_flipped_train=0
+2026-02-16 01:43:22.306 | DEBUG    | __main__:run_feedback_loop:915 -   Round 0 took 6.7s
+2026-02-16 01:43:22.306 | INFO     | __main__:run_feedback_loop:801 - Round 1/50 | fb_strength=0.6 | labels_flipped_train=347
+2026-02-16 01:43:32.126 | DEBUG    | __main__:run_feedback_loop:915 -   Round 1 took 9.8s
+2026-02-16 01:43:32.126 | INFO     | __main__:run_feedback_loop:801 - Round 2/50 | fb_strength=0.6 | labels_flipped_train=444
+2026-02-16 01:43:35.565 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 1.5231
+2026-02-16 01:43:40.554 | DEBUG    | __main__:run_feedback_loop:915 -   Round 2 took 8.4s
+2026-02-16 01:43:40.554 | INFO     | __main__:run_feedback_loop:801 - Round 3/50 | fb_strength=0.6 | labels_flipped_train=470
+2026-02-16 01:43:46.573 | DEBUG    | __main__:run_feedback_loop:915 -   Round 3 took 6.0s
+2026-02-16 01:43:46.573 | INFO     | __main__:run_feedback_loop:801 - Round 4/50 | fb_strength=0.6 | labels_flipped_train=490
+2026-02-16 01:43:47.941 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.2735
+2026-02-16 01:43:47.941 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 90.5s
+2026-02-16 01:43:48.108 | DEBUG    | __main__:run_feedback_loop:915 -   Round 5 took 96.9s
+2026-02-16 01:43:48.108 | INFO     | __main__:run_feedback_loop:801 - Round 6/50 | fb_strength=0.6 | labels_flipped_train=515
+2026-02-16 01:43:52.231 | DEBUG    | __main__:run_feedback_loop:915 -   Round 4 took 5.7s
+2026-02-16 01:43:52.231 | INFO     | __main__:run_feedback_loop:801 - Round 5/50 | fb_strength=0.6 | labels_flipped_train=507
+2026-02-16 01:43:54.017 | DEBUG    | __main__:run_feedback_loop:915 -   Round 6 took 5.9s
+2026-02-16 01:43:54.017 | INFO     | __main__:run_feedback_loop:801 - Round 7/50 | fb_strength=0.6 | labels_flipped_train=522
+2026-02-16 01:43:57.941 | INFO     | __main__:run_feedback_loop:869 -   Computing Jacobian MAF at round 5...
+2026-02-16 01:44:00.071 | DEBUG    | __main__:run_feedback_loop:915 -   Round 7 took 6.1s
+2026-02-16 01:44:00.071 | INFO     | __main__:run_feedback_loop:801 - Round 8/50 | fb_strength=0.6 | labels_flipped_train=532
+2026-02-16 01:44:06.071 | DEBUG    | __main__:run_feedback_loop:915 -   Round 8 took 6.0s
+2026-02-16 01:44:06.072 | INFO     | __main__:run_feedback_loop:801 - Round 9/50 | fb_strength=0.6 | labels_flipped_train=536
+2026-02-16 01:44:12.273 | DEBUG    | __main__:run_feedback_loop:915 -   Round 9 took 6.2s
+2026-02-16 01:44:12.273 | INFO     | __main__:run_feedback_loop:801 - Round 10/50 | fb_strength=0.6 | labels_flipped_train=545
+2026-02-16 01:44:14.357 | INFO     | __main__:run_feedback_loop:887 -     ensemble_disagreement: Jacobian MAF = 1.5943
+2026-02-16 01:44:18.194 | DEBUG    | __main__:run_feedback_loop:915 -   Round 10 took 5.9s
+2026-02-16 01:44:18.194 | INFO     | __main__:run_feedback_loop:801 - Round 11/50 | fb_strength=0.6 | labels_flipped_train=552
+2026-02-16 01:44:22.798 | DEBUG    | __main__:run_feedback_loop:915 -   Round 11 took 4.6s
+2026-02-16 01:44:22.798 | INFO     | __main__:run_feedback_loop:801 - Round 12/50 | fb_strength=0.6 | labels_flipped_train=559
+2026-02-16 01:44:25.156 | INFO     | __main__:run_feedback_loop:887 -     conformal_aci: Jacobian MAF = 1.2735
+2026-02-16 01:44:27.864 | DEBUG    | __main__:run_feedback_loop:915 -   Round 12 took 5.1s
+2026-02-16 01:44:27.864 | INFO     | __main__:run_feedback_loop:801 - Round 13/50 | fb_strength=0.6 | labels_flipped_train=566
+2026-02-16 01:44:33.196 | DEBUG    | __main__:run_feedback_loop:915 -   Round 13 took 5.3s
+2026-02-16 01:44:33.196 | INFO     | __main__:run_feedback_loop:801 - Round 14/50 | fb_strength=0.6 | labels_flipped_train=571
+2026-02-16 01:44:39.126 | DEBUG    | __main__:run_feedback_loop:915 -   Round 14 took 5.9s
+2026-02-16 01:44:39.126 | INFO     | __main__:run_feedback_loop:801 - Round 15/50 | fb_strength=0.6 | labels_flipped_train=575
+2026-02-16 01:44:40.651 | INFO     | __main__:run_feedback_loop:887 -     platt_scaling: Jacobian MAF = 1.2788
+2026-02-16 01:44:47.567 | DEBUG    | __main__:run_feedback_loop:915 -   Round 15 took 8.4s
+2026-02-16 01:44:47.567 | INFO     | __main__:run_feedback_loop:801 - Round 16/50 | fb_strength=0.6 | labels_flipped_train=580
+2026-02-16 01:44:56.957 | DEBUG    | __main__:run_feedback_loop:915 -   Round 16 took 9.4s
+2026-02-16 01:44:56.958 | INFO     | __main__:run_feedback_loop:801 - Round 17/50 | fb_strength=0.6 | labels_flipped_train=585
+2026-02-16 01:45:03.185 | DEBUG    | __main__:run_feedback_loop:915 -   Round 17 took 6.2s
+2026-02-16 01:45:03.186 | INFO     | __main__:run_feedback_loop:801 - Round 18/50 | fb_strength=0.6 | labels_flipped_train=586
+2026-02-16 01:45:08.239 | DEBUG    | __main__:run_feedback_loop:915 -   Round 18 took 5.1s
+2026-02-16 01:45:08.239 | INFO     | __main__:run_feedback_loop:801 - Round 19/50 | fb_strength=0.6 | labels_flipped_train=587
+2026-02-16 01:45:13.803 | DEBUG    | __main__:run_feedback_loop:915 -   Round 19 took 5.6s
+2026-02-16 01:45:13.803 | INFO     | __main__:run_feedback_loop:801 - Round 20/50 | fb_strength=0.6 | labels_flipped_train=591
+2026-02-16 01:45:14.412 | INFO     | __main__:run_feedback_loop:887 -     bootstrap_calibration: Jacobian MAF = 1.5231
+2026-02-16 01:45:19.283 | DEBUG    | __main__:run_feedback_loop:915 -   Round 20 took 5.5s
+2026-02-16 01:45:19.283 | INFO     | __main__:run_feedback_loop:801 - Round 21/50 | fb_strength=0.6 | labels_flipped_train=594
+2026-02-16 01:45:20.665 | ERROR    | __main__:run_feedback_loop:860 - Method ensemble_disagreement failed at round 21
+Traceback (most recent call last):
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 1301, in <module>
+    )
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 1238, in main
+    completed_datasets = set(checkpoint.get("completed_datasets", []))
+                             │          └ <method 'get' of 'dict' objects>
+                             └ {'all_results': {'cls_fb_0.1': {'ensemble_disagreement': {'ece_scalar': [0.09751900142587962, 0.11666844044710807, 0.16171860...
+
+> File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 812, in run_feedback_loop
+    probs = method.predict_proba(X_test)
+            │      │             └ array([[-1.28726752e+00,  4.05211711e+00,  1.89953422e+00, ...,
+            │      │                       -5.27880045e+00,  2.22117314e+00,  2.73207644e+00],
+            │      │                ...
+            │      └ <function EnsembleDisagreement.predict_proba at 0x782b80d70ee0>
+            └ <__main__.EnsembleDisagreement object at 0x782b80891630>
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 311, in predict_proba
+    all_probs = np.array([m.predict_proba(X)[:, 1] for m in self.models])
+                │  │                      │                 │    └ [RandomForestClassifier(max_depth=10, n_jobs=1, random_state=42), RandomForestClassifier(max_depth=10, n_jobs=1, random_state...
+                │  │                      │                 └ <__main__.EnsembleDisagreement object at 0x782b80891630>
+                │  │                      └ array([[-1.28726752e+00,  4.05211711e+00,  1.89953422e+00, ...,
+                │  │                                -5.27880045e+00,  2.22117314e+00,  2.73207644e+00],
+                │  │                         ...
+                │  └ <built-in function array>
+                └ <module 'numpy' from '/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_ar...
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 311, in <listcomp>
+    all_probs = np.array([m.predict_proba(X)[:, 1] for m in self.models])
+                │  │      │ │             │            └ RandomForestClassifier(max_depth=10, n_jobs=1, random_state=42)
+                │  │      │ │             └ array([[-1.28726752e+00,  4.05211711e+00,  1.89953422e+00, ...,
+                │  │      │ │                       -5.27880045e+00,  2.22117314e+00,  2.73207644e+00],
+                │  │      │ │                ...
+                │  │      │ └ <function ForestClassifier.predict_proba at 0x782b80cc3e20>
+                │  │      └ RandomForestClassifier(max_depth=10, n_jobs=1, random_state=42)
+                │  └ <built-in function array>
+                └ <module 'numpy' from '/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_ar...
+
+IndexError: index 1 is out of bounds for axis 1 with size 1
+2026-02-16 01:45:22.281 | ERROR    | __main__:<module>:1301 - An error has been caught in function '<module>', process 'MainProcess' (201613), thread 'MainThread' (132128898369344):
+Traceback (most recent call last):
+
+> File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 1301, in <module>
+    )
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 1238, in main
+    completed_datasets = set(checkpoint.get("completed_datasets", []))
+                             │          └ <method 'get' of 'dict' objects>
+                             └ {'all_results': {'cls_fb_0.1': {'ensemble_disagreement': {'ece_scalar': [0.09751900142587962, 0.11666844044710807, 0.16171860...
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 896, in run_feedback_loop
+    train_probs = primary_method.predict_proba(X_train)
+                  │              │             └ array([[-2.07927872, -2.2662251 , -0.74689738, ..., -2.97830594,
+                  │              │                        1.83066278,  0.30662284],
+                  │              │                      [ 2.22857457,  0.0...
+                  │              └ <function EnsembleDisagreement.predict_proba at 0x782b80d70ee0>
+                  └ <__main__.EnsembleDisagreement object at 0x782b80891630>
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 311, in predict_proba
+    all_probs = np.array([m.predict_proba(X)[:, 1] for m in self.models])
+                │  │                      │                 │    └ [RandomForestClassifier(max_depth=10, n_jobs=1, random_state=42), RandomForestClassifier(max_depth=10, n_jobs=1, random_state...
+                │  │                      │                 └ <__main__.EnsembleDisagreement object at 0x782b80891630>
+                │  │                      └ array([[-2.07927872, -2.2662251 , -0.74689738, ..., -2.97830594,
+                │  │                                 1.83066278,  0.30662284],
+                │  │                               [ 2.22857457,  0.0...
+                │  └ <built-in function array>
+                └ <module 'numpy' from '/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_ar...
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 311, in <listcomp>
+    all_probs = np.array([m.predict_proba(X)[:, 1] for m in self.models])
+                │  │      │ │             │            └ RandomForestClassifier(max_depth=10, n_jobs=1, random_state=42)
+                │  │      │ │             └ array([[-2.07927872, -2.2662251 , -0.74689738, ..., -2.97830594,
+                │  │      │ │                        1.83066278,  0.30662284],
+                │  │      │ │                      [ 2.22857457,  0.0...
+                │  │      │ └ <function ForestClassifier.predict_proba at 0x782b80cc3e20>
+                │  │      └ RandomForestClassifier(max_depth=10, n_jobs=1, random_state=42)
+                │  └ <built-in function array>
+                └ <module 'numpy' from '/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_ar...
+
+IndexError: index 1 is out of bounds for axis 1 with size 1
+2026-02-16 01:45:26.778 | INFO     | __main__:run_feedback_loop:887 -     uncalibrated_baseline: Jacobian MAF = 1.2735
+2026-02-16 01:45:26.778 | INFO     | __main__:run_feedback_loop:892 -   Jacobian computation took 88.8s
+2026-02-16 01:45:26.942 | DEBUG    | __main__:run_feedback_loop:915 -   Round 5 took 94.7s
+2026-02-16 01:45:26.943 | INFO     | __main__:run_feedback_loop:801 - Round 6/50 | fb_strength=0.6 | labels_flipped_train=515
+2026-02-16 01:45:31.869 | DEBUG    | __main__:run_feedback_loop:915 -   Round 6 took 4.9s
+2026-02-16 01:45:31.869 | INFO     | __main__:run_feedback_loop:801 - Round 7/50 | fb_strength=0.6 | labels_flipped_train=522
+2026-02-16 01:45:36.653 | DEBUG    | __main__:run_feedback_loop:915 -   Round 7 took 4.8s
+2026-02-16 01:45:36.654 | INFO     | __main__:run_feedback_loop:801 - Round 8/50 | fb_strength=0.6 | labels_flipped_train=532
+2026-02-16 01:45:41.892 | DEBUG    | __main__:run_feedback_loop:915 -   Round 8 took 5.2s
+2026-02-16 01:45:41.892 | INFO     | __main__:run_feedback_loop:801 - Round 9/50 | fb_strength=0.6 | labels_flipped_train=536
+2026-02-16 01:45:46.814 | DEBUG    | __main__:run_feedback_loop:915 -   Round 9 took 4.9s
+2026-02-16 01:45:46.814 | INFO     | __main__:run_feedback_loop:801 - Round 10/50 | fb_strength=0.6 | labels_flipped_train=545
+2026-02-16 01:45:53.615 | DEBUG    | __main__:run_feedback_loop:915 -   Round 10 took 6.8s
+2026-02-16 01:45:53.615 | INFO     | __main__:run_feedback_loop:801 - Round 11/50 | fb_strength=0.6 | labels_flipped_train=552
+2026-02-16 01:45:57.953 | DEBUG    | __main__:run_feedback_loop:915 -   Round 11 took 4.3s
+2026-02-16 01:45:57.953 | INFO     | __main__:run_feedback_loop:801 - Round 12/50 | fb_strength=0.6 | labels_flipped_train=559
+2026-02-16 01:46:02.641 | DEBUG    | __main__:run_feedback_loop:915 -   Round 12 took 4.7s
+2026-02-16 01:46:02.641 | INFO     | __main__:run_feedback_loop:801 - Round 13/50 | fb_strength=0.6 | labels_flipped_train=566
+2026-02-16 01:46:07.238 | DEBUG    | __main__:run_feedback_loop:915 -   Round 13 took 4.6s
+2026-02-16 01:46:07.239 | INFO     | __main__:run_feedback_loop:801 - Round 14/50 | fb_strength=0.6 | labels_flipped_train=571
+2026-02-16 01:46:11.875 | DEBUG    | __main__:run_feedback_loop:915 -   Round 14 took 4.6s
+2026-02-16 01:46:11.875 | INFO     | __main__:run_feedback_loop:801 - Round 15/50 | fb_strength=0.6 | labels_flipped_train=575
+2026-02-16 01:46:17.726 | DEBUG    | __main__:run_feedback_loop:915 -   Round 15 took 5.9s
+2026-02-16 01:46:17.726 | INFO     | __main__:run_feedback_loop:801 - Round 16/50 | fb_strength=0.6 | labels_flipped_train=580
+2026-02-16 01:46:22.266 | DEBUG    | __main__:run_feedback_loop:915 -   Round 16 took 4.5s
+2026-02-16 01:46:22.266 | INFO     | __main__:run_feedback_loop:801 - Round 17/50 | fb_strength=0.6 | labels_flipped_train=585
+2026-02-16 01:46:26.765 | DEBUG    | __main__:run_feedback_loop:915 -   Round 17 took 4.5s
+2026-02-16 01:46:26.765 | INFO     | __main__:run_feedback_loop:801 - Round 18/50 | fb_strength=0.6 | labels_flipped_train=586
+2026-02-16 01:46:30.574 | DEBUG    | __main__:run_feedback_loop:915 -   Round 18 took 3.8s
+2026-02-16 01:46:30.574 | INFO     | __main__:run_feedback_loop:801 - Round 19/50 | fb_strength=0.6 | labels_flipped_train=587
+2026-02-16 01:46:34.392 | DEBUG    | __main__:run_feedback_loop:915 -   Round 19 took 3.8s
+2026-02-16 01:46:34.392 | INFO     | __main__:run_feedback_loop:801 - Round 20/50 | fb_strength=0.6 | labels_flipped_train=591
+2026-02-16 01:46:38.436 | DEBUG    | __main__:run_feedback_loop:915 -   Round 20 took 4.0s
+2026-02-16 01:46:38.436 | INFO     | __main__:run_feedback_loop:801 - Round 21/50 | fb_strength=0.6 | labels_flipped_train=594
+2026-02-16 01:46:39.690 | ERROR    | __main__:run_feedback_loop:860 - Method ensemble_disagreement failed at round 21
+Traceback (most recent call last):
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 1318, in <module>
+    main()
+    └ <function main at 0x7ccf899f20e0>
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 1256, in main
+    results, jac_maf, actual_rounds = run_feedback_loop(
+    │        │                        └ <function run_feedback_loop at 0x7ccf899f1b40>
+    │        └ {'ensemble_disagreement': {'5': 1.3280147626078593, '25': 2.0156277266689355, '45': 2.52734075564476}, 'conformal_aci': {'5':...
+    └ {'ensemble_disagreement': {'ece_scalar': [0.09751900142587962, 0.16655749322751628, 0.25124982966212467, 0.3103071795266067, ...
+
+> File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 812, in run_feedback_loop
+    probs = method.predict_proba(X_test)
+            │      │             └ array([[-1.28726752e+00,  4.05211711e+00,  1.89953422e+00, ...,
+            │      │                       -5.27880045e+00,  2.22117314e+00,  2.73207644e+00],
+            │      │                ...
+            │      └ <function EnsembleDisagreement.predict_proba at 0x7ccf899f0ee0>
+            └ <__main__.EnsembleDisagreement object at 0x7ccf89481cf0>
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 311, in predict_proba
+    all_probs = np.array([m.predict_proba(X)[:, 1] for m in self.models])
+                │  │                      │                 │    └ [RandomForestClassifier(max_depth=10, n_jobs=1, random_state=42), RandomForestClassifier(max_depth=10, n_jobs=1, random_state...
+                │  │                      │                 └ <__main__.EnsembleDisagreement object at 0x7ccf89481cf0>
+                │  │                      └ array([[-1.28726752e+00,  4.05211711e+00,  1.89953422e+00, ...,
+                │  │                                -5.27880045e+00,  2.22117314e+00,  2.73207644e+00],
+                │  │                         ...
+                │  └ <built-in function array>
+                └ <module 'numpy' from '/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_ar...
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 311, in <listcomp>
+    all_probs = np.array([m.predict_proba(X)[:, 1] for m in self.models])
+                │  │      │ │             │            └ RandomForestClassifier(max_depth=10, n_jobs=1, random_state=42)
+                │  │      │ │             └ array([[-1.28726752e+00,  4.05211711e+00,  1.89953422e+00, ...,
+                │  │      │ │                       -5.27880045e+00,  2.22117314e+00,  2.73207644e+00],
+                │  │      │ │                ...
+                │  │      │ └ <function ForestClassifier.predict_proba at 0x7ccf8993fe20>
+                │  │      └ RandomForestClassifier(max_depth=10, n_jobs=1, random_state=42)
+                │  └ <built-in function array>
+                └ <module 'numpy' from '/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_ar...
+
+IndexError: index 1 is out of bounds for axis 1 with size 1
+2026-02-16 01:46:40.658 | ERROR    | __main__:<module>:1318 - An error has been caught in function '<module>', process 'MainProcess' (209859), thread 'MainThread' (137231466628928):
+Traceback (most recent call last):
+
+> File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 1318, in <module>
+    main()
+    └ <function main at 0x7ccf899f20e0>
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 1256, in main
+    results, jac_maf, actual_rounds = run_feedback_loop(
+    │        │                        └ <function run_feedback_loop at 0x7ccf899f1b40>
+    │        └ {'ensemble_disagreement': {'5': 1.3280147626078593, '25': 2.0156277266689355, '45': 2.52734075564476}, 'conformal_aci': {'5':...
+    └ {'ensemble_disagreement': {'ece_scalar': [0.09751900142587962, 0.16655749322751628, 0.25124982966212467, 0.3103071795266067, ...
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 896, in run_feedback_loop
+    train_probs = primary_method.predict_proba(X_train)
+                  │              │             └ array([[-2.07927872, -2.2662251 , -0.74689738, ..., -2.97830594,
+                  │              │                        1.83066278,  0.30662284],
+                  │              │                      [ 2.22857457,  0.0...
+                  │              └ <function EnsembleDisagreement.predict_proba at 0x7ccf899f0ee0>
+                  └ <__main__.EnsembleDisagreement object at 0x7ccf89481cf0>
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 311, in predict_proba
+    all_probs = np.array([m.predict_proba(X)[:, 1] for m in self.models])
+                │  │                      │                 │    └ [RandomForestClassifier(max_depth=10, n_jobs=1, random_state=42), RandomForestClassifier(max_depth=10, n_jobs=1, random_state...
+                │  │                      │                 └ <__main__.EnsembleDisagreement object at 0x7ccf89481cf0>
+                │  │                      └ array([[-2.07927872, -2.2662251 , -0.74689738, ..., -2.97830594,
+                │  │                                 1.83066278,  0.30662284],
+                │  │                               [ 2.22857457,  0.0...
+                │  └ <built-in function array>
+                └ <module 'numpy' from '/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_ar...
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method.py", line 311, in <listcomp>
+    all_probs = np.array([m.predict_proba(X)[:, 1] for m in self.models])
+                │  │      │ │             │            └ RandomForestClassifier(max_depth=10, n_jobs=1, random_state=42)
+                │  │      │ │             └ array([[-2.07927872, -2.2662251 , -0.74689738, ..., -2.97830594,
+                │  │      │ │                        1.83066278,  0.30662284],
+                │  │      │ │                      [ 2.22857457,  0.0...
+                │  │      │ └ <function ForestClassifier.predict_proba at 0x7ccf8993fe20>
+                │  │      └ RandomForestClassifier(max_depth=10, n_jobs=1, random_state=42)
+                │  └ <built-in function array>
+                └ <module 'numpy' from '/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_ar...
+
+IndexError: index 1 is out of bounds for axis 1 with size 1
+2026-02-16 01:49:38.872 | INFO     | __main__:main:1244 - ============================================================
+2026-02-16 01:49:38.872 | INFO     | __main__:main:1245 - MAF Classification Experiment: Feedback Loop Calibration Stability
+2026-02-16 01:49:38.872 | INFO     | __main__:main:1246 - ============================================================
+2026-02-16 01:49:38.872 | INFO     | __main__:main:1254 - Using full data: /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_data_out.json
+2026-02-16 01:49:38.909 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.1: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.1
+2026-02-16 01:49:38.923 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.3: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.3
+2026-02-16 01:49:38.936 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.6: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.6
+2026-02-16 01:49:38.937 | INFO     | __main__:main:1264 - Loaded 3 datasets
+2026-02-16 01:49:38.940 | INFO     | __main__:main:1278 - Resumed from checkpoint: completed={'cls_fb_0.1', 'cls_fb_0.3'}
+2026-02-16 01:49:38.940 | INFO     | __main__:main:1287 - Skipping cls_fb_0.1 — already completed in checkpoint
+2026-02-16 01:49:38.940 | INFO     | __main__:main:1287 - Skipping cls_fb_0.3 — already completed in checkpoint
+2026-02-16 01:49:38.940 | INFO     | __main__:main:1290 - 
+========================================
+2026-02-16 01:49:38.940 | INFO     | __main__:main:1291 - Processing dataset: cls_fb_0.6 (fb_strength=0.6)
+2026-02-16 01:49:38.940 | INFO     | __main__:main:1292 - ========================================
+2026-02-16 01:49:38.940 | INFO     | __main__:run_feedback_loop:840 - Round 0/50 | fb_strength=0.6 | labels_flipped_train=0
+2026-02-16 01:49:44.056 | DEBUG    | __main__:run_feedback_loop:954 -   Round 0 took 5.1s
+2026-02-16 01:49:44.057 | INFO     | __main__:run_feedback_loop:840 - Round 1/50 | fb_strength=0.6 | labels_flipped_train=347
+2026-02-16 01:49:50.369 | DEBUG    | __main__:run_feedback_loop:954 -   Round 1 took 6.3s
+2026-02-16 01:49:50.369 | INFO     | __main__:run_feedback_loop:840 - Round 2/50 | fb_strength=0.6 | labels_flipped_train=444
+2026-02-16 01:49:55.553 | DEBUG    | __main__:run_feedback_loop:954 -   Round 2 took 5.2s
+2026-02-16 01:49:55.553 | INFO     | __main__:run_feedback_loop:840 - Round 3/50 | fb_strength=0.6 | labels_flipped_train=470
+2026-02-16 01:50:00.217 | DEBUG    | __main__:run_feedback_loop:954 -   Round 3 took 4.7s
+2026-02-16 01:50:00.217 | INFO     | __main__:run_feedback_loop:840 - Round 4/50 | fb_strength=0.6 | labels_flipped_train=490
+2026-02-16 01:50:05.656 | DEBUG    | __main__:run_feedback_loop:954 -   Round 4 took 5.4s
+2026-02-16 01:50:05.656 | INFO     | __main__:run_feedback_loop:840 - Round 5/50 | fb_strength=0.6 | labels_flipped_train=507
+2026-02-16 01:50:11.088 | INFO     | __main__:run_feedback_loop:908 -   Computing Jacobian MAF at round 5...
+2026-02-16 01:50:25.177 | INFO     | __main__:run_feedback_loop:926 -     ensemble_disagreement: Jacobian MAF = 1.5943
+2026-02-16 01:50:35.689 | INFO     | __main__:run_feedback_loop:926 -     conformal_aci: Jacobian MAF = 1.2735
+2026-02-16 01:50:48.150 | INFO     | __main__:run_feedback_loop:926 -     platt_scaling: Jacobian MAF = 1.2788
+2026-02-16 01:51:10.026 | INFO     | __main__:run_feedback_loop:926 -     bootstrap_calibration: Jacobian MAF = 1.5231
+2026-02-16 01:51:19.608 | INFO     | __main__:run_feedback_loop:926 -     uncalibrated_baseline: Jacobian MAF = 1.2735
+2026-02-16 01:51:19.608 | INFO     | __main__:run_feedback_loop:931 -   Jacobian computation took 68.5s
+2026-02-16 01:51:19.768 | DEBUG    | __main__:run_feedback_loop:954 -   Round 5 took 74.1s
+2026-02-16 01:51:19.768 | INFO     | __main__:run_feedback_loop:840 - Round 6/50 | fb_strength=0.6 | labels_flipped_train=515
+2026-02-16 01:51:24.344 | DEBUG    | __main__:run_feedback_loop:954 -   Round 6 took 4.6s
+2026-02-16 01:51:24.345 | INFO     | __main__:run_feedback_loop:840 - Round 7/50 | fb_strength=0.6 | labels_flipped_train=522
+2026-02-16 01:51:30.159 | DEBUG    | __main__:run_feedback_loop:954 -   Round 7 took 5.8s
+2026-02-16 01:51:30.159 | INFO     | __main__:run_feedback_loop:840 - Round 8/50 | fb_strength=0.6 | labels_flipped_train=532
+2026-02-16 01:51:34.598 | DEBUG    | __main__:run_feedback_loop:954 -   Round 8 took 4.4s
+2026-02-16 01:51:34.598 | INFO     | __main__:run_feedback_loop:840 - Round 9/50 | fb_strength=0.6 | labels_flipped_train=536
+2026-02-16 01:51:38.881 | DEBUG    | __main__:run_feedback_loop:954 -   Round 9 took 4.3s
+2026-02-16 01:51:38.881 | INFO     | __main__:run_feedback_loop:840 - Round 10/50 | fb_strength=0.6 | labels_flipped_train=545
+2026-02-16 01:51:43.165 | DEBUG    | __main__:run_feedback_loop:954 -   Round 10 took 4.3s
+2026-02-16 01:51:43.165 | INFO     | __main__:run_feedback_loop:840 - Round 11/50 | fb_strength=0.6 | labels_flipped_train=552
+2026-02-16 01:51:48.316 | DEBUG    | __main__:run_feedback_loop:954 -   Round 11 took 5.2s
+2026-02-16 01:51:48.317 | INFO     | __main__:run_feedback_loop:840 - Round 12/50 | fb_strength=0.6 | labels_flipped_train=559
+2026-02-16 01:51:54.710 | DEBUG    | __main__:run_feedback_loop:954 -   Round 12 took 6.4s
+2026-02-16 01:51:54.710 | INFO     | __main__:run_feedback_loop:840 - Round 13/50 | fb_strength=0.6 | labels_flipped_train=566
+2026-02-16 01:51:59.653 | DEBUG    | __main__:run_feedback_loop:954 -   Round 13 took 4.9s
+2026-02-16 01:51:59.653 | INFO     | __main__:run_feedback_loop:840 - Round 14/50 | fb_strength=0.6 | labels_flipped_train=571
+2026-02-16 01:52:05.179 | DEBUG    | __main__:run_feedback_loop:954 -   Round 14 took 5.5s
+2026-02-16 01:52:05.180 | INFO     | __main__:run_feedback_loop:840 - Round 15/50 | fb_strength=0.6 | labels_flipped_train=575
+2026-02-16 01:52:09.613 | DEBUG    | __main__:run_feedback_loop:954 -   Round 15 took 4.4s
+2026-02-16 01:52:09.613 | INFO     | __main__:run_feedback_loop:840 - Round 16/50 | fb_strength=0.6 | labels_flipped_train=580
+2026-02-16 01:52:13.577 | DEBUG    | __main__:run_feedback_loop:954 -   Round 16 took 4.0s
+2026-02-16 01:52:13.578 | INFO     | __main__:run_feedback_loop:840 - Round 17/50 | fb_strength=0.6 | labels_flipped_train=585
+2026-02-16 01:52:16.996 | DEBUG    | __main__:run_feedback_loop:954 -   Round 17 took 3.4s
+2026-02-16 01:52:16.996 | INFO     | __main__:run_feedback_loop:840 - Round 18/50 | fb_strength=0.6 | labels_flipped_train=586
+2026-02-16 01:52:20.498 | DEBUG    | __main__:run_feedback_loop:954 -   Round 18 took 3.5s
+2026-02-16 01:52:20.499 | INFO     | __main__:run_feedback_loop:840 - Round 19/50 | fb_strength=0.6 | labels_flipped_train=587
+2026-02-16 01:52:23.783 | DEBUG    | __main__:run_feedback_loop:954 -   Round 19 took 3.3s
+2026-02-16 01:52:23.783 | INFO     | __main__:run_feedback_loop:840 - Round 20/50 | fb_strength=0.6 | labels_flipped_train=591
+2026-02-16 01:52:26.918 | DEBUG    | __main__:run_feedback_loop:954 -   Round 20 took 3.1s
+2026-02-16 01:52:26.918 | INFO     | __main__:run_feedback_loop:840 - Round 21/50 | fb_strength=0.6 | labels_flipped_train=594
+2026-02-16 01:52:29.573 | DEBUG    | __main__:run_feedback_loop:954 -   Round 21 took 2.7s
+2026-02-16 01:52:29.573 | INFO     | __main__:run_feedback_loop:840 - Round 22/50 | fb_strength=0.6 | labels_flipped_train=594
+2026-02-16 01:52:32.499 | DEBUG    | __main__:run_feedback_loop:954 -   Round 22 took 2.9s
+2026-02-16 01:52:32.499 | INFO     | __main__:run_feedback_loop:840 - Round 23/50 | fb_strength=0.6 | labels_flipped_train=594
+2026-02-16 01:52:36.280 | DEBUG    | __main__:run_feedback_loop:954 -   Round 23 took 3.8s
+2026-02-16 01:52:36.281 | INFO     | __main__:run_feedback_loop:840 - Round 24/50 | fb_strength=0.6 | labels_flipped_train=594
+2026-02-16 01:52:38.846 | DEBUG    | __main__:run_feedback_loop:954 -   Round 24 took 2.6s
+2026-02-16 01:52:38.847 | INFO     | __main__:run_feedback_loop:840 - Round 25/50 | fb_strength=0.6 | labels_flipped_train=594
+2026-02-16 01:52:41.142 | INFO     | __main__:run_feedback_loop:908 -   Computing Jacobian MAF at round 25...
+2026-02-16 01:52:48.822 | INFO     | __main__:run_feedback_loop:926 -     ensemble_disagreement: Jacobian MAF = 1.1875
+2026-02-16 01:52:54.359 | INFO     | __main__:run_feedback_loop:926 -     conformal_aci: Jacobian MAF = 2.6881
+2026-02-16 01:53:01.906 | INFO     | __main__:run_feedback_loop:926 -     platt_scaling: Jacobian MAF = 3.3454
+2026-02-16 01:53:23.232 | INFO     | __main__:run_feedback_loop:926 -     bootstrap_calibration: Jacobian MAF = 3.1782
+2026-02-16 01:53:29.196 | INFO     | __main__:run_feedback_loop:926 -     uncalibrated_baseline: Jacobian MAF = 2.6881
+2026-02-16 01:53:29.197 | INFO     | __main__:run_feedback_loop:931 -   Jacobian computation took 48.1s
+2026-02-16 01:53:29.310 | DEBUG    | __main__:run_feedback_loop:954 -   Round 25 took 50.5s
+2026-02-16 01:53:29.310 | INFO     | __main__:run_feedback_loop:840 - Round 26/50 | fb_strength=0.6 | labels_flipped_train=594
+2026-02-16 01:53:32.376 | DEBUG    | __main__:run_feedback_loop:954 -   Round 26 took 3.1s
+2026-02-16 01:53:32.376 | INFO     | __main__:run_feedback_loop:840 - Round 27/50 | fb_strength=0.6 | labels_flipped_train=594
+2026-02-16 01:53:35.069 | DEBUG    | __main__:run_feedback_loop:954 -   Round 27 took 2.7s
+2026-02-16 01:53:35.069 | INFO     | __main__:run_feedback_loop:840 - Round 28/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:53:37.115 | DEBUG    | __main__:run_feedback_loop:954 -   Round 28 took 2.0s
+2026-02-16 01:53:37.115 | INFO     | __main__:run_feedback_loop:840 - Round 29/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:53:38.895 | DEBUG    | __main__:compute_smooth_ece:262 - Smooth ECE failed, falling back to binned ECE
+2026-02-16 01:53:39.166 | DEBUG    | __main__:run_feedback_loop:954 -   Round 29 took 2.1s
+2026-02-16 01:53:39.166 | INFO     | __main__:run_feedback_loop:840 - Round 30/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:53:42.399 | DEBUG    | __main__:compute_smooth_ece:262 - Smooth ECE failed, falling back to binned ECE
+2026-02-16 01:53:42.704 | DEBUG    | __main__:run_feedback_loop:954 -   Round 30 took 3.5s
+2026-02-16 01:53:42.705 | INFO     | __main__:run_feedback_loop:840 - Round 31/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:53:44.890 | DEBUG    | __main__:run_feedback_loop:954 -   Round 31 took 2.2s
+2026-02-16 01:53:44.891 | INFO     | __main__:run_feedback_loop:840 - Round 32/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:53:46.678 | DEBUG    | __main__:compute_smooth_ece:262 - Smooth ECE failed, falling back to binned ECE
+2026-02-16 01:53:46.946 | DEBUG    | __main__:run_feedback_loop:954 -   Round 32 took 2.1s
+2026-02-16 01:53:46.947 | INFO     | __main__:run_feedback_loop:840 - Round 33/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:53:48.959 | DEBUG    | __main__:run_feedback_loop:954 -   Round 33 took 2.0s
+2026-02-16 01:53:48.959 | INFO     | __main__:run_feedback_loop:840 - Round 34/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:53:50.999 | DEBUG    | __main__:run_feedback_loop:954 -   Round 34 took 2.0s
+2026-02-16 01:53:50.999 | INFO     | __main__:run_feedback_loop:840 - Round 35/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:53:53.093 | DEBUG    | __main__:run_feedback_loop:954 -   Round 35 took 2.1s
+2026-02-16 01:53:53.093 | INFO     | __main__:run_feedback_loop:840 - Round 36/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:53:55.359 | DEBUG    | __main__:run_feedback_loop:954 -   Round 36 took 2.3s
+2026-02-16 01:53:55.359 | INFO     | __main__:run_feedback_loop:840 - Round 37/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:53:57.079 | DEBUG    | __main__:compute_smooth_ece:262 - Smooth ECE failed, falling back to binned ECE
+2026-02-16 01:53:57.469 | DEBUG    | __main__:run_feedback_loop:954 -   Round 37 took 2.1s
+2026-02-16 01:53:57.469 | INFO     | __main__:run_feedback_loop:840 - Round 38/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:53:59.150 | DEBUG    | __main__:compute_smooth_ece:262 - Smooth ECE failed, falling back to binned ECE
+2026-02-16 01:53:59.400 | DEBUG    | __main__:run_feedback_loop:954 -   Round 38 took 1.9s
+2026-02-16 01:53:59.400 | INFO     | __main__:run_feedback_loop:840 - Round 39/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:54:00.931 | DEBUG    | __main__:compute_smooth_ece:262 - Smooth ECE failed, falling back to binned ECE
+2026-02-16 01:54:01.192 | DEBUG    | __main__:run_feedback_loop:954 -   Round 39 took 1.8s
+2026-02-16 01:54:01.192 | INFO     | __main__:run_feedback_loop:840 - Round 40/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:54:03.339 | DEBUG    | __main__:run_feedback_loop:954 -   Round 40 took 2.1s
+2026-02-16 01:54:03.339 | INFO     | __main__:run_feedback_loop:840 - Round 41/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:54:05.384 | DEBUG    | __main__:run_feedback_loop:954 -   Round 41 took 2.0s
+2026-02-16 01:54:05.385 | INFO     | __main__:run_feedback_loop:840 - Round 42/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:54:07.681 | DEBUG    | __main__:run_feedback_loop:954 -   Round 42 took 2.3s
+2026-02-16 01:54:07.681 | INFO     | __main__:run_feedback_loop:840 - Round 43/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:54:09.649 | DEBUG    | __main__:run_feedback_loop:954 -   Round 43 took 2.0s
+2026-02-16 01:54:09.649 | INFO     | __main__:run_feedback_loop:840 - Round 44/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:54:11.745 | DEBUG    | __main__:run_feedback_loop:954 -   Round 44 took 2.1s
+2026-02-16 01:54:11.745 | INFO     | __main__:run_feedback_loop:840 - Round 45/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:54:13.591 | INFO     | __main__:run_feedback_loop:908 -   Computing Jacobian MAF at round 45...
+2026-02-16 01:54:22.216 | INFO     | __main__:run_feedback_loop:926 -     ensemble_disagreement: Jacobian MAF = 3.1377
+2026-02-16 01:54:27.452 | INFO     | __main__:run_feedback_loop:926 -     conformal_aci: Jacobian MAF = 2.8448
+2026-02-16 01:54:35.333 | INFO     | __main__:run_feedback_loop:926 -     platt_scaling: Jacobian MAF = 3.4578
+2026-02-16 01:54:53.187 | INFO     | __main__:run_feedback_loop:926 -     bootstrap_calibration: Jacobian MAF = 3.8465
+2026-02-16 01:54:58.732 | INFO     | __main__:run_feedback_loop:926 -     uncalibrated_baseline: Jacobian MAF = 2.8448
+2026-02-16 01:54:58.732 | INFO     | __main__:run_feedback_loop:931 -   Jacobian computation took 45.1s
+2026-02-16 01:54:58.844 | DEBUG    | __main__:run_feedback_loop:954 -   Round 45 took 47.1s
+2026-02-16 01:54:58.844 | INFO     | __main__:run_feedback_loop:840 - Round 46/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:55:00.951 | DEBUG    | __main__:run_feedback_loop:954 -   Round 46 took 2.1s
+2026-02-16 01:55:00.951 | INFO     | __main__:run_feedback_loop:840 - Round 47/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:55:02.895 | DEBUG    | __main__:run_feedback_loop:954 -   Round 47 took 1.9s
+2026-02-16 01:55:02.895 | INFO     | __main__:run_feedback_loop:840 - Round 48/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:55:04.902 | DEBUG    | __main__:run_feedback_loop:954 -   Round 48 took 2.0s
+2026-02-16 01:55:04.902 | INFO     | __main__:run_feedback_loop:840 - Round 49/50 | fb_strength=0.6 | labels_flipped_train=595
+2026-02-16 01:55:07.200 | DEBUG    | __main__:run_feedback_loop:954 -   Round 49 took 2.3s
+2026-02-16 01:55:07.205 | INFO     | __main__:main:1305 - Dataset cls_fb_0.6 completed 50 rounds in 328.3s
+2026-02-16 01:55:07.224 | INFO     | __main__:main:1320 - Checkpoint saved: ['cls_fb_0.1', 'cls_fb_0.3', 'cls_fb_0.6']
+2026-02-16 01:55:07.224 | INFO     | __main__:main:1323 - 
+========================================
+2026-02-16 01:55:07.224 | INFO     | __main__:main:1324 - Running analysis...
+2026-02-16 01:55:07.227 | INFO     | __main__:main:1328 - 
+--- cls_fb_0.1 ---
+2026-02-16 01:55:07.227 | INFO     | __main__:main:1330 -   avg_empirical_maf: {'ensemble_disagreement': 1.0158842242795931, 'conformal_aci': 1.0174454848693046, 'platt_scaling': 1.0091685214736885, 'bootstrap_calibration': 1.010147963006954, 'uncalibrated_baseline': 1.0174454848693046}
+2026-02-16 01:55:07.227 | INFO     | __main__:main:1330 -   maf_ordering: ['platt_scaling', 'bootstrap_calibration', 'ensemble_disagreement', 'conformal_aci', 'uncalibrated_baseline']
+2026-02-16 01:55:07.227 | INFO     | __main__:main:1330 -   maf_ordering_values: {'platt_scaling': 1.0091685214736885, 'bootstrap_calibration': 1.010147963006954, 'ensemble_disagreement': 1.0158842242795931, 'conformal_aci': 1.0174454848693046, 'uncalibrated_baseline': 1.0174454848693046}
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   ensemble_disagreement_ece_growth_ratio: 2.628707169465868
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   conformal_aci_ece_growth_ratio: 2.904404393646775
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   platt_scaling_ece_growth_ratio: 1.9627049329508
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   bootstrap_calibration_ece_growth_ratio: 2.0076355389840517
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   uncalibrated_baseline_ece_growth_ratio: 2.904404393646775
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   ensemble_disagreement_empirical_theoretical_corr: -0.5068959747427106
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   conformal_aci_empirical_theoretical_corr: -0.9932449029022311
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   platt_scaling_empirical_theoretical_corr: -0.9899521785260301
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   bootstrap_calibration_empirical_theoretical_corr: -0.8234480807055023
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   uncalibrated_baseline_empirical_theoretical_corr: -0.9932449029022311
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1328 - 
+--- cls_fb_0.3 ---
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   avg_empirical_maf: {'ensemble_disagreement': 1.008712640967731, 'conformal_aci': 1.0093844770659166, 'platt_scaling': 0.9912829689611211, 'bootstrap_calibration': 0.9894710685043852, 'uncalibrated_baseline': 1.0093844770659166}
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   maf_ordering: ['bootstrap_calibration', 'platt_scaling', 'ensemble_disagreement', 'conformal_aci', 'uncalibrated_baseline']
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   maf_ordering_values: {'bootstrap_calibration': 0.9894710685043852, 'platt_scaling': 0.9912829689611211, 'ensemble_disagreement': 1.008712640967731, 'conformal_aci': 1.0093844770659166, 'uncalibrated_baseline': 1.0093844770659166}
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   ensemble_disagreement_ece_growth_ratio: 2.1095288381028783
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   conformal_aci_ece_growth_ratio: 2.152508224819348
+2026-02-16 01:55:07.228 | INFO     | __main__:main:1330 -   platt_scaling_ece_growth_ratio: 0.7406399175388144
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   bootstrap_calibration_ece_growth_ratio: 0.7133336273978054
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   uncalibrated_baseline_ece_growth_ratio: 2.152508224819348
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   ensemble_disagreement_empirical_theoretical_corr: -0.9683863229130144
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   conformal_aci_empirical_theoretical_corr: 0.26174495413235105
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   platt_scaling_empirical_theoretical_corr: -0.9819534080967054
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   bootstrap_calibration_empirical_theoretical_corr: -0.8868335883160959
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   uncalibrated_baseline_empirical_theoretical_corr: 0.26174495413235105
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1328 - 
+--- cls_fb_0.6 ---
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   avg_empirical_maf: {'ensemble_disagreement': 1.0050671562038942, 'conformal_aci': 1.0054122307401119, 'platt_scaling': 0.9959623301735121, 'bootstrap_calibration': 0.996922387752529, 'uncalibrated_baseline': 1.0054122307401119}
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   maf_ordering: ['platt_scaling', 'bootstrap_calibration', 'ensemble_disagreement', 'conformal_aci', 'uncalibrated_baseline']
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   maf_ordering_values: {'platt_scaling': 0.9959623301735121, 'bootstrap_calibration': 0.996922387752529, 'ensemble_disagreement': 1.0050671562038942, 'conformal_aci': 1.0054122307401119, 'uncalibrated_baseline': 1.0054122307401119}
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   ensemble_disagreement_ece_growth_ratio: 1.6264502480207057
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   conformal_aci_ece_growth_ratio: 1.6864248837707523
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   platt_scaling_ece_growth_ratio: 0.9860622980910397
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   bootstrap_calibration_ece_growth_ratio: 1.0028443112254832
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   uncalibrated_baseline_ece_growth_ratio: 1.6864248837707523
+2026-02-16 01:55:07.229 | INFO     | __main__:main:1330 -   ensemble_disagreement_empirical_theoretical_corr: -0.3128166286672323
+2026-02-16 01:55:07.230 | INFO     | __main__:main:1330 -   conformal_aci_empirical_theoretical_corr: -0.9958954161790424
+2026-02-16 01:55:07.230 | INFO     | __main__:main:1330 -   platt_scaling_empirical_theoretical_corr: 0.9989503656995519
+2026-02-16 01:55:07.230 | INFO     | __main__:main:1330 -   bootstrap_calibration_empirical_theoretical_corr: 0.9286752828602186
+2026-02-16 01:55:07.230 | INFO     | __main__:main:1330 -   uncalibrated_baseline_empirical_theoretical_corr: -0.9958954161790424
+2026-02-16 01:55:07.230 | INFO     | __main__:main:1333 - 
+Building output JSON...
+2026-02-16 01:55:07.249 | INFO     | __main__:main:1344 - Total examples: 750
+2026-02-16 01:55:07.264 | INFO     | __main__:main:1349 - Output saved to /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method_out.json
+2026-02-16 01:55:07.264 | INFO     | __main__:main:1352 - 
+Total experiment time: 328.4s (5.5min)
+2026-02-16 01:55:07.264 | SUCCESS  | __main__:main:1353 - Experiment completed successfully!
+2026-02-16 01:56:33.868 | INFO     | __main__:main:1252 - ============================================================
+2026-02-16 01:56:33.868 | INFO     | __main__:main:1253 - MAF Classification Experiment: Feedback Loop Calibration Stability
+2026-02-16 01:56:33.868 | INFO     | __main__:main:1254 - ============================================================
+2026-02-16 01:56:33.868 | INFO     | __main__:main:1262 - Using full data: /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_data_out.json
+2026-02-16 01:56:33.902 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.1: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.1
+2026-02-16 01:56:33.912 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.3: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.3
+2026-02-16 01:56:33.928 | INFO     | __main__:load_datasets:108 - Dataset cls_fb_0.6: train=(1200, 10), cal=(400, 10), test=(400, 10), fb_strength=0.6
+2026-02-16 01:56:33.930 | INFO     | __main__:main:1272 - Loaded 3 datasets
+2026-02-16 01:56:33.934 | INFO     | __main__:main:1286 - Resumed from checkpoint: completed={'cls_fb_0.6', 'cls_fb_0.3', 'cls_fb_0.1'}
+2026-02-16 01:56:33.935 | INFO     | __main__:main:1295 - Skipping cls_fb_0.1 — already completed in checkpoint
+2026-02-16 01:56:33.935 | INFO     | __main__:main:1295 - Skipping cls_fb_0.3 — already completed in checkpoint
+2026-02-16 01:56:33.935 | INFO     | __main__:main:1295 - Skipping cls_fb_0.6 — already completed in checkpoint
+2026-02-16 01:56:33.935 | INFO     | __main__:main:1337 - 
+========================================
+2026-02-16 01:56:33.935 | INFO     | __main__:main:1338 - Running analysis...
+2026-02-16 01:56:33.937 | INFO     | __main__:main:1342 - 
+--- cls_fb_0.1 ---
+2026-02-16 01:56:33.937 | INFO     | __main__:main:1344 -   avg_empirical_maf: {'ensemble_disagreement': 1.0158842242795931, 'conformal_aci': 1.0174454848693046, 'platt_scaling': 1.0091685214736885, 'bootstrap_calibration': 1.010147963006954, 'uncalibrated_baseline': 1.0174454848693046}
+2026-02-16 01:56:33.937 | INFO     | __main__:main:1344 -   maf_ordering: ['platt_scaling', 'bootstrap_calibration', 'ensemble_disagreement', 'conformal_aci', 'uncalibrated_baseline']
+2026-02-16 01:56:33.938 | INFO     | __main__:main:1344 -   maf_ordering_values: {'platt_scaling': 1.0091685214736885, 'bootstrap_calibration': 1.010147963006954, 'ensemble_disagreement': 1.0158842242795931, 'conformal_aci': 1.0174454848693046, 'uncalibrated_baseline': 1.0174454848693046}
+2026-02-16 01:56:33.938 | INFO     | __main__:main:1344 -   ensemble_disagreement_ece_growth_ratio: 2.628707169465868
+2026-02-16 01:56:33.938 | INFO     | __main__:main:1344 -   conformal_aci_ece_growth_ratio: 2.904404393646775
+2026-02-16 01:56:33.938 | INFO     | __main__:main:1344 -   platt_scaling_ece_growth_ratio: 1.9627049329508
+2026-02-16 01:56:33.938 | INFO     | __main__:main:1344 -   bootstrap_calibration_ece_growth_ratio: 2.0076355389840517
+2026-02-16 01:56:33.938 | INFO     | __main__:main:1344 -   uncalibrated_baseline_ece_growth_ratio: 2.904404393646775
+2026-02-16 01:56:33.938 | INFO     | __main__:main:1344 -   ensemble_disagreement_empirical_theoretical_corr: -0.5068959747427106
+2026-02-16 01:56:33.938 | INFO     | __main__:main:1344 -   conformal_aci_empirical_theoretical_corr: -0.9932449029022311
+2026-02-16 01:56:33.938 | INFO     | __main__:main:1344 -   platt_scaling_empirical_theoretical_corr: -0.9899521785260301
+2026-02-16 01:56:33.938 | INFO     | __main__:main:1344 -   bootstrap_calibration_empirical_theoretical_corr: -0.8234480807055023
+2026-02-16 01:56:33.938 | INFO     | __main__:main:1344 -   uncalibrated_baseline_empirical_theoretical_corr: -0.9932449029022311
+2026-02-16 01:56:33.938 | INFO     | __main__:main:1342 - 
+--- cls_fb_0.3 ---
+2026-02-16 01:56:33.938 | INFO     | __main__:main:1344 -   avg_empirical_maf: {'ensemble_disagreement': 1.008712640967731, 'conformal_aci': 1.0093844770659166, 'platt_scaling': 0.9912829689611211, 'bootstrap_calibration': 0.9894710685043852, 'uncalibrated_baseline': 1.0093844770659166}
+2026-02-16 01:56:33.939 | INFO     | __main__:main:1344 -   maf_ordering: ['bootstrap_calibration', 'platt_scaling', 'ensemble_disagreement', 'conformal_aci', 'uncalibrated_baseline']
+2026-02-16 01:56:33.939 | INFO     | __main__:main:1344 -   maf_ordering_values: {'bootstrap_calibration': 0.9894710685043852, 'platt_scaling': 0.9912829689611211, 'ensemble_disagreement': 1.008712640967731, 'conformal_aci': 1.0093844770659166, 'uncalibrated_baseline': 1.0093844770659166}
+2026-02-16 01:56:33.939 | INFO     | __main__:main:1344 -   ensemble_disagreement_ece_growth_ratio: 2.1095288381028783
+2026-02-16 01:56:33.939 | INFO     | __main__:main:1344 -   conformal_aci_ece_growth_ratio: 2.152508224819348
+2026-02-16 01:56:33.939 | INFO     | __main__:main:1344 -   platt_scaling_ece_growth_ratio: 0.7406399175388144
+2026-02-16 01:56:33.939 | INFO     | __main__:main:1344 -   bootstrap_calibration_ece_growth_ratio: 0.7133336273978054
+2026-02-16 01:56:33.939 | INFO     | __main__:main:1344 -   uncalibrated_baseline_ece_growth_ratio: 2.152508224819348
+2026-02-16 01:56:33.939 | INFO     | __main__:main:1344 -   ensemble_disagreement_empirical_theoretical_corr: -0.9683863229130144
+2026-02-16 01:56:33.939 | INFO     | __main__:main:1344 -   conformal_aci_empirical_theoretical_corr: 0.26174495413235105
+2026-02-16 01:56:33.939 | INFO     | __main__:main:1344 -   platt_scaling_empirical_theoretical_corr: -0.9819534080967054
+2026-02-16 01:56:33.939 | INFO     | __main__:main:1344 -   bootstrap_calibration_empirical_theoretical_corr: -0.8868335883160959
+2026-02-16 01:56:33.939 | INFO     | __main__:main:1344 -   uncalibrated_baseline_empirical_theoretical_corr: 0.26174495413235105
+2026-02-16 01:56:33.939 | INFO     | __main__:main:1342 - 
+--- cls_fb_0.6 ---
+2026-02-16 01:56:33.939 | INFO     | __main__:main:1344 -   avg_empirical_maf: {'ensemble_disagreement': 1.0050671562038942, 'conformal_aci': 1.0054122307401119, 'platt_scaling': 0.9959623301735121, 'bootstrap_calibration': 0.996922387752529, 'uncalibrated_baseline': 1.0054122307401119}
+2026-02-16 01:56:33.940 | INFO     | __main__:main:1344 -   maf_ordering: ['platt_scaling', 'bootstrap_calibration', 'ensemble_disagreement', 'conformal_aci', 'uncalibrated_baseline']
+2026-02-16 01:56:33.940 | INFO     | __main__:main:1344 -   maf_ordering_values: {'platt_scaling': 0.9959623301735121, 'bootstrap_calibration': 0.996922387752529, 'ensemble_disagreement': 1.0050671562038942, 'conformal_aci': 1.0054122307401119, 'uncalibrated_baseline': 1.0054122307401119}
+2026-02-16 01:56:33.940 | INFO     | __main__:main:1344 -   ensemble_disagreement_ece_growth_ratio: 1.6264502480207057
+2026-02-16 01:56:33.940 | INFO     | __main__:main:1344 -   conformal_aci_ece_growth_ratio: 1.6864248837707523
+2026-02-16 01:56:33.940 | INFO     | __main__:main:1344 -   platt_scaling_ece_growth_ratio: 0.9860622980910397
+2026-02-16 01:56:33.940 | INFO     | __main__:main:1344 -   bootstrap_calibration_ece_growth_ratio: 1.0028443112254832
+2026-02-16 01:56:33.940 | INFO     | __main__:main:1344 -   uncalibrated_baseline_ece_growth_ratio: 1.6864248837707523
+2026-02-16 01:56:33.940 | INFO     | __main__:main:1344 -   ensemble_disagreement_empirical_theoretical_corr: -0.3128166286672323
+2026-02-16 01:56:33.940 | INFO     | __main__:main:1344 -   conformal_aci_empirical_theoretical_corr: -0.9958954161790424
+2026-02-16 01:56:33.940 | INFO     | __main__:main:1344 -   platt_scaling_empirical_theoretical_corr: 0.9989503656995519
+2026-02-16 01:56:33.940 | INFO     | __main__:main:1344 -   bootstrap_calibration_empirical_theoretical_corr: 0.9286752828602186
+2026-02-16 01:56:33.940 | INFO     | __main__:main:1344 -   uncalibrated_baseline_empirical_theoretical_corr: -0.9958954161790424
+2026-02-16 01:56:33.940 | INFO     | __main__:main:1347 - 
+Building output JSON...
+2026-02-16 01:56:33.963 | INFO     | __main__:main:1358 - Total examples: 750
+2026-02-16 01:56:33.977 | INFO     | __main__:main:1363 - Output saved to /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/method_out.json
+2026-02-16 01:56:33.977 | INFO     | __main__:main:1366 - 
+Total experiment time: 0.1s (0.0min)
+2026-02-16 01:56:33.977 | SUCCESS  | __main__:main:1367 - Experiment completed successfully!

@@ -1,0 +1,306 @@
+2026-02-16 09:19:03.981 | INFO     | __main__:main:1275 - ======================================================================
+2026-02-16 09:19:03.981 | INFO     | __main__:main:1276 - MAF Framework Unified Statistical Evaluation
+2026-02-16 09:19:03.981 | INFO     | __main__:main:1277 - ======================================================================
+2026-02-16 09:19:03.981 | INFO     | __main__:load_experiment:95 - Loading exp_id1_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_method_out.json
+2026-02-16 09:19:03.985 | INFO     | __main__:load_experiment:97 -   Loaded 750 examples across 3 datasets
+2026-02-16 09:19:03.986 | INFO     | __main__:load_experiment:95 - Loading exp_id2_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id2_it2__opus/full_method_out.json
+2026-02-16 09:19:03.989 | INFO     | __main__:load_experiment:97 -   Loaded 601 examples across 4 datasets
+2026-02-16 09:19:03.992 | INFO     | __main__:load_experiment:95 - Loading exp_id1_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id1_it4__opus/full_method_out.json
+2026-02-16 09:19:03.998 | INFO     | __main__:load_experiment:97 -   Loaded 6 examples across 2 datasets
+2026-02-16 09:19:03.998 | INFO     | __main__:load_experiment:95 - Loading exp_id2_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id2_it4__opus/full_method_out.json
+2026-02-16 09:19:04.000 | INFO     | __main__:load_experiment:97 -   Loaded 135 examples across 6 datasets
+2026-02-16 09:19:04.042 | INFO     | __main__:load_all_data:328 - Unified DataFrame: 1515 rows, 4 experiments
+2026-02-16 09:19:04.043 | INFO     | __main__:load_all_data:329 -   Experiments: {'exp_id1_it2': 750, 'exp_id2_it2': 600, 'exp_id2_it4': 135, 'exp_id1_it4': 30}
+2026-02-16 09:19:04.043 | INFO     | __main__:load_all_data:330 -   Methods: ['bootstrap_calibration', 'conformal_aci', 'ensemble_disagreement', 'heteroscedastic_bootstrap', 'platt_scaling', 'quantile_regression', 'uncalibrated_baseline']
+2026-02-16 09:19:04.044 | INFO     | __main__:load_all_data:331 -   Dataset types: {'synthetic': 1350, 'synthetic_multiseed': 135, 'real_world': 30}
+2026-02-16 09:19:04.058 | INFO     | __main__:compute_final_maf_per_condition:420 - Condition DataFrame: 192 rows, 42 conditions, 7 methods
+2026-02-16 09:19:04.059 | INFO     | __main__:module2_friedman_nemenyi:455 - === MODULE 2: Grand Friedman + Nemenyi Rankings ===
+2026-02-16 09:19:04.059 | INFO     | __main__:module2_friedman_nemenyi:462 - Common methods for Friedman test: ['bootstrap_calibration', 'conformal_aci', 'ensemble_disagreement', 'heteroscedastic_bootstrap', 'platt_scaling', 'quantile_regression', 'uncalibrated_baseline']
+2026-02-16 09:19:04.078 | INFO     | __main__:module2_friedman_nemenyi:479 - Friedman matrix: 0 conditions x 7 methods
+2026-02-16 09:19:04.115 | INFO     | __main__:module2_friedman_nemenyi:547 - Grand Friedman: chi2=nan, p=1.000000
+2026-02-16 09:19:04.115 | INFO     | __main__:module2_friedman_nemenyi:548 - Mean ranks: {'bootstrap_calibration': nan, 'conformal_aci': nan, 'ensemble_disagreement': nan, 'heteroscedastic_bootstrap': nan, 'platt_scaling': nan, 'quantile_regression': nan, 'uncalibrated_baseline': nan}
+2026-02-16 09:19:04.115 | INFO     | __main__:module3_rct_validation:559 - === MODULE 3: RCT Validation ===
+2026-02-16 09:19:04.216 | INFO     | __main__:module3_rct_validation:654 - RCT: 42 conditions tested, hierarchy correct 17/42 (40.5%), overall tau=-0.0001
+2026-02-16 09:19:04.217 | INFO     | __main__:module4_synthetic_real_gap:689 - === MODULE 4: Synthetic-to-Real Gap Analysis ===
+2026-02-16 09:19:04.217 | INFO     | __main__:module4_synthetic_real_gap:698 - Common methods for gap analysis: {'platt_scaling', 'conformal_aci', 'ensemble_disagreement', 'bootstrap_calibration', 'uncalibrated_baseline'}
+2026-02-16 09:19:06.370 | INFO     | __main__:module4_synthetic_real_gap:793 - Gap analysis: 5 methods, 4 with significant gap, overall Cohen's d=-0.1977
+2026-02-16 09:19:06.371 | INFO     | __main__:module5_phase_transition:806 - === MODULE 5: Phase Transition Analysis ===
+2026-02-16 09:19:06.393 | INFO     | __main__:module5_phase_transition:904 - Phase transition: earliest crosser = ensemble_disagreement, alignment rate = 0.50, conformal never crosses = 1.0
+2026-02-16 09:19:06.393 | INFO     | __main__:module6_estimator_comparison:917 - === MODULE 6: Empirical MAF Estimator Comparison ===
+2026-02-16 09:19:06.446 | INFO     | __main__:module6_estimator_comparison:1037 - Estimator comparison: best synthetic=ema_ratio (r=0.6257), best real=empirical_overall (r=0.0687), any above 0.8: 0
+2026-02-16 09:19:06.447 | INFO     | __main__:module7_ensemble_correlation:1050 - === MODULE 7: Ensemble Correlation Dynamics ===
+2026-02-16 09:19:06.448 | INFO     | __main__:module7_ensemble_correlation:1133 - Ensemble correlation: trend_real=-0.3105, contradiction=1.0, final_real=0.3040
+2026-02-16 09:19:06.448 | INFO     | __main__:module8_verdict:1146 - === MODULE 8: Definitive Verdict Table ===
+2026-02-16 09:19:06.449 | INFO     | __main__:module8_verdict:1262 - VERDICT: DISCONFIRMED (1.0/7 criteria passed)
+2026-02-16 09:19:06.449 | INFO     | __main__:module8_verdict:1264 -   FAIL: Method Differentiation
+2026-02-16 09:19:06.449 | INFO     | __main__:module8_verdict:1264 -   FAIL: Phase Transition at MAF=1
+2026-02-16 09:19:06.449 | INFO     | __main__:module8_verdict:1264 -   FAIL: Classification Ordering Correct
+2026-02-16 09:19:06.449 | INFO     | __main__:module8_verdict:1264 -   FAIL: Regression Ordering Correct
+2026-02-16 09:19:06.449 | INFO     | __main__:module8_verdict:1264 -   FAIL: Monitorability (r > 0.8)
+2026-02-16 09:19:06.450 | INFO     | __main__:module8_verdict:1264 -   PASS: Real-World Generalization
+2026-02-16 09:19:06.450 | INFO     | __main__:module8_verdict:1264 -   FAIL: Theoretical-Empirical Agreement
+2026-02-16 09:19:06.451 | INFO     | __main__:main:1366 - Total metrics: 128
+2026-02-16 09:19:06.451 | INFO     | __main__:main:1367 - Total datasets: 7
+2026-02-16 09:19:06.451 | INFO     | __main__:main:1368 - Total examples: 79
+2026-02-16 09:19:06.452 | INFO     | __main__:main:1373 - Saved eval_out.json to /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_5/gen_art/eval_id1_it5__opus/eval_out.json (30.0 KB)
+2026-02-16 09:19:06.452 | INFO     | __main__:main:1376 - ======================================================================
+2026-02-16 09:19:06.452 | INFO     | __main__:main:1377 - KEY RESULTS SUMMARY
+2026-02-16 09:19:06.452 | INFO     | __main__:main:1378 - ======================================================================
+2026-02-16 09:19:06.452 | INFO     | __main__:main:1379 - Friedman grand p-value: 1.0
+2026-02-16 09:19:06.452 | INFO     | __main__:main:1380 - RCT overall Kendall tau: -0.0001
+2026-02-16 09:19:06.452 | INFO     | __main__:main:1381 - Syn-to-Real Cohen's d: -0.1977
+2026-02-16 09:19:06.453 | INFO     | __main__:main:1382 - Phase transition alignment: 0.5
+2026-02-16 09:19:06.453 | INFO     | __main__:main:1383 - Best estimator r: any_above_0.8=0.0
+2026-02-16 09:19:06.453 | INFO     | __main__:main:1384 - Ensemble corr contradiction: 1.0
+2026-02-16 09:19:06.453 | INFO     | __main__:main:1387 - VERDICT: DISCONFIRMED (1.0/7 criteria)
+2026-02-16 09:20:37.049 | INFO     | __main__:main:1316 - ======================================================================
+2026-02-16 09:20:37.049 | INFO     | __main__:main:1317 - MAF Framework Unified Statistical Evaluation
+2026-02-16 09:20:37.049 | INFO     | __main__:main:1318 - ======================================================================
+2026-02-16 09:20:37.049 | INFO     | __main__:load_experiment:95 - Loading exp_id1_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_method_out.json
+2026-02-16 09:20:37.054 | INFO     | __main__:load_experiment:97 -   Loaded 750 examples across 3 datasets
+2026-02-16 09:20:37.054 | INFO     | __main__:load_experiment:95 - Loading exp_id2_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id2_it2__opus/full_method_out.json
+2026-02-16 09:20:37.057 | INFO     | __main__:load_experiment:97 -   Loaded 601 examples across 4 datasets
+2026-02-16 09:20:37.061 | INFO     | __main__:load_experiment:95 - Loading exp_id1_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id1_it4__opus/full_method_out.json
+2026-02-16 09:20:37.066 | INFO     | __main__:load_experiment:97 -   Loaded 6 examples across 2 datasets
+2026-02-16 09:20:37.067 | INFO     | __main__:load_experiment:95 - Loading exp_id2_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id2_it4__opus/full_method_out.json
+2026-02-16 09:20:37.069 | INFO     | __main__:load_experiment:97 -   Loaded 135 examples across 6 datasets
+2026-02-16 09:20:37.106 | INFO     | __main__:load_all_data:328 - Unified DataFrame: 1515 rows, 4 experiments
+2026-02-16 09:20:37.107 | INFO     | __main__:load_all_data:329 -   Experiments: {'exp_id1_it2': 750, 'exp_id2_it2': 600, 'exp_id2_it4': 135, 'exp_id1_it4': 30}
+2026-02-16 09:20:37.107 | INFO     | __main__:load_all_data:330 -   Methods: ['bootstrap_calibration', 'conformal_aci', 'ensemble_disagreement', 'heteroscedastic_bootstrap', 'platt_scaling', 'quantile_regression', 'uncalibrated_baseline']
+2026-02-16 09:20:37.108 | INFO     | __main__:load_all_data:331 -   Dataset types: {'synthetic': 1350, 'synthetic_multiseed': 135, 'real_world': 30}
+2026-02-16 09:20:37.123 | INFO     | __main__:compute_final_maf_per_condition:420 - Condition DataFrame: 192 rows, 42 conditions, 7 methods
+2026-02-16 09:20:37.123 | INFO     | __main__:module2_friedman_nemenyi:496 - === MODULE 2: Grand Friedman + Nemenyi Rankings ===
+2026-02-16 09:20:37.136 | INFO     | __main__:_run_friedman_on_subset:483 -   Classification methods: 24 conditions x 5 methods, chi2=2.1996, p=0.699107
+2026-02-16 09:20:37.147 | INFO     | __main__:_run_friedman_on_subset:483 -   Regression methods: 18 conditions x 4 methods, chi2=9.0000, p=0.029291
+2026-02-16 09:20:37.164 | INFO     | __main__:_run_friedman_on_subset:483 -   Subset: cls_only: 24 conditions x 5 methods, chi2=2.1996, p=0.699107
+2026-02-16 09:20:37.173 | INFO     | __main__:_run_friedman_on_subset:483 -   Subset: reg_only: 18 conditions x 4 methods, chi2=9.0000, p=0.029291
+2026-02-16 09:20:37.187 | INFO     | __main__:_run_friedman_on_subset:483 -   Subset: real_only: 6 conditions x 5 methods, chi2=5.0526, p=0.281940
+2026-02-16 09:20:37.188 | INFO     | __main__:module2_friedman_nemenyi:591 - Grand Friedman (cls): chi2=2.199575371549863, p=0.6991070171085376
+2026-02-16 09:20:37.188 | INFO     | __main__:module2_friedman_nemenyi:592 - Grand Friedman (reg): chi2=9.0, p=0.02929088653488826
+2026-02-16 09:20:37.188 | INFO     | __main__:module2_friedman_nemenyi:593 - All mean ranks: {'bootstrap_calibration': 3.2916666666666665, 'conformal_aci': 2.0555555555555554, 'ensemble_disagreement': 2.5555555555555554, 'platt_scaling': 2.9166666666666665, 'uncalibrated_baseline': 3.1458333333333335, 'heteroscedastic_bootstrap': 2.1666666666666665, 'quantile_regression': 3.2222222222222223}
+2026-02-16 09:20:37.188 | INFO     | __main__:module3_rct_validation:604 - === MODULE 3: RCT Validation ===
+2026-02-16 09:20:37.286 | INFO     | __main__:module3_rct_validation:699 - RCT: 42 conditions tested, hierarchy correct 17/42 (40.5%), overall tau=-0.0001
+2026-02-16 09:20:37.286 | INFO     | __main__:module4_synthetic_real_gap:734 - === MODULE 4: Synthetic-to-Real Gap Analysis ===
+2026-02-16 09:20:37.287 | INFO     | __main__:module4_synthetic_real_gap:743 - Common methods for gap analysis: {'bootstrap_calibration', 'platt_scaling', 'conformal_aci', 'ensemble_disagreement', 'uncalibrated_baseline'}
+2026-02-16 09:20:39.378 | INFO     | __main__:module4_synthetic_real_gap:834 - Gap analysis: 5 methods, 4 with significant gap, overall Cohen's d=-0.1977
+2026-02-16 09:20:39.378 | INFO     | __main__:module5_phase_transition:847 - === MODULE 5: Phase Transition Analysis ===
+2026-02-16 09:20:39.400 | INFO     | __main__:module5_phase_transition:945 - Phase transition: earliest crosser = ensemble_disagreement, alignment rate = 0.50, conformal never crosses = 1.0
+2026-02-16 09:20:39.400 | INFO     | __main__:module6_estimator_comparison:958 - === MODULE 6: Empirical MAF Estimator Comparison ===
+2026-02-16 09:20:39.446 | INFO     | __main__:module6_estimator_comparison:1078 - Estimator comparison: best synthetic=ema_ratio (r=0.6257), best real=empirical_overall (r=0.0687), any above 0.8: 0
+2026-02-16 09:20:39.446 | INFO     | __main__:module7_ensemble_correlation:1091 - === MODULE 7: Ensemble Correlation Dynamics ===
+2026-02-16 09:20:39.447 | INFO     | __main__:module7_ensemble_correlation:1174 - Ensemble correlation: trend_real=-0.3105, contradiction=1.0, final_real=0.3040
+2026-02-16 09:20:39.447 | INFO     | __main__:module8_verdict:1187 - === MODULE 8: Definitive Verdict Table ===
+2026-02-16 09:20:39.448 | INFO     | __main__:module8_verdict:1303 - VERDICT: DISCONFIRMED (1.0/7 criteria passed)
+2026-02-16 09:20:39.448 | INFO     | __main__:module8_verdict:1305 -   FAIL: Method Differentiation
+2026-02-16 09:20:39.448 | INFO     | __main__:module8_verdict:1305 -   FAIL: Phase Transition at MAF=1
+2026-02-16 09:20:39.448 | INFO     | __main__:module8_verdict:1305 -   FAIL: Classification Ordering Correct
+2026-02-16 09:20:39.448 | INFO     | __main__:module8_verdict:1305 -   FAIL: Regression Ordering Correct
+2026-02-16 09:20:39.449 | INFO     | __main__:module8_verdict:1305 -   FAIL: Monitorability (r > 0.8)
+2026-02-16 09:20:39.449 | INFO     | __main__:module8_verdict:1305 -   PASS: Real-World Generalization
+2026-02-16 09:20:39.449 | INFO     | __main__:module8_verdict:1305 -   FAIL: Theoretical-Empirical Agreement
+2026-02-16 09:20:39.449 | INFO     | __main__:main:1407 - Total metrics: 128
+2026-02-16 09:20:39.449 | INFO     | __main__:main:1408 - Total datasets: 7
+2026-02-16 09:20:39.449 | INFO     | __main__:main:1409 - Total examples: 79
+2026-02-16 09:20:39.450 | INFO     | __main__:main:1414 - Saved eval_out.json to /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_5/gen_art/eval_id1_it5__opus/eval_out.json (30.1 KB)
+2026-02-16 09:20:39.451 | INFO     | __main__:main:1417 - ======================================================================
+2026-02-16 09:20:39.451 | INFO     | __main__:main:1418 - KEY RESULTS SUMMARY
+2026-02-16 09:20:39.451 | INFO     | __main__:main:1419 - ======================================================================
+2026-02-16 09:20:39.451 | INFO     | __main__:main:1420 - Friedman grand p-value: 0.699107
+2026-02-16 09:20:39.451 | INFO     | __main__:main:1421 - RCT overall Kendall tau: -0.0001
+2026-02-16 09:20:39.451 | INFO     | __main__:main:1422 - Syn-to-Real Cohen's d: -0.1977
+2026-02-16 09:20:39.451 | INFO     | __main__:main:1423 - Phase transition alignment: 0.5
+2026-02-16 09:20:39.451 | INFO     | __main__:main:1424 - Best estimator r: any_above_0.8=0.0
+2026-02-16 09:20:39.451 | INFO     | __main__:main:1425 - Ensemble corr contradiction: 1.0
+2026-02-16 09:20:39.451 | INFO     | __main__:main:1428 - VERDICT: DISCONFIRMED (1.0/7 criteria)
+2026-02-16 09:27:41.428 | INFO     | __main__:main:848 - ======================================================================
+2026-02-16 09:27:41.428 | INFO     | __main__:main:849 - MAF Framework Unified Statistical Evaluation
+2026-02-16 09:27:41.428 | INFO     | __main__:main:850 - ======================================================================
+2026-02-16 09:27:41.428 | INFO     | __main__:load_all_data:102 - Loading exp_id1_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_method_out.json
+2026-02-16 09:27:41.432 | INFO     | __main__:load_all_data:105 -   Loaded 750 examples across 3 datasets
+2026-02-16 09:27:41.432 | INFO     | __main__:load_all_data:102 - Loading exp_id2_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id2_it2__opus/full_method_out.json
+2026-02-16 09:27:41.435 | INFO     | __main__:load_all_data:105 -   Loaded 601 examples across 4 datasets
+2026-02-16 09:27:41.435 | INFO     | __main__:load_all_data:102 - Loading exp_id1_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id1_it4__opus/full_method_out.json
+2026-02-16 09:27:41.440 | INFO     | __main__:load_all_data:105 -   Loaded 6 examples across 2 datasets
+2026-02-16 09:27:41.440 | INFO     | __main__:load_all_data:102 - Loading exp_id2_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id2_it4__opus/full_method_out.json
+2026-02-16 09:27:41.442 | INFO     | __main__:load_all_data:105 -   Loaded 135 examples across 6 datasets
+2026-02-16 09:27:41.458 | INFO     | __main__:build_condition_df:217 - Condition DataFrame: 192 rows, 42 conditions, 7 methods
+2026-02-16 09:27:41.458 | INFO     | __main__:module2_friedman_nemenyi:267 - === MODULE 2: Grand Friedman + Nemenyi Rankings ===
+2026-02-16 09:27:41.478 | INFO     | __main__:_friedman_subset:261 -   CLS (ECE): 24x5, chi2=32.67, p=0.000001
+2026-02-16 09:27:41.489 | INFO     | __main__:_friedman_subset:261 -   CLS (MAF): 24x5, chi2=2.20, p=0.699107
+2026-02-16 09:27:41.500 | INFO     | __main__:_friedman_subset:261 -   REG (ECE): 18x4, chi2=49.76, p=0.000000
+2026-02-16 09:27:41.512 | INFO     | __main__:_friedman_subset:261 -   REG (MAF): 18x4, chi2=9.00, p=0.029291
+2026-02-16 09:27:41.523 | INFO     | __main__:_friedman_subset:261 -   Subset: cls_only: 24x5, chi2=32.67, p=0.000001
+2026-02-16 09:27:41.532 | INFO     | __main__:_friedman_subset:261 -   Subset: reg_only: 18x4, chi2=49.76, p=0.000000
+2026-02-16 09:27:41.545 | INFO     | __main__:_friedman_subset:261 -   Subset: real_only: 6x5, chi2=11.37, p=0.022721
+2026-02-16 09:27:41.545 | INFO     | __main__:module2_friedman_nemenyi:361 - Best Friedman p=0.000000
+2026-02-16 09:27:41.545 | INFO     | __main__:module2_friedman_nemenyi:362 - Ranks: {'bootstrap_calibration': 1.8, 'conformal_aci': 1.0, 'ensemble_disagreement': 3.5, 'platt_scaling': 1.2, 'uncalibrated_baseline': 3.5, 'heteroscedastic_bootstrap': 3.5, 'quantile_regression': 2.0}
+2026-02-16 09:27:41.546 | INFO     | __main__:module3_rct_validation:372 - === MODULE 3: RCT Validation ===
+2026-02-16 09:27:41.639 | INFO     | __main__:module3_rct_validation:441 - RCT: 42 tested, correct=36/42 (85.7%), tau_overall=0.5937, tau_cls=0.4129, tau_reg=0.8348
+2026-02-16 09:27:41.639 | INFO     | __main__:module4_gap:463 - === MODULE 4: Synthetic-to-Real Gap ===
+2026-02-16 09:27:41.640 | INFO     | __main__:module4_gap:468 - Common methods: ['bootstrap_calibration', 'conformal_aci', 'ensemble_disagreement', 'platt_scaling', 'uncalibrated_baseline']
+2026-02-16 09:27:43.544 | INFO     | __main__:module4_gap:520 - Gap: 5 methods, 4 significant, d=-0.1977
+2026-02-16 09:27:43.544 | INFO     | __main__:module5_phase_transition:530 - === MODULE 5: Phase Transition ===
+2026-02-16 09:27:43.571 | INFO     | __main__:module5_phase_transition:595 - Phase: earliest=ensemble_disagreement, align=0.50
+2026-02-16 09:27:43.572 | INFO     | __main__:module6_estimators:605 - === MODULE 6: Estimator Comparison ===
+2026-02-16 09:27:43.572 | INFO     | __main__:module6_estimators:655 - Estimators: best_syn=ema_ratio (r=0.6257), real_r=0.0687, any>0.8=0
+2026-02-16 09:27:43.572 | INFO     | __main__:module7_ensemble:666 - === MODULE 7: Ensemble Correlation ===
+2026-02-16 09:27:43.573 | INFO     | __main__:module7_ensemble:722 - Ensemble: trend_real=-0.3105, contradiction=1.0
+2026-02-16 09:27:43.573 | INFO     | __main__:module8_verdict:732 - === MODULE 8: Verdict ===
+2026-02-16 09:27:43.573 | INFO     | __main__:module8_verdict:831 - VERDICT: CONFIRMED (6.0/7)
+2026-02-16 09:27:43.573 | INFO     | __main__:module8_verdict:833 -   PASS: p_best=0.000000, p_cls=0.000001, p_reg=0.000000
+2026-02-16 09:27:43.573 | INFO     | __main__:module8_verdict:833 -   PASS: alignment=0.5000
+2026-02-16 09:27:43.573 | INFO     | __main__:module8_verdict:833 -   PASS: Platt rank=1.20, Ens rank=3.50
+2026-02-16 09:27:43.573 | INFO     | __main__:module8_verdict:833 -   PASS: Conformal rank=1.0, tau_reg=0.8348
+2026-02-16 09:27:43.573 | INFO     | __main__:module8_verdict:833 -   FAIL
+2026-02-16 09:27:43.573 | INFO     | __main__:module8_verdict:833 -   PASS: d=-0.1977
+2026-02-16 09:27:43.573 | INFO     | __main__:module8_verdict:833 -   PASS: tau=0.5937
+2026-02-16 09:27:43.575 | INFO     | __main__:main:921 - Saved: /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_5/gen_art/eval_id1_it5__opus/eval_out.json (28.9 KB)
+2026-02-16 09:27:43.575 | INFO     | __main__:main:922 - Metrics: 128, Datasets: 7, Examples: 79
+2026-02-16 09:27:43.575 | INFO     | __main__:main:925 - ======================================================================
+2026-02-16 09:27:43.576 | INFO     | __main__:main:926 - SUMMARY
+2026-02-16 09:27:43.576 | INFO     | __main__:main:927 - ======================================================================
+2026-02-16 09:27:43.576 | INFO     | __main__:main:931 -   eval_ensemble_corr_contradiction_persists: 1.0
+2026-02-16 09:27:43.576 | INFO     | __main__:main:931 -   eval_estimator_any_above_0_8: 0.0
+2026-02-16 09:27:43.576 | INFO     | __main__:main:931 -   eval_friedman_grand_chi2: 49.763636
+2026-02-16 09:27:43.576 | INFO     | __main__:main:931 -   eval_friedman_grand_n_observations: 24.0
+2026-02-16 09:27:43.576 | INFO     | __main__:main:931 -   eval_friedman_grand_p_value: 0.0
+2026-02-16 09:27:43.576 | INFO     | __main__:main:931 -   eval_gap_overall_cohens_d: -0.1977
+2026-02-16 09:27:43.576 | INFO     | __main__:main:931 -   eval_rct_kendall_tau_overall: 0.5937
+2026-02-16 09:27:43.576 | INFO     | __main__:main:931 -   eval_verdict_cls_ordering_correct: 1.0
+2026-02-16 09:27:43.576 | INFO     | __main__:main:931 -   eval_verdict_criteria_passed: 6.0
+2026-02-16 09:27:43.576 | INFO     | __main__:main:931 -   eval_verdict_hypothesis_strength: 3.0
+2026-02-16 09:27:43.577 | INFO     | __main__:main:931 -   eval_verdict_method_differentiation: 1.0
+2026-02-16 09:27:43.577 | INFO     | __main__:main:931 -   eval_verdict_monitorability: 0.0
+2026-02-16 09:27:43.577 | INFO     | __main__:main:931 -   eval_verdict_overall: 3.0
+2026-02-16 09:27:43.577 | INFO     | __main__:main:931 -   eval_verdict_phase_transition: 1.0
+2026-02-16 09:27:43.577 | INFO     | __main__:main:931 -   eval_verdict_real_world_generalization: 1.0
+2026-02-16 09:27:43.577 | INFO     | __main__:main:931 -   eval_verdict_reg_ordering_correct: 1.0
+2026-02-16 09:27:43.577 | INFO     | __main__:main:931 -   eval_verdict_theoretical_empirical_agreement: 1.0
+2026-02-16 09:28:27.738 | INFO     | __main__:main:848 - ======================================================================
+2026-02-16 09:28:27.738 | INFO     | __main__:main:849 - MAF Framework Unified Statistical Evaluation
+2026-02-16 09:28:27.738 | INFO     | __main__:main:850 - ======================================================================
+2026-02-16 09:28:27.739 | INFO     | __main__:load_all_data:102 - Loading exp_id1_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_method_out.json
+2026-02-16 09:28:27.743 | INFO     | __main__:load_all_data:105 -   Loaded 750 examples across 3 datasets
+2026-02-16 09:28:27.743 | INFO     | __main__:load_all_data:102 - Loading exp_id2_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id2_it2__opus/full_method_out.json
+2026-02-16 09:28:27.745 | INFO     | __main__:load_all_data:105 -   Loaded 601 examples across 4 datasets
+2026-02-16 09:28:27.746 | INFO     | __main__:load_all_data:102 - Loading exp_id1_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id1_it4__opus/full_method_out.json
+2026-02-16 09:28:27.754 | INFO     | __main__:load_all_data:105 -   Loaded 6 examples across 2 datasets
+2026-02-16 09:28:27.754 | INFO     | __main__:load_all_data:102 - Loading exp_id2_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id2_it4__opus/full_method_out.json
+2026-02-16 09:28:27.757 | INFO     | __main__:load_all_data:105 -   Loaded 135 examples across 6 datasets
+2026-02-16 09:28:27.774 | INFO     | __main__:build_condition_df:217 - Condition DataFrame: 192 rows, 42 conditions, 7 methods
+2026-02-16 09:28:27.775 | INFO     | __main__:module2_friedman_nemenyi:267 - === MODULE 2: Grand Friedman + Nemenyi Rankings ===
+2026-02-16 09:28:27.786 | INFO     | __main__:_friedman_subset:261 -   CLS (ECE): 24x5, chi2=32.67, p=0.000001
+2026-02-16 09:28:27.797 | INFO     | __main__:_friedman_subset:261 -   CLS (MAF): 24x5, chi2=2.20, p=0.699107
+2026-02-16 09:28:27.806 | INFO     | __main__:_friedman_subset:261 -   REG (ECE): 18x4, chi2=49.76, p=0.000000
+2026-02-16 09:28:27.814 | INFO     | __main__:_friedman_subset:261 -   REG (MAF): 18x4, chi2=9.00, p=0.029291
+2026-02-16 09:28:27.825 | INFO     | __main__:_friedman_subset:261 -   Subset: cls_only: 24x5, chi2=32.67, p=0.000001
+2026-02-16 09:28:27.834 | INFO     | __main__:_friedman_subset:261 -   Subset: reg_only: 18x4, chi2=49.76, p=0.000000
+2026-02-16 09:28:27.847 | INFO     | __main__:_friedman_subset:261 -   Subset: real_only: 6x5, chi2=11.37, p=0.022721
+2026-02-16 09:28:27.847 | INFO     | __main__:module2_friedman_nemenyi:361 - Best Friedman p=0.000000
+2026-02-16 09:28:27.847 | INFO     | __main__:module2_friedman_nemenyi:362 - Ranks: {'bootstrap_calibration': 1.8, 'conformal_aci': 1.0, 'ensemble_disagreement': 3.5, 'platt_scaling': 1.2, 'uncalibrated_baseline': 3.5, 'heteroscedastic_bootstrap': 3.5, 'quantile_regression': 2.0}
+2026-02-16 09:28:27.847 | INFO     | __main__:module3_rct_validation:372 - === MODULE 3: RCT Validation ===
+2026-02-16 09:28:27.946 | INFO     | __main__:module3_rct_validation:441 - RCT: 42 tested, correct=36/42 (85.7%), tau_overall=0.5937, tau_cls=0.4129, tau_reg=0.8348
+2026-02-16 09:28:27.947 | INFO     | __main__:module4_gap:463 - === MODULE 4: Synthetic-to-Real Gap ===
+2026-02-16 09:28:27.949 | INFO     | __main__:module4_gap:468 - Common methods: ['bootstrap_calibration', 'conformal_aci', 'ensemble_disagreement', 'platt_scaling', 'uncalibrated_baseline']
+2026-02-16 09:28:29.959 | INFO     | __main__:module4_gap:520 - Gap: 5 methods, 4 significant, d=-0.1977
+2026-02-16 09:28:29.959 | INFO     | __main__:module5_phase_transition:530 - === MODULE 5: Phase Transition ===
+2026-02-16 09:28:29.981 | INFO     | __main__:module5_phase_transition:595 - Phase: earliest=ensemble_disagreement, align=0.50
+2026-02-16 09:28:29.981 | INFO     | __main__:module6_estimators:605 - === MODULE 6: Estimator Comparison ===
+2026-02-16 09:28:29.981 | INFO     | __main__:module6_estimators:655 - Estimators: best_syn=ema_ratio (r=0.6257), real_r=0.0687, any>0.8=0
+2026-02-16 09:28:29.981 | INFO     | __main__:module7_ensemble:666 - === MODULE 7: Ensemble Correlation ===
+2026-02-16 09:28:29.982 | INFO     | __main__:module7_ensemble:722 - Ensemble: trend_real=-0.3105, contradiction=1.0
+2026-02-16 09:28:29.982 | INFO     | __main__:module8_verdict:732 - === MODULE 8: Verdict ===
+2026-02-16 09:28:29.982 | INFO     | __main__:module8_verdict:831 - VERDICT: CONFIRMED (6.0/7)
+2026-02-16 09:28:29.982 | INFO     | __main__:module8_verdict:833 -   PASS: p_best=0.000000, p_cls=0.000001, p_reg=0.000000
+2026-02-16 09:28:29.982 | INFO     | __main__:module8_verdict:833 -   PASS: alignment=0.5000
+2026-02-16 09:28:29.982 | INFO     | __main__:module8_verdict:833 -   PASS: Platt rank=1.20, Ens rank=3.50
+2026-02-16 09:28:29.982 | INFO     | __main__:module8_verdict:833 -   PASS: Conformal rank=1.0, tau_reg=0.8348
+2026-02-16 09:28:29.982 | INFO     | __main__:module8_verdict:833 -   FAIL
+2026-02-16 09:28:29.983 | INFO     | __main__:module8_verdict:833 -   PASS: d=-0.1977
+2026-02-16 09:28:29.983 | INFO     | __main__:module8_verdict:833 -   PASS: tau=0.5937
+2026-02-16 09:28:29.984 | INFO     | __main__:main:924 - Saved: /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_5/gen_art/eval_id1_it5__opus/eval_out.json (41.6 KB)
+2026-02-16 09:28:29.984 | INFO     | __main__:main:925 - Metrics: 128, Datasets: 7, Examples: 79
+2026-02-16 09:28:29.984 | INFO     | __main__:main:928 - ======================================================================
+2026-02-16 09:28:29.984 | INFO     | __main__:main:929 - SUMMARY
+2026-02-16 09:28:29.985 | INFO     | __main__:main:930 - ======================================================================
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_ensemble_corr_contradiction_persists: 1.0
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_estimator_any_above_0_8: 0.0
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_friedman_grand_chi2: 49.763636
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_friedman_grand_n_observations: 24.0
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_friedman_grand_p_value: 0.0
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_gap_overall_cohens_d: -0.1977
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_rct_kendall_tau_overall: 0.5937
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_verdict_cls_ordering_correct: 1.0
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_verdict_criteria_passed: 6.0
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_verdict_hypothesis_strength: 3.0
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_verdict_method_differentiation: 1.0
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_verdict_monitorability: 0.0
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_verdict_overall: 3.0
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_verdict_phase_transition: 1.0
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_verdict_real_world_generalization: 1.0
+2026-02-16 09:28:29.985 | INFO     | __main__:main:934 -   eval_verdict_reg_ordering_correct: 1.0
+2026-02-16 09:28:29.986 | INFO     | __main__:main:934 -   eval_verdict_theoretical_empirical_agreement: 1.0
+2026-02-16 09:29:00.767 | INFO     | __main__:main:848 - ======================================================================
+2026-02-16 09:29:00.767 | INFO     | __main__:main:849 - MAF Framework Unified Statistical Evaluation
+2026-02-16 09:29:00.767 | INFO     | __main__:main:850 - ======================================================================
+2026-02-16 09:29:00.768 | INFO     | __main__:load_all_data:102 - Loading exp_id1_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_method_out.json
+2026-02-16 09:29:00.772 | INFO     | __main__:load_all_data:105 -   Loaded 750 examples across 3 datasets
+2026-02-16 09:29:00.772 | INFO     | __main__:load_all_data:102 - Loading exp_id2_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id2_it2__opus/full_method_out.json
+2026-02-16 09:29:00.775 | INFO     | __main__:load_all_data:105 -   Loaded 601 examples across 4 datasets
+2026-02-16 09:29:00.775 | INFO     | __main__:load_all_data:102 - Loading exp_id1_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id1_it4__opus/full_method_out.json
+2026-02-16 09:29:00.780 | INFO     | __main__:load_all_data:105 -   Loaded 6 examples across 2 datasets
+2026-02-16 09:29:00.781 | INFO     | __main__:load_all_data:102 - Loading exp_id2_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id2_it4__opus/full_method_out.json
+2026-02-16 09:29:00.782 | INFO     | __main__:load_all_data:105 -   Loaded 135 examples across 6 datasets
+2026-02-16 09:29:00.801 | INFO     | __main__:build_condition_df:217 - Condition DataFrame: 192 rows, 42 conditions, 7 methods
+2026-02-16 09:29:00.801 | INFO     | __main__:module2_friedman_nemenyi:267 - === MODULE 2: Grand Friedman + Nemenyi Rankings ===
+2026-02-16 09:29:00.813 | INFO     | __main__:_friedman_subset:261 -   CLS (ECE): 24x5, chi2=32.67, p=0.000001
+2026-02-16 09:29:00.823 | INFO     | __main__:_friedman_subset:261 -   CLS (MAF): 24x5, chi2=2.20, p=0.699107
+2026-02-16 09:29:00.832 | INFO     | __main__:_friedman_subset:261 -   REG (ECE): 18x4, chi2=49.76, p=0.000000
+2026-02-16 09:29:00.841 | INFO     | __main__:_friedman_subset:261 -   REG (MAF): 18x4, chi2=9.00, p=0.029291
+2026-02-16 09:29:00.853 | INFO     | __main__:_friedman_subset:261 -   Subset: cls_only: 24x5, chi2=32.67, p=0.000001
+2026-02-16 09:29:00.862 | INFO     | __main__:_friedman_subset:261 -   Subset: reg_only: 18x4, chi2=49.76, p=0.000000
+2026-02-16 09:29:00.875 | INFO     | __main__:_friedman_subset:261 -   Subset: real_only: 6x5, chi2=11.37, p=0.022721
+2026-02-16 09:29:00.875 | INFO     | __main__:module2_friedman_nemenyi:361 - Best Friedman p=0.000000
+2026-02-16 09:29:00.875 | INFO     | __main__:module2_friedman_nemenyi:362 - Ranks: {'bootstrap_calibration': 1.8, 'conformal_aci': 1.0, 'ensemble_disagreement': 3.5, 'platt_scaling': 1.2, 'uncalibrated_baseline': 3.5, 'heteroscedastic_bootstrap': 3.5, 'quantile_regression': 2.0}
+2026-02-16 09:29:00.875 | INFO     | __main__:module3_rct_validation:372 - === MODULE 3: RCT Validation ===
+2026-02-16 09:29:00.975 | INFO     | __main__:module3_rct_validation:441 - RCT: 42 tested, correct=36/42 (85.7%), tau_overall=0.5937, tau_cls=0.4129, tau_reg=0.8348
+2026-02-16 09:29:00.976 | INFO     | __main__:module4_gap:463 - === MODULE 4: Synthetic-to-Real Gap ===
+2026-02-16 09:29:00.976 | INFO     | __main__:module4_gap:468 - Common methods: ['bootstrap_calibration', 'conformal_aci', 'ensemble_disagreement', 'platt_scaling', 'uncalibrated_baseline']
+2026-02-16 09:29:03.001 | INFO     | __main__:module4_gap:520 - Gap: 5 methods, 4 significant, d=-0.1977
+2026-02-16 09:29:03.001 | INFO     | __main__:module5_phase_transition:530 - === MODULE 5: Phase Transition ===
+2026-02-16 09:29:03.024 | INFO     | __main__:module5_phase_transition:595 - Phase: earliest=ensemble_disagreement, align=0.50
+2026-02-16 09:29:03.024 | INFO     | __main__:module6_estimators:605 - === MODULE 6: Estimator Comparison ===
+2026-02-16 09:29:03.025 | INFO     | __main__:module6_estimators:655 - Estimators: best_syn=ema_ratio (r=0.6257), real_r=0.0687, any>0.8=0
+2026-02-16 09:29:03.025 | INFO     | __main__:module7_ensemble:666 - === MODULE 7: Ensemble Correlation ===
+2026-02-16 09:29:03.026 | INFO     | __main__:module7_ensemble:722 - Ensemble: trend_real=-0.3105, contradiction=1.0
+2026-02-16 09:29:03.026 | INFO     | __main__:module8_verdict:732 - === MODULE 8: Verdict ===
+2026-02-16 09:29:03.026 | INFO     | __main__:module8_verdict:831 - VERDICT: CONFIRMED (6.0/7)
+2026-02-16 09:29:03.026 | INFO     | __main__:module8_verdict:833 -   PASS: p_best=0.000000, p_cls=0.000001, p_reg=0.000000
+2026-02-16 09:29:03.026 | INFO     | __main__:module8_verdict:833 -   PASS: alignment=0.5000
+2026-02-16 09:29:03.026 | INFO     | __main__:module8_verdict:833 -   PASS: Platt rank=1.20, Ens rank=3.50
+2026-02-16 09:29:03.026 | INFO     | __main__:module8_verdict:833 -   PASS: Conformal rank=1.0, tau_reg=0.8348
+2026-02-16 09:29:03.026 | INFO     | __main__:module8_verdict:833 -   FAIL
+2026-02-16 09:29:03.027 | INFO     | __main__:module8_verdict:833 -   PASS: d=-0.1977
+2026-02-16 09:29:03.027 | INFO     | __main__:module8_verdict:833 -   PASS: tau=0.5937
+2026-02-16 09:29:03.028 | INFO     | __main__:main:924 - Saved: /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_5/gen_art/eval_id1_it5__opus/eval_out.json (41.6 KB)
+2026-02-16 09:29:03.028 | INFO     | __main__:main:925 - Metrics: 128, Datasets: 7, Examples: 79
+2026-02-16 09:29:03.029 | INFO     | __main__:main:928 - ======================================================================
+2026-02-16 09:29:03.029 | INFO     | __main__:main:929 - SUMMARY
+2026-02-16 09:29:03.029 | INFO     | __main__:main:930 - ======================================================================
+2026-02-16 09:29:03.029 | INFO     | __main__:main:934 -   eval_ensemble_corr_contradiction_persists: 1.0
+2026-02-16 09:29:03.029 | INFO     | __main__:main:934 -   eval_estimator_any_above_0_8: 0.0
+2026-02-16 09:29:03.029 | INFO     | __main__:main:934 -   eval_friedman_grand_chi2: 49.763636
+2026-02-16 09:29:03.029 | INFO     | __main__:main:934 -   eval_friedman_grand_n_observations: 24.0
+2026-02-16 09:29:03.029 | INFO     | __main__:main:934 -   eval_friedman_grand_p_value: 0.0
+2026-02-16 09:29:03.029 | INFO     | __main__:main:934 -   eval_gap_overall_cohens_d: -0.1977
+2026-02-16 09:29:03.029 | INFO     | __main__:main:934 -   eval_rct_kendall_tau_overall: 0.5937
+2026-02-16 09:29:03.029 | INFO     | __main__:main:934 -   eval_verdict_cls_ordering_correct: 1.0
+2026-02-16 09:29:03.030 | INFO     | __main__:main:934 -   eval_verdict_criteria_passed: 6.0
+2026-02-16 09:29:03.030 | INFO     | __main__:main:934 -   eval_verdict_hypothesis_strength: 3.0
+2026-02-16 09:29:03.030 | INFO     | __main__:main:934 -   eval_verdict_method_differentiation: 1.0
+2026-02-16 09:29:03.030 | INFO     | __main__:main:934 -   eval_verdict_monitorability: 0.0
+2026-02-16 09:29:03.030 | INFO     | __main__:main:934 -   eval_verdict_overall: 3.0
+2026-02-16 09:29:03.030 | INFO     | __main__:main:934 -   eval_verdict_phase_transition: 1.0
+2026-02-16 09:29:03.030 | INFO     | __main__:main:934 -   eval_verdict_real_world_generalization: 1.0
+2026-02-16 09:29:03.030 | INFO     | __main__:main:934 -   eval_verdict_reg_ordering_correct: 1.0
+2026-02-16 09:29:03.030 | INFO     | __main__:main:934 -   eval_verdict_theoretical_empirical_agreement: 1.0

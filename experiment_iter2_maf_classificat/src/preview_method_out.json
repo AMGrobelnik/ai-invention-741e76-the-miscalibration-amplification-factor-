@@ -1,0 +1,269 @@
+{
+  "metadata": {
+    "method_name": "Miscalibration Amplification Factor (MAF)",
+    "description": "Feedback loop calibration stability analysis comparing 5 uncertainty methods (ensemble disagreement, conformal ACI, Platt scaling, bootstrap calibration, uncalibrated baseline) across 3 feedback stren...",
+    "parameters": {
+      "n_rounds": 50,
+      "n_bins_ece": 10,
+      "n_bins_jacobian": 5,
+      "jacobian_h": 0.02,
+      "jacobian_K": 3,
+      "aci_gamma": 0.005,
+      "aci_target_alpha": 0.1,
+      "ensemble_members": 10,
+      "bootstrap_resamples": 10,
+      "rf_estimators": 100,
+      "rf_max_depth": 10,
+      "feedback_strengths": [
+        0.1,
+        0.3,
+        0.6
+      ],
+      "smoothing_window": 3
+    },
+    "analysis_summary": {
+      "cls_fb_0.1": {
+        "avg_empirical_maf": {
+          "ensemble_disagreement": 1.0158842242795931,
+          "conformal_aci": 1.0174454848693046,
+          "platt_scaling": 1.0091685214736885,
+          "bootstrap_calibration": 1.010147963006954,
+          "uncalibrated_baseline": 1.0174454848693046
+        },
+        "maf_ordering": [
+          "platt_scaling",
+          "bootstrap_calibration",
+          "ensemble_disagreement"
+        ],
+        "maf_ordering_values": {
+          "platt_scaling": 1.0091685214736885,
+          "bootstrap_calibration": 1.010147963006954,
+          "ensemble_disagreement": 1.0158842242795931,
+          "conformal_aci": 1.0174454848693046,
+          "uncalibrated_baseline": 1.0174454848693046
+        },
+        "ensemble_disagreement_ece_growth_ratio": 2.628707169465868,
+        "conformal_aci_ece_growth_ratio": 2.904404393646775,
+        "platt_scaling_ece_growth_ratio": 1.9627049329508,
+        "bootstrap_calibration_ece_growth_ratio": 2.0076355389840517,
+        "uncalibrated_baseline_ece_growth_ratio": 2.904404393646775,
+        "ensemble_disagreement_empirical_theoretical_corr": -0.5068959747427106,
+        "conformal_aci_empirical_theoretical_corr": -0.9932449029022311,
+        "platt_scaling_empirical_theoretical_corr": -0.9899521785260301,
+        "bootstrap_calibration_empirical_theoretical_corr": -0.8234480807055023,
+        "uncalibrated_baseline_empirical_theoretical_corr": -0.9932449029022311
+      },
+      "cls_fb_0.3": {
+        "avg_empirical_maf": {
+          "ensemble_disagreement": 1.008712640967731,
+          "conformal_aci": 1.0093844770659166,
+          "platt_scaling": 0.9912829689611211,
+          "bootstrap_calibration": 0.9894710685043852,
+          "uncalibrated_baseline": 1.0093844770659166
+        },
+        "maf_ordering": [
+          "bootstrap_calibration",
+          "platt_scaling",
+          "ensemble_disagreement"
+        ],
+        "maf_ordering_values": {
+          "bootstrap_calibration": 0.9894710685043852,
+          "platt_scaling": 0.9912829689611211,
+          "ensemble_disagreement": 1.008712640967731,
+          "conformal_aci": 1.0093844770659166,
+          "uncalibrated_baseline": 1.0093844770659166
+        },
+        "ensemble_disagreement_ece_growth_ratio": 2.1095288381028783,
+        "conformal_aci_ece_growth_ratio": 2.152508224819348,
+        "platt_scaling_ece_growth_ratio": 0.7406399175388144,
+        "bootstrap_calibration_ece_growth_ratio": 0.7133336273978054,
+        "uncalibrated_baseline_ece_growth_ratio": 2.152508224819348,
+        "ensemble_disagreement_empirical_theoretical_corr": -0.9683863229130144,
+        "conformal_aci_empirical_theoretical_corr": 0.26174495413235105,
+        "platt_scaling_empirical_theoretical_corr": -0.9819534080967054,
+        "bootstrap_calibration_empirical_theoretical_corr": -0.8868335883160959,
+        "uncalibrated_baseline_empirical_theoretical_corr": 0.26174495413235105
+      },
+      "cls_fb_0.6": {
+        "avg_empirical_maf": {
+          "ensemble_disagreement": 1.0050671562038942,
+          "conformal_aci": 1.0054122307401119,
+          "platt_scaling": 0.9959623301735121,
+          "bootstrap_calibration": 0.996922387752529,
+          "uncalibrated_baseline": 1.0054122307401119
+        },
+        "maf_ordering": [
+          "platt_scaling",
+          "bootstrap_calibration",
+          "ensemble_disagreement"
+        ],
+        "maf_ordering_values": {
+          "platt_scaling": 0.9959623301735121,
+          "bootstrap_calibration": 0.996922387752529,
+          "ensemble_disagreement": 1.0050671562038942,
+          "conformal_aci": 1.0054122307401119,
+          "uncalibrated_baseline": 1.0054122307401119
+        },
+        "ensemble_disagreement_ece_growth_ratio": 1.6264502480207057,
+        "conformal_aci_ece_growth_ratio": 1.6864248837707523,
+        "platt_scaling_ece_growth_ratio": 0.9860622980910397,
+        "bootstrap_calibration_ece_growth_ratio": 1.0028443112254832,
+        "uncalibrated_baseline_ece_growth_ratio": 1.6864248837707523,
+        "ensemble_disagreement_empirical_theoretical_corr": -0.3128166286672323,
+        "conformal_aci_empirical_theoretical_corr": -0.9958954161790424,
+        "platt_scaling_empirical_theoretical_corr": 0.9989503656995519,
+        "bootstrap_calibration_empirical_theoretical_corr": 0.9286752828602186,
+        "uncalibrated_baseline_empirical_theoretical_corr": -0.9958954161790424
+      }
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "cls_fb_0.1",
+      "examples": [
+        {
+          "input": "Round 0: Feedback strength 0.1, Method: ensemble_disagreement. ECE vector: [0.0662, 0.0714, 0.1628, 0.1077, 0.0531, ...]. Training data: 1200 samples, 10 features.",
+          "output": "ECE_scalar=0.097519, Smooth_ECE=0.118160, Empirical_MAF=1.000000, MAF_smoothed=1.098183",
+          "metadata_round": 0,
+          "metadata_feedback_strength": 0.1,
+          "metadata_method": "ensemble_disagreement",
+          "metadata_ece_vector": "[0.06619260065122987, 0.07135986695609049, 0.16279373931868898, 0.10767497099108186, 0.053075546451870736, 0.025957000995247448, 0.16008083176233667, 0.19041644664399615, 0.10192906780473832, 0.035709...",
+          "predict_baseline": "ECE at round 0: 0.097519",
+          "predict_maf_stability": "Empirical MAF = 1.098183, Predicted: unstable (MAF >= 1)",
+          "metadata_ece_scalar": 0.09751900142587962,
+          "metadata_smooth_ece": 0.11815994305962359,
+          "metadata_empirical_maf": 1.0,
+          "metadata_maf_smoothed": 1.0981831168348415
+        },
+        {
+          "input": "Round 0: Feedback strength 0.1, Method: conformal_aci. ECE vector: [0.0481, 0.0350, 0.1325, 0.1485, 0.1022, ...]. Training data: 1200 samples, 10 features.",
+          "output": "ECE_scalar=0.095758, Smooth_ECE=0.109872, Empirical_MAF=1.000000, MAF_smoothed=1.049722",
+          "metadata_round": 0,
+          "metadata_feedback_strength": 0.1,
+          "metadata_method": "conformal_aci",
+          "metadata_ece_vector": "[0.04813283940887991, 0.03496915106810321, 0.13253902469926493, 0.14846593694565302, 0.10218688338406479, 0.10875621268947533, 0.0679936495797776, 0.16850596844946575, 0.09873199180857173, 0.047301729...",
+          "predict_baseline": "ECE at round 0: 0.095758",
+          "predict_maf_stability": "Empirical MAF = 1.049722, Predicted: unstable (MAF >= 1)",
+          "metadata_ece_scalar": 0.0957583387625366,
+          "metadata_smooth_ece": 0.10987232509033479,
+          "metadata_empirical_maf": 1.0,
+          "metadata_maf_smoothed": 1.0497219647644611,
+          "metadata_coverage": 0.8625,
+          "predict_coverage": "Coverage=0.862500 (target=0.9)"
+        },
+        {
+          "input": "Round 0: Feedback strength 0.1, Method: platt_scaling. ECE vector: [0.0431, 0.0115, 0.0493, 0.0436, 0.0239, ...]. Training data: 1200 samples, 10 features.",
+          "output": "ECE_scalar=0.048001, Smooth_ECE=0.083608, Empirical_MAF=1.000000, MAF_smoothed=1.344366",
+          "metadata_round": 0,
+          "metadata_feedback_strength": 0.1,
+          "metadata_method": "platt_scaling",
+          "metadata_ece_vector": "[0.04306517466635109, 0.011467180517038364, 0.04932886588078543, 0.04359362610153383, 0.023885262165133925, 0.0925253671685834, 0.005060582651335577, 0.10111918495274719, 0.058146566991252646, 0.05181...",
+          "predict_baseline": "ECE at round 0: 0.048001",
+          "predict_maf_stability": "Empirical MAF = 1.344366, Predicted: unstable (MAF >= 1)",
+          "metadata_ece_scalar": 0.04800051467065046,
+          "metadata_smooth_ece": 0.08360814284934442,
+          "metadata_empirical_maf": 1.0,
+          "metadata_maf_smoothed": 1.3443655437862088
+        }
+      ]
+    },
+    {
+      "dataset": "cls_fb_0.3",
+      "examples": [
+        {
+          "input": "Round 0: Feedback strength 0.3, Method: ensemble_disagreement. ECE vector: [0.0662, 0.0714, 0.1628, 0.1077, 0.0531, ...]. Training data: 1200 samples, 10 features.",
+          "output": "ECE_scalar=0.097519, Smooth_ECE=0.118160, Empirical_MAF=1.000000, MAF_smoothed=1.353975",
+          "metadata_round": 0,
+          "metadata_feedback_strength": 0.3,
+          "metadata_method": "ensemble_disagreement",
+          "metadata_ece_vector": "[0.06619260065122987, 0.07135986695609049, 0.16279373931868898, 0.10767497099108186, 0.053075546451870736, 0.025957000995247448, 0.16008083176233667, 0.19041644664399615, 0.10192906780473832, 0.035709...",
+          "predict_baseline": "ECE at round 0: 0.097519",
+          "predict_maf_stability": "Empirical MAF = 1.353975, Predicted: unstable (MAF >= 1)",
+          "metadata_ece_scalar": 0.09751900142587962,
+          "metadata_smooth_ece": 0.11815994305962359,
+          "metadata_empirical_maf": 1.0,
+          "metadata_maf_smoothed": 1.3539745628656283
+        },
+        {
+          "input": "Round 0: Feedback strength 0.3, Method: conformal_aci. ECE vector: [0.0481, 0.0350, 0.1325, 0.1485, 0.1022, ...]. Training data: 1200 samples, 10 features.",
+          "output": "ECE_scalar=0.095758, Smooth_ECE=0.109872, Empirical_MAF=1.000000, MAF_smoothed=1.333884",
+          "metadata_round": 0,
+          "metadata_feedback_strength": 0.3,
+          "metadata_method": "conformal_aci",
+          "metadata_ece_vector": "[0.04813283940887991, 0.03496915106810321, 0.13253902469926493, 0.14846593694565302, 0.10218688338406479, 0.10875621268947533, 0.0679936495797776, 0.16850596844946575, 0.09873199180857173, 0.047301729...",
+          "predict_baseline": "ECE at round 0: 0.095758",
+          "predict_maf_stability": "Empirical MAF = 1.333884, Predicted: unstable (MAF >= 1)",
+          "metadata_ece_scalar": 0.0957583387625366,
+          "metadata_smooth_ece": 0.10987232509033479,
+          "metadata_empirical_maf": 1.0,
+          "metadata_maf_smoothed": 1.33388446478093,
+          "metadata_coverage": 0.8625,
+          "predict_coverage": "Coverage=0.862500 (target=0.9)"
+        },
+        {
+          "input": "Round 0: Feedback strength 0.3, Method: platt_scaling. ECE vector: [0.0431, 0.0115, 0.0493, 0.0436, 0.0239, ...]. Training data: 1200 samples, 10 features.",
+          "output": "ECE_scalar=0.048001, Smooth_ECE=0.083608, Empirical_MAF=1.000000, MAF_smoothed=2.321600",
+          "metadata_round": 0,
+          "metadata_feedback_strength": 0.3,
+          "metadata_method": "platt_scaling",
+          "metadata_ece_vector": "[0.04306517466635109, 0.011467180517038364, 0.04932886588078543, 0.04359362610153383, 0.023885262165133925, 0.0925253671685834, 0.005060582651335577, 0.10111918495274719, 0.058146566991252646, 0.05181...",
+          "predict_baseline": "ECE at round 0: 0.048001",
+          "predict_maf_stability": "Empirical MAF = 2.321600, Predicted: unstable (MAF >= 1)",
+          "metadata_ece_scalar": 0.04800051467065046,
+          "metadata_smooth_ece": 0.08360814284934442,
+          "metadata_empirical_maf": 1.0,
+          "metadata_maf_smoothed": 2.3215995992812393
+        }
+      ]
+    },
+    {
+      "dataset": "cls_fb_0.6",
+      "examples": [
+        {
+          "input": "Round 0: Feedback strength 0.6, Method: ensemble_disagreement. ECE vector: [0.0662, 0.0714, 0.1628, 0.1077, 0.0531, ...]. Training data: 1200 samples, 10 features.",
+          "output": "ECE_scalar=0.097519, Smooth_ECE=0.118160, Empirical_MAF=1.000000, MAF_smoothed=1.950519",
+          "metadata_round": 0,
+          "metadata_feedback_strength": 0.6,
+          "metadata_method": "ensemble_disagreement",
+          "metadata_ece_vector": "[0.06619260065122987, 0.07135986695609049, 0.16279373931868898, 0.10767497099108186, 0.053075546451870736, 0.025957000995247448, 0.16008083176233667, 0.19041644664399615, 0.10192906780473832, 0.035709...",
+          "predict_baseline": "ECE at round 0: 0.097519",
+          "predict_maf_stability": "Empirical MAF = 1.950519, Predicted: unstable (MAF >= 1)",
+          "metadata_ece_scalar": 0.09751900142587962,
+          "metadata_smooth_ece": 0.11815994305962359,
+          "metadata_empirical_maf": 1.0,
+          "metadata_maf_smoothed": 1.9505192550541044
+        },
+        {
+          "input": "Round 0: Feedback strength 0.6, Method: conformal_aci. ECE vector: [0.0481, 0.0350, 0.1325, 0.1485, 0.1022, ...]. Training data: 1200 samples, 10 features.",
+          "output": "ECE_scalar=0.095758, Smooth_ECE=0.109872, Empirical_MAF=1.000000, MAF_smoothed=1.860536",
+          "metadata_round": 0,
+          "metadata_feedback_strength": 0.6,
+          "metadata_method": "conformal_aci",
+          "metadata_ece_vector": "[0.04813283940887991, 0.03496915106810321, 0.13253902469926493, 0.14846593694565302, 0.10218688338406479, 0.10875621268947533, 0.0679936495797776, 0.16850596844946575, 0.09873199180857173, 0.047301729...",
+          "predict_baseline": "ECE at round 0: 0.095758",
+          "predict_maf_stability": "Empirical MAF = 1.860536, Predicted: unstable (MAF >= 1)",
+          "metadata_ece_scalar": 0.0957583387625366,
+          "metadata_smooth_ece": 0.10987232509033479,
+          "metadata_empirical_maf": 1.0,
+          "metadata_maf_smoothed": 1.8605363261015557,
+          "metadata_coverage": 0.8625,
+          "predict_coverage": "Coverage=0.862500 (target=0.9)"
+        },
+        {
+          "input": "Round 0: Feedback strength 0.6, Method: platt_scaling. ECE vector: [0.0431, 0.0115, 0.0493, 0.0436, 0.0239, ...]. Training data: 1200 samples, 10 features.",
+          "output": "ECE_scalar=0.048001, Smooth_ECE=0.083608, Empirical_MAF=1.000000, MAF_smoothed=3.667950",
+          "metadata_round": 0,
+          "metadata_feedback_strength": 0.6,
+          "metadata_method": "platt_scaling",
+          "metadata_ece_vector": "[0.04306517466635109, 0.011467180517038364, 0.04932886588078543, 0.04359362610153383, 0.023885262165133925, 0.0925253671685834, 0.005060582651335577, 0.10111918495274719, 0.058146566991252646, 0.05181...",
+          "predict_baseline": "ECE at round 0: 0.048001",
+          "predict_maf_stability": "Empirical MAF = 3.667950, Predicted: unstable (MAF >= 1)",
+          "metadata_ece_scalar": 0.04800051467065046,
+          "metadata_smooth_ece": 0.08360814284934442,
+          "metadata_empirical_maf": 1.0,
+          "metadata_maf_smoothed": 3.6679500280391757
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,850 @@
+{
+  "metadata": {
+    "evaluation_name": "MAF Framework Statistical Evaluation",
+    "description": "Comprehensive statistical evaluation of the MAF framework's classification and regression experiments. Computes bootstrap CIs, Friedman+Nemenyi ranking tests, phase transition analysis, exponential growth rates, non-monotonicity investigation, empirical-vs-theoretical MAF agreement, hypothesis success criteria verdicts, and effect sizes.",
+    "n_bootstrap": 10000,
+    "block_size": 5,
+    "experiments_evaluated": [
+      "classification (exp_id1)",
+      "regression (exp_id2)"
+    ],
+    "classification_methods": [
+      "ensemble_disagreement",
+      "conformal_aci",
+      "platt_scaling",
+      "bootstrap_calibration",
+      "uncalibrated_baseline"
+    ],
+    "regression_methods": [
+      "ensemble_disagreement",
+      "conformal_aci",
+      "quantile_regression",
+      "heteroscedastic_bootstrap"
+    ],
+    "feedback_strengths": [
+      0.1,
+      0.3,
+      0.6
+    ],
+    "verdict_summary": {
+      "verdict": "Partially confirmed",
+      "n_passed": 2,
+      "n_criteria": 4,
+      "summary": "2/4 criteria passed. C1(phase transition): PASS, C2(different MAF): PASS, C3(ordering): FAIL, C4(emp-theo corr): FAIL."
+    }
+  },
+  "metrics_agg": {
+    "n_criteria_passed": 2,
+    "n_criteria_total": 4,
+    "global_empirical_jacobian_pearson_r": -0.13485663,
+    "global_empirical_jacobian_spearman_r": -0.11417243,
+    "global_empirical_jacobian_mae": 2.115471,
+    "cls_friedman_p_value": 0.04273457,
+    "reg_friedman_p_value": 0.04205418,
+    "mean_changepoint_maf_diff": 9.6296,
+    "criterion_1_phase_transition_passed": 1.0,
+    "criterion_2_different_maf_passed": 1.0,
+    "criterion_3_predicted_ordering_passed": 0.0,
+    "criterion_4_empirical_theoretical_corr_passed": 0.0,
+    "mean_abs_cohens_d": 32.331098
+  },
+  "datasets": [
+    {
+      "dataset": "bootstrap_confidence_intervals",
+      "examples": [
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.1_bootstrap_calibration",
+          "output": "{\"maf_mean\": 1.0439961440958065, \"maf_ci_low\": 1.0166752931838374, \"maf_ci_high\": 1.1521659500216017, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.18078954237698336, \"ci_low\": 0.11762988557131981, \"ci_high\": 0.22510341110120774}, \"mean_ece_0_to_25\": {\"mean\": 0.23553000717618974, \"ci_low\": 0.15519933294347593, \"ci_high\": 0.2621161503632224}, \"mean_ece_0_to_50\": {\"mean\": 0.24320437660881683, \"ci_low\": 0.19862949906869629, \"ci_high\": 0.25586474649486385}}}",
+          "eval_maf_ci_mean": 1.0439961440958065,
+          "eval_maf_ci_width": 0.13549066
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.1_conformal_aci",
+          "output": "{\"maf_mean\": 1.0322866772029862, \"maf_ci_low\": 1.0138531347077189, \"maf_ci_high\": 1.0940756583347628, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.20161649552349797, \"ci_low\": 0.14122049295242226, \"ci_high\": 0.2511089855438421}, \"mean_ece_0_to_25\": {\"mean\": 0.2887821080399262, \"ci_low\": 0.20135789579697155, \"ci_high\": 0.33178861174735336}, \"mean_ece_0_to_50\": {\"mean\": 0.3429501485964408, \"ci_low\": 0.27434015865624056, \"ci_high\": 0.37281768704115675}}}",
+          "eval_maf_ci_mean": 1.0322866772029862,
+          "eval_maf_ci_width": 0.08022252
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.1_ensemble_disagreement",
+          "output": "{\"maf_mean\": 1.0322537192048138, \"maf_ci_low\": 1.0157604151412651, \"maf_ci_high\": 1.0870258571408085, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.21284386869569433, \"ci_low\": 0.15627648503179564, \"ci_high\": 0.25855328893096324}, \"mean_ece_0_to_25\": {\"mean\": 0.29610440408632394, \"ci_low\": 0.21494851678524934, \"ci_high\": 0.33755531590673304}, \"mean_ece_0_to_50\": {\"mean\": 0.3465491036102911, \"ci_low\": 0.28375497844370146, \"ci_high\": 0.3742557166146505}}}",
+          "eval_maf_ci_mean": 1.0322537192048138,
+          "eval_maf_ci_width": 0.07126544
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.1_platt_scaling",
+          "output": "{\"maf_mean\": 1.0435048546373131, \"maf_ci_low\": 1.0164659411319459, \"maf_ci_high\": 1.1516674098241695, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.1817486620286392, \"ci_low\": 0.12027572795691263, \"ci_high\": 0.2256326887514457}, \"mean_ece_0_to_25\": {\"mean\": 0.23522208295778607, \"ci_low\": 0.16149268669038896, \"ci_high\": 0.2602566539336604}, \"mean_ece_0_to_50\": {\"mean\": 0.24317044415502687, \"ci_low\": 0.2078929611770883, \"ci_high\": 0.25483829581177186}}}",
+          "eval_maf_ci_mean": 1.0435048546373131,
+          "eval_maf_ci_width": 0.13520147
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.1_uncalibrated_baseline",
+          "output": "{\"maf_mean\": 1.0322866772029862, \"maf_ci_low\": 1.0137112338735716, \"maf_ci_high\": 1.0958456090843334, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.20161649552349797, \"ci_low\": 0.14122049295242226, \"ci_high\": 0.2511089855438421}, \"mean_ece_0_to_25\": {\"mean\": 0.2887821080399262, \"ci_low\": 0.20704348783302656, \"ci_high\": 0.33268420719661596}, \"mean_ece_0_to_50\": {\"mean\": 0.3429501485964408, \"ci_low\": 0.2786141262281834, \"ci_high\": 0.37296783475248285}}}",
+          "eval_maf_ci_mean": 1.0322866772029862,
+          "eval_maf_ci_width": 0.08213438
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.3_bootstrap_calibration",
+          "output": "{\"maf_mean\": 1.0522473584416698, \"maf_ci_low\": 0.9995319864352509, \"maf_ci_high\": 1.194485588898094, \"ci_includes_1\": true, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.2207024235626386, \"ci_low\": 0.19030496924871027, \"ci_high\": 0.24040590393894384}, \"mean_ece_0_to_25\": {\"mean\": 0.22317704852386566, \"ci_low\": 0.20313038408737763, \"ci_high\": 0.2283654408739866}, \"mean_ece_0_to_50\": {\"mean\": 0.20267716874803957, \"ci_low\": 0.17471648341604062, \"ci_high\": 0.21543122406555706}}}",
+          "eval_maf_ci_mean": 1.0522473584416698,
+          "eval_maf_ci_width": 0.1949536
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.3_conformal_aci",
+          "output": "{\"maf_mean\": 1.0396242962928515, \"maf_ci_low\": 1.0141230377035995, \"maf_ci_high\": 1.120504937398667, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.2941644545443894, \"ci_low\": 0.2274386870920925, \"ci_high\": 0.34443860477458554}, \"mean_ece_0_to_25\": {\"mean\": 0.36081781548349184, \"ci_low\": 0.2790497243298224, \"ci_high\": 0.38841045378691613}, \"mean_ece_0_to_50\": {\"mean\": 0.41282543990351767, \"ci_low\": 0.3555363473230629, \"ci_high\": 0.4365547433108288}}}",
+          "eval_maf_ci_mean": 1.0396242962928515,
+          "eval_maf_ci_width": 0.1063819
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.3_ensemble_disagreement",
+          "output": "{\"maf_mean\": 1.0391921279381715, \"maf_ci_low\": 1.0136566521042836, \"maf_ci_high\": 1.1098350883290085, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.29880117020716707, \"ci_low\": 0.23236248111293553, \"ci_high\": 0.35114014128470605}, \"mean_ece_0_to_25\": {\"mean\": 0.362725636775844, \"ci_low\": 0.25313804252397365, \"ci_high\": 0.3891691919132792}, \"mean_ece_0_to_50\": {\"mean\": 0.41385142948413056, \"ci_low\": 0.3547429371219552, \"ci_high\": 0.43605395710319084}}}",
+          "eval_maf_ci_mean": 1.0391921279381715,
+          "eval_maf_ci_width": 0.09617844
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.3_platt_scaling",
+          "output": "{\"maf_mean\": 1.0540546008377758, \"maf_ci_low\": 1.0024782120225502, \"maf_ci_high\": 1.2547793990623688, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.22046276191730776, \"ci_low\": 0.19048418535775094, \"ci_high\": 0.24053999985076877}, \"mean_ece_0_to_25\": {\"mean\": 0.2219785098087458, \"ci_low\": 0.19954649084174828, \"ci_high\": 0.22739571271184714}, \"mean_ece_0_to_50\": {\"mean\": 0.20248084042171366, \"ci_low\": 0.1734477205378943, \"ci_high\": 0.21533123991387013}}}",
+          "eval_maf_ci_mean": 1.0540546008377758,
+          "eval_maf_ci_width": 0.25230119
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.3_uncalibrated_baseline",
+          "output": "{\"maf_mean\": 1.0396242962928515, \"maf_ci_low\": 1.0141843881902615, \"maf_ci_high\": 1.1120531345846931, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.2941644545443894, \"ci_low\": 0.2274386870920925, \"ci_high\": 0.34443860477458554}, \"mean_ece_0_to_25\": {\"mean\": 0.36081781548349184, \"ci_low\": 0.2814195736623283, \"ci_high\": 0.3875485191098989}, \"mean_ece_0_to_50\": {\"mean\": 0.41282543990351767, \"ci_low\": 0.34962865679743016, \"ci_high\": 0.43639149516777026}}}",
+          "eval_maf_ci_mean": 1.0396242962928515,
+          "eval_maf_ci_width": 0.09786875
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.6_bootstrap_calibration",
+          "output": "{\"maf_mean\": 1.1077128948716695, \"maf_ci_low\": 1.0002633398683047, \"maf_ci_high\": 1.4394299933994104, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.27749272918906887, \"ci_low\": 0.26094205128149306, \"ci_high\": 0.27749272918906887}, \"mean_ece_0_to_25\": {\"mean\": 0.2704039922595336, \"ci_low\": 0.2567502105121552, \"ci_high\": 0.2782756842655138}, \"mean_ece_0_to_50\": {\"mean\": 0.26434390839119576, \"ci_low\": 0.25646484277014403, \"ci_high\": 0.2717085697907494}}}",
+          "eval_maf_ci_mean": 1.1077128948716695,
+          "eval_maf_ci_width": 0.43916665
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.6_conformal_aci",
+          "output": "{\"maf_mean\": 1.0493348920500827, \"maf_ci_low\": 1.0104567201143513, \"maf_ci_high\": 1.1502006584233242, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.3579973935769248, \"ci_low\": 0.293520336875727, \"ci_high\": 0.40464313843532995}, \"mean_ece_0_to_25\": {\"mean\": 0.42927501684860286, \"ci_low\": 0.3315240460626972, \"ci_high\": 0.45631435001949594}, \"mean_ece_0_to_50\": {\"mean\": 0.46209850842430145, \"ci_low\": 0.4097671030426872, \"ci_high\": 0.4778750826669696}}}",
+          "eval_maf_ci_mean": 1.0493348920500827,
+          "eval_maf_ci_width": 0.13974394
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.6_ensemble_disagreement",
+          "output": "{\"maf_mean\": 1.051030297577884, \"maf_ci_low\": 1.010035870511473, \"maf_ci_high\": 1.1501849216686757, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.3646777513713537, \"ci_low\": 0.30434376987699796, \"ci_high\": 0.4048819056712462}, \"mean_ece_0_to_25\": {\"mean\": 0.4322557894205008, \"ci_low\": 0.3489547281985292, \"ci_high\": 0.45770539181813436}, \"mean_ece_0_to_50\": {\"mean\": 0.4635755947102504, \"ci_low\": 0.40077656136370254, \"ci_high\": 0.47807350984323793}}}",
+          "eval_maf_ci_mean": 1.051030297577884,
+          "eval_maf_ci_width": 0.14014905
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.6_platt_scaling",
+          "output": "{\"maf_mean\": 1.10580264875525, \"maf_ci_low\": 0.9987404295707089, \"maf_ci_high\": 1.4358269825329188, \"ci_includes_1\": true, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.277290320545562, \"ci_low\": 0.26113788455483605, \"ci_high\": 0.277290320545562}, \"mean_ece_0_to_25\": {\"mean\": 0.269630224475624, \"ci_low\": 0.2578142952055044, \"ci_high\": 0.27780459674380525}, \"mean_ece_0_to_50\": {\"mean\": 0.2635642335758704, \"ci_low\": 0.2574982346934099, \"ci_high\": 0.2703979567370458}}}",
+          "eval_maf_ci_mean": 1.10580264875525,
+          "eval_maf_ci_width": 0.43708655
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.6_uncalibrated_baseline",
+          "output": "{\"maf_mean\": 1.0493348920500827, \"maf_ci_low\": 1.0105049581629755, \"maf_ci_high\": 1.1505078310436483, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.3579973935769248, \"ci_low\": 0.293520336875727, \"ci_high\": 0.40464313843532995}, \"mean_ece_0_to_25\": {\"mean\": 0.42927501684860286, \"ci_low\": 0.3424981185567945, \"ci_high\": 0.45592897999065146}, \"mean_ece_0_to_50\": {\"mean\": 0.46209850842430145, \"ci_low\": 0.39492313875768376, \"ci_high\": 0.47849452098111867}}}",
+          "eval_maf_ci_mean": 1.0493348920500827,
+          "eval_maf_ci_width": 0.14000287
+        },
+        {
+          "input": "Bootstrap CI analysis for reg_fb_0.1_conformal_aci",
+          "output": "{\"maf_mean\": 1.0304745671162103, \"maf_ci_low\": 1.0082662746616715, \"maf_ci_high\": 1.0657141214566463, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_cal_error_0_to_10\": {\"mean\": 0.07525000000000001, \"ci_low\": 0.069, \"ci_high\": 0.08200000000000002}, \"mean_cal_error_0_to_25\": {\"mean\": 0.1067, \"ci_low\": 0.0796, \"ci_high\": 0.13287171505158132}, \"mean_cal_error_0_to_50\": {\"mean\": 0.11865, \"ci_low\": 0.09831450192193203, \"ci_high\": 0.12965000000000004}}}",
+          "eval_maf_ci_mean": 1.0304745671162103,
+          "eval_maf_ci_width": 0.05744785
+        },
+        {
+          "input": "Bootstrap CI analysis for reg_fb_0.1_ensemble_disagreement",
+          "output": "{\"maf_mean\": 1.0061165624687727, \"maf_ci_low\": 1.0003659166943781, \"maf_ci_high\": 1.0118928112765746, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_cal_error_0_to_10\": {\"mean\": 0.19550000000000003, \"ci_low\": 0.194, \"ci_high\": 0.197}, \"mean_cal_error_0_to_25\": {\"mean\": 0.20190000000000002, \"ci_low\": 0.19610000000000002, \"ci_high\": 0.2088}, \"mean_cal_error_0_to_50\": {\"mean\": 0.2148, \"ci_low\": 0.20624999999999996, \"ci_high\": 0.22450000000000003}}}",
+          "eval_maf_ci_mean": 1.0061165624687727,
+          "eval_maf_ci_width": 0.01152689
+        },
+        {
+          "input": "Bootstrap CI analysis for reg_fb_0.1_heteroscedastic_bootstrap",
+          "output": "{\"maf_mean\": 1.0063113573190519, \"maf_ci_low\": 0.9984346577421197, \"maf_ci_high\": 1.0122620849173822, \"ci_includes_1\": true, \"ece_milestones\": {\"mean_cal_error_0_to_10\": {\"mean\": 0.2515, \"ci_low\": 0.23900000000000002, \"ci_high\": 0.2655}, \"mean_cal_error_0_to_25\": {\"mean\": 0.26260000000000006, \"ci_low\": 0.25160000000000005, \"ci_high\": 0.27645009448131674}, \"mean_cal_error_0_to_50\": {\"mean\": 0.28064999999999996, \"ci_low\": 0.2654121090982769, \"ci_high\": 0.29225000000000007}}}",
+          "eval_maf_ci_mean": 1.0063113573190519,
+          "eval_maf_ci_width": 0.01382743
+        },
+        {
+          "input": "Bootstrap CI analysis for reg_fb_0.1_quantile_regression",
+          "output": "{\"maf_mean\": 1.0022988085760371, \"maf_ci_low\": 0.9978807501086258, \"maf_ci_high\": 1.0070297960982517, \"ci_includes_1\": true, \"ece_milestones\": {\"mean_cal_error_0_to_10\": {\"mean\": 0.25725000000000003, \"ci_low\": 0.254, \"ci_high\": 0.26199999999999996}, \"mean_cal_error_0_to_25\": {\"mean\": 0.2609, \"ci_low\": 0.2566, \"ci_high\": 0.26370000000000005}, \"mean_cal_error_0_to_50\": {\"mean\": 0.2629500000000001, \"ci_low\": 0.2596, \"ci_high\": 0.26605000000000006}}}",
+          "eval_maf_ci_mean": 1.0022988085760371,
+          "eval_maf_ci_width": 0.00914905
+        },
+        {
+          "input": "Bootstrap CI analysis for reg_fb_0.3_conformal_aci",
+          "output": "{\"maf_mean\": 1.026601139544924, \"maf_ci_low\": 1.0023765287414088, \"maf_ci_high\": 1.0748695966893045, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_cal_error_0_to_10\": {\"mean\": 0.10750000000000001, \"ci_low\": 0.08750000000000002, \"ci_high\": 0.124}, \"mean_cal_error_0_to_25\": {\"mean\": 0.14600000000000002, \"ci_low\": 0.11190231222711793, \"ci_high\": 0.165}, \"mean_cal_error_0_to_50\": {\"mean\": 0.14060000000000003, \"ci_low\": 0.12084909612476882, \"ci_high\": 0.15225000000000002}}}",
+          "eval_maf_ci_mean": 1.026601139544924,
+          "eval_maf_ci_width": 0.07249307
+        },
+        {
+          "input": "Bootstrap CI analysis for reg_fb_0.3_ensemble_disagreement",
+          "output": "{\"maf_mean\": 1.0080982677361192, \"maf_ci_low\": 1.0023620959599657, \"maf_ci_high\": 1.013050435009095, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_cal_error_0_to_10\": {\"mean\": 0.21525000000000002, \"ci_low\": 0.20600000000000002, \"ci_high\": 0.22750000000000004}, \"mean_cal_error_0_to_25\": {\"mean\": 0.23340000000000002, \"ci_low\": 0.21550000000000002, \"ci_high\": 0.2464}, \"mean_cal_error_0_to_50\": {\"mean\": 0.25285, \"ci_low\": 0.23629791436866168, \"ci_high\": 0.26475000000000004}}}",
+          "eval_maf_ci_mean": 1.0080982677361192,
+          "eval_maf_ci_width": 0.01068834
+        },
+        {
+          "input": "Bootstrap CI analysis for reg_fb_0.3_heteroscedastic_bootstrap",
+          "output": "{\"maf_mean\": 1.0109432254024873, \"maf_ci_low\": 1.0053722282533526, \"maf_ci_high\": 1.0215286062393427, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_cal_error_0_to_10\": {\"mean\": 0.27175000000000005, \"ci_low\": 0.2515, \"ci_high\": 0.29125}, \"mean_cal_error_0_to_25\": {\"mean\": 0.2947, \"ci_low\": 0.275, \"ci_high\": 0.31020000000000003}, \"mean_cal_error_0_to_50\": {\"mean\": 0.32425000000000004, \"ci_low\": 0.3006042038610245, \"ci_high\": 0.3408741030140631}}}",
+          "eval_maf_ci_mean": 1.0109432254024873,
+          "eval_maf_ci_width": 0.01615638
+        },
+        {
+          "input": "Bootstrap CI analysis for reg_fb_0.3_quantile_regression",
+          "output": "{\"maf_mean\": 1.003235768401881, \"maf_ci_low\": 1.000394507708744, \"maf_ci_high\": 1.0055120445966685, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_cal_error_0_to_10\": {\"mean\": 0.257, \"ci_low\": 0.253, \"ci_high\": 0.25925}, \"mean_cal_error_0_to_25\": {\"mean\": 0.2627, \"ci_low\": 0.25699808181091643, \"ci_high\": 0.2652}, \"mean_cal_error_0_to_50\": {\"mean\": 0.27165, \"ci_low\": 0.26541498197019664, \"ci_high\": 0.277}}}",
+          "eval_maf_ci_mean": 1.003235768401881,
+          "eval_maf_ci_width": 0.00511754
+        },
+        {
+          "input": "Bootstrap CI analysis for reg_fb_0.6_conformal_aci",
+          "output": "{\"maf_mean\": 1.0381330489612426, \"maf_ci_low\": 1.0185732309639095, \"maf_ci_high\": 1.1002683247426157, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_cal_error_0_to_10\": {\"mean\": 0.14425000000000002, \"ci_low\": 0.12000000000000002, \"ci_high\": 0.15600000000000003}, \"mean_cal_error_0_to_25\": {\"mean\": 0.15109999999999998, \"ci_low\": 0.12631595227530415, \"ci_high\": 0.15860000000000002}, \"mean_cal_error_0_to_50\": {\"mean\": 0.1463, \"ci_low\": 0.1348890214023244, \"ci_high\": 0.15330000000000005}}}",
+          "eval_maf_ci_mean": 1.0381330489612426,
+          "eval_maf_ci_width": 0.08169509
+        },
+        {
+          "input": "Bootstrap CI analysis for reg_fb_0.6_ensemble_disagreement",
+          "output": "{\"maf_mean\": 1.0117148011380255, \"maf_ci_low\": 1.0075373228310904, \"maf_ci_high\": 1.0190713759457315, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_cal_error_0_to_10\": {\"mean\": 0.22700000000000004, \"ci_low\": 0.21650000000000005, \"ci_high\": 0.23575000000000007}, \"mean_cal_error_0_to_25\": {\"mean\": 0.25150000000000006, \"ci_low\": 0.23256960980255012, \"ci_high\": 0.2646}, \"mean_cal_error_0_to_50\": {\"mean\": 0.2807, \"ci_low\": 0.2583723087299583, \"ci_high\": 0.2978}}}",
+          "eval_maf_ci_mean": 1.0117148011380255,
+          "eval_maf_ci_width": 0.01153405
+        },
+        {
+          "input": "Bootstrap CI analysis for reg_fb_0.6_heteroscedastic_bootstrap",
+          "output": "{\"maf_mean\": 1.0129147144642523, \"maf_ci_low\": 1.0087915145386994, \"maf_ci_high\": 1.0261203544328892, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_cal_error_0_to_10\": {\"mean\": 0.29200000000000004, \"ci_low\": 0.2695, \"ci_high\": 0.3095}, \"mean_cal_error_0_to_25\": {\"mean\": 0.3279000000000001, \"ci_low\": 0.2995, \"ci_high\": 0.34720000000000006}, \"mean_cal_error_0_to_50\": {\"mean\": 0.3616499999999999, \"ci_low\": 0.33230000000000004, \"ci_high\": 0.37995000000000007}}}",
+          "eval_maf_ci_mean": 1.0129147144642523,
+          "eval_maf_ci_width": 0.01732884
+        },
+        {
+          "input": "Bootstrap CI analysis for reg_fb_0.6_quantile_regression",
+          "output": "{\"maf_mean\": 1.0059590831192289, \"maf_ci_low\": 1.003163060950316, \"maf_ci_high\": 1.009212332966234, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_cal_error_0_to_10\": {\"mean\": 0.2595, \"ci_low\": 0.25550000000000006, \"ci_high\": 0.2615}, \"mean_cal_error_0_to_25\": {\"mean\": 0.2738, \"ci_low\": 0.2632, \"ci_high\": 0.2838}, \"mean_cal_error_0_to_50\": {\"mean\": 0.28885, \"ci_low\": 0.2776, \"ci_high\": 0.29835}}}",
+          "eval_maf_ci_mean": 1.0059590831192289,
+          "eval_maf_ci_width": 0.00604927
+        }
+      ]
+    },
+    {
+      "dataset": "friedman_nemenyi_rankings",
+      "examples": [
+        {
+          "input": "Friedman + Nemenyi test for classification",
+          "output": "{\"friedman_statistic\": 9.86666667, \"friedman_p_value\": 0.04273457, \"avg_ranks\": {\"ensemble_disagreement\": 4.3333, \"conformal_aci\": 3.3333, \"platt_scaling\": 1.3333, \"bootstrap_calibration\": 1.6667, \"uncalibrated_baseline\": 4.3333}, \"critical_difference\": 3.52183286, \"nemenyi_pairwise\": {\"ensemble_disagreement_vs_conformal_aci\": {\"rank_diff\": 1.0, \"critical_difference\": 3.5218, \"significant\": false, \"marker\": \"ns\"}, \"ensemble_disagreement_vs_platt_scaling\": {\"rank_diff\": 3.0, \"critical_difference\": 3.5218, \"significant\": false, \"marker\": \"ns\"}, \"ensemble_disagreement_vs_bootstrap_calibration\": {\"rank_diff\": 2.6667, \"critical_difference\": 3.5218, \"significant\": false, \"marker\": \"ns\"}, \"ensemble_disagreement_vs_uncalibrated_baseline\": {\"rank_diff\": 0.0, \"critical_difference\": 3.5218, \"significant\": false, \"marker\": \"ns\"}, \"conformal_aci_vs_platt_scaling\": {\"rank_diff\": 2.0, \"critical_difference\": 3.5218, \"significant\": false, \"marker\": \"ns\"}, \"conformal_aci_vs_bootstrap_calibration\": {\"rank_diff\": 1.6667, \"critical_difference\": 3.5218, \"significant\": false, \"marker\": \"ns\"}, \"conformal_aci_vs_uncalibrated_baseline\": {\"rank_diff\": 1.0, \"critical_difference\": 3.5218, \"significant\": false, \"marker\": \"ns\"}, \"platt_scaling_vs_bootstrap_calibration\": {\"rank_diff\": 0.3333, \"critical_difference\": 3.5218, \"significant\": false, \"marker\": \"ns\"}, \"platt_scaling_vs_uncalibrated_baseline\": {\"rank_diff\": 3.0, \"critical_difference\": 3.5218, \"significant\": false, \"marker\": \"ns\"}, \"bootstrap_calibration_vs_uncalibrated_baseline\": {\"rank_diff\": 2.6667, \"critical_difference\": 3.5218, \"significant\": false, \"marker\": \"ns\"}}}",
+          "eval_friedman_p_value": 0.04273457
+        },
+        {
+          "input": "Friedman + Nemenyi test for regression",
+          "output": "{\"friedman_statistic\": 8.2, \"friedman_p_value\": 0.04205418, \"avg_ranks\": {\"ensemble_disagreement\": 2.6667, \"conformal_aci\": 1.0, \"quantile_regression\": 2.3333, \"heteroscedastic_bootstrap\": 4.0}, \"critical_difference\": 2.70796377, \"nemenyi_pairwise\": {\"ensemble_disagreement_vs_conformal_aci\": {\"rank_diff\": 1.6667, \"critical_difference\": 2.708, \"significant\": false, \"marker\": \"ns\"}, \"ensemble_disagreement_vs_quantile_regression\": {\"rank_diff\": 0.3333, \"critical_difference\": 2.708, \"significant\": false, \"marker\": \"ns\"}, \"ensemble_disagreement_vs_heteroscedastic_bootstrap\": {\"rank_diff\": 1.3333, \"critical_difference\": 2.708, \"significant\": false, \"marker\": \"ns\"}, \"conformal_aci_vs_quantile_regression\": {\"rank_diff\": 1.3333, \"critical_difference\": 2.708, \"significant\": false, \"marker\": \"ns\"}, \"conformal_aci_vs_heteroscedastic_bootstrap\": {\"rank_diff\": 3.0, \"critical_difference\": 2.708, \"significant\": true, \"marker\": \"*\"}, \"quantile_regression_vs_heteroscedastic_bootstrap\": {\"rank_diff\": 1.6667, \"critical_difference\": 2.708, \"significant\": false, \"marker\": \"ns\"}}}",
+          "eval_friedman_p_value": 0.04205418
+        }
+      ]
+    },
+    {
+      "dataset": "phase_transition_analysis",
+      "examples": [
+        {
+          "input": "Phase transition analysis for cls_fb_0.1_bootstrap_calibration",
+          "output": "{\"changepoint_round\": 8, \"slope_pre\": 0.02682927, \"slope_post\": -0.00100753, \"sharpness_ratio\": 0.03755345, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 6}",
+          "eval_sharpness_ratio": 0.03755345,
+          "eval_changepoint_maf_diff": 6.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.1_conformal_aci",
+          "output": "{\"changepoint_round\": 10, \"slope_pre\": 0.02265473, \"slope_post\": 0.0023516, \"sharpness_ratio\": 0.10380192, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 8}",
+          "eval_sharpness_ratio": 0.10380192,
+          "eval_changepoint_maf_diff": 8.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.1_ensemble_disagreement",
+          "output": "{\"changepoint_round\": 10, \"slope_pre\": 0.02260482, \"slope_post\": 0.0021967, \"sharpness_ratio\": 0.09717861, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 8}",
+          "eval_sharpness_ratio": 0.09717861,
+          "eval_changepoint_maf_diff": 8.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.1_platt_scaling",
+          "output": "{\"changepoint_round\": 8, \"slope_pre\": 0.02647861, \"slope_post\": -0.00097806, \"sharpness_ratio\": 0.03693764, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 6}",
+          "eval_sharpness_ratio": 0.03693764,
+          "eval_changepoint_maf_diff": 6.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.1_uncalibrated_baseline",
+          "output": "{\"changepoint_round\": 10, \"slope_pre\": 0.02265473, \"slope_post\": 0.0023516, \"sharpness_ratio\": 0.10380192, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 8}",
+          "eval_sharpness_ratio": 0.10380192,
+          "eval_changepoint_maf_diff": 8.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.3_bootstrap_calibration",
+          "output": "{\"changepoint_round\": 3, \"slope_pre\": 0.06382527, \"slope_post\": -0.00233157, \"sharpness_ratio\": 0.03653053, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 1}",
+          "eval_sharpness_ratio": 0.03653053,
+          "eval_changepoint_maf_diff": 1.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.3_conformal_aci",
+          "output": "{\"changepoint_round\": 4, \"slope_pre\": 0.06012172, \"slope_post\": 0.00323361, \"sharpness_ratio\": 0.05378434, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 2}",
+          "eval_sharpness_ratio": 0.05378434,
+          "eval_changepoint_maf_diff": 2.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.3_ensemble_disagreement",
+          "output": "{\"changepoint_round\": 4, \"slope_pre\": 0.06210695, \"slope_post\": 0.00315957, \"sharpness_ratio\": 0.05087313, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 2}",
+          "eval_sharpness_ratio": 0.05087313,
+          "eval_changepoint_maf_diff": 2.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.3_platt_scaling",
+          "output": "{\"changepoint_round\": 3, \"slope_pre\": 0.0647041, \"slope_post\": -0.00222472, \"sharpness_ratio\": 0.03438295, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 1}",
+          "eval_sharpness_ratio": 0.03438295,
+          "eval_changepoint_maf_diff": 1.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.3_uncalibrated_baseline",
+          "output": "{\"changepoint_round\": 4, \"slope_pre\": 0.06012172, \"slope_post\": 0.00323361, \"sharpness_ratio\": 0.05378434, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 2}",
+          "eval_sharpness_ratio": 0.05378434,
+          "eval_changepoint_maf_diff": 2.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.6_bootstrap_calibration",
+          "output": "{\"changepoint_round\": 3, \"slope_pre\": 0.08273232, \"slope_post\": -0.00083777, \"sharpness_ratio\": 0.01012629, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 1}",
+          "eval_sharpness_ratio": 0.01012629,
+          "eval_changepoint_maf_diff": 1.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.6_conformal_aci",
+          "output": "{\"changepoint_round\": 3, \"slope_pre\": 0.09284388, \"slope_post\": 0.00180883, \"sharpness_ratio\": 0.01948245, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 1}",
+          "eval_sharpness_ratio": 0.01948245,
+          "eval_changepoint_maf_diff": 1.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.6_ensemble_disagreement",
+          "output": "{\"changepoint_round\": 3, \"slope_pre\": 0.09274113, \"slope_post\": 0.00172979, \"sharpness_ratio\": 0.01865184, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 1}",
+          "eval_sharpness_ratio": 0.01865184,
+          "eval_changepoint_maf_diff": 1.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.6_platt_scaling",
+          "output": "{\"changepoint_round\": 3, \"slope_pre\": 0.08176125, \"slope_post\": -0.00086956, \"sharpness_ratio\": 0.01063533, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 1}",
+          "eval_sharpness_ratio": 0.01063533,
+          "eval_changepoint_maf_diff": 1.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.6_uncalibrated_baseline",
+          "output": "{\"changepoint_round\": 3, \"slope_pre\": 0.09284388, \"slope_post\": 0.00180883, \"sharpness_ratio\": 0.01948245, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 1}",
+          "eval_sharpness_ratio": 0.01948245,
+          "eval_changepoint_maf_diff": 1.0
+        },
+        {
+          "input": "Phase transition analysis for reg_fb_0.1_conformal_aci",
+          "output": "{\"changepoint_round\": 13, \"slope_pre\": 0.0031044, \"slope_post\": -0.00037814, \"sharpness_ratio\": 0.12180835, \"maf_crossing_round\": 3, \"changepoint_maf_difference\": 10}",
+          "eval_sharpness_ratio": 0.12180835,
+          "eval_changepoint_maf_diff": 10.0
+        },
+        {
+          "input": "Phase transition analysis for reg_fb_0.1_ensemble_disagreement",
+          "output": "{\"changepoint_round\": 15, \"slope_pre\": -0.00011765, \"slope_post\": 0.0009881, \"sharpness_ratio\": 8.39880952, \"maf_crossing_round\": 5, \"changepoint_maf_difference\": 10}",
+          "eval_sharpness_ratio": 8.39880952,
+          "eval_changepoint_maf_diff": 10.0
+        },
+        {
+          "input": "Phase transition analysis for reg_fb_0.1_heteroscedastic_bootstrap",
+          "output": "{\"changepoint_round\": 46, \"slope_pre\": 0.00168449, \"slope_post\": -0.004, \"sharpness_ratio\": 2.374601, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 44}",
+          "eval_sharpness_ratio": 2.374601,
+          "eval_changepoint_maf_diff": 44.0
+        },
+        {
+          "input": "Phase transition analysis for reg_fb_0.1_quantile_regression",
+          "output": "{\"changepoint_round\": 40, \"slope_pre\": 0.00010148, \"slope_post\": -0.00156061, \"sharpness_ratio\": 15.37833268, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 38}",
+          "eval_sharpness_ratio": 15.37833268,
+          "eval_changepoint_maf_diff": 38.0
+        },
+        {
+          "input": "Phase transition analysis for reg_fb_0.3_conformal_aci",
+          "output": "{\"changepoint_round\": 11, \"slope_pre\": 0.00780594, \"slope_post\": -0.0022419, \"sharpness_ratio\": 0.28720457, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 9}",
+          "eval_sharpness_ratio": 0.28720457,
+          "eval_changepoint_maf_diff": 9.0
+        },
+        {
+          "input": "Phase transition analysis for reg_fb_0.3_ensemble_disagreement",
+          "output": "{\"changepoint_round\": 20, \"slope_pre\": 0.00295455, \"slope_post\": 0.00113793, \"sharpness_ratio\": 0.38514589, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 18}",
+          "eval_sharpness_ratio": 0.38514589,
+          "eval_changepoint_maf_diff": 18.0
+        },
+        {
+          "input": "Phase transition analysis for reg_fb_0.3_heteroscedastic_bootstrap",
+          "output": "{\"changepoint_round\": 28, \"slope_pre\": 0.0035197, \"slope_post\": 0.00124224, \"sharpness_ratio\": 0.3529376, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 26}",
+          "eval_sharpness_ratio": 0.3529376,
+          "eval_changepoint_maf_diff": 26.0
+        },
+        {
+          "input": "Phase transition analysis for reg_fb_0.3_quantile_regression",
+          "output": "{\"changepoint_round\": 17, \"slope_pre\": 0.00132611, \"slope_post\": 0.00079963, \"sharpness_ratio\": 0.60299125, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 15}",
+          "eval_sharpness_ratio": 0.60299125,
+          "eval_changepoint_maf_diff": 15.0
+        },
+        {
+          "input": "Phase transition analysis for reg_fb_0.6_conformal_aci",
+          "output": "{\"changepoint_round\": 3, \"slope_pre\": 0.03725, \"slope_post\": -0.00088402, \"sharpness_ratio\": 0.02373207, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 1}",
+          "eval_sharpness_ratio": 0.02373207,
+          "eval_changepoint_maf_diff": 1.0
+        },
+        {
+          "input": "Phase transition analysis for reg_fb_0.6_ensemble_disagreement",
+          "output": "{\"changepoint_round\": 11, \"slope_pre\": 0.00581294, \"slope_post\": 0.00205263, \"sharpness_ratio\": 0.35311436, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 9}",
+          "eval_sharpness_ratio": 0.35311436,
+          "eval_changepoint_maf_diff": 9.0
+        },
+        {
+          "input": "Phase transition analysis for reg_fb_0.6_heteroscedastic_bootstrap",
+          "output": "{\"changepoint_round\": 9, \"slope_pre\": 0.0089697, \"slope_post\": 0.00212979, \"sharpness_ratio\": 0.23744291, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 7}",
+          "eval_sharpness_ratio": 0.23744291,
+          "eval_changepoint_maf_diff": 7.0
+        },
+        {
+          "input": "Phase transition analysis for reg_fb_0.6_quantile_regression",
+          "output": "{\"changepoint_round\": 26, \"slope_pre\": 0.00184829, \"slope_post\": 0.00137935, \"sharpness_ratio\": 0.74628299, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 24}",
+          "eval_sharpness_ratio": 0.74628299,
+          "eval_changepoint_maf_diff": 24.0
+        }
+      ]
+    },
+    {
+      "dataset": "exponential_growth_rates",
+      "examples": [
+        {
+          "input": "Exponential growth rate for cls_fb_0.1_bootstrap_calibration",
+          "output": "{\"lambda\": 0.00815739, \"r_squared\": 0.14239542, \"ece_0\": 0.19232534}",
+          "eval_lambda": 0.00815739,
+          "eval_r_squared": 0.14239542
+        },
+        {
+          "input": "Exponential growth rate for cls_fb_0.1_conformal_aci",
+          "output": "{\"lambda\": 0.01756825, \"r_squared\": 0.58316348, \"ece_0\": 0.21354082}",
+          "eval_lambda": 0.01756825,
+          "eval_r_squared": 0.58316348
+        },
+        {
+          "input": "Exponential growth rate for cls_fb_0.1_ensemble_disagreement",
+          "output": "{\"lambda\": 0.01624516, \"r_squared\": 0.57089636, \"ece_0\": 0.22406419}",
+          "eval_lambda": 0.01624516,
+          "eval_r_squared": 0.57089636
+        },
+        {
+          "input": "Exponential growth rate for cls_fb_0.1_platt_scaling",
+          "output": "{\"lambda\": 0.00802262, \"r_squared\": 0.14095665, \"ece_0\": 0.19309332}",
+          "eval_lambda": 0.00802262,
+          "eval_r_squared": 0.14095665
+        },
+        {
+          "input": "Exponential growth rate for cls_fb_0.1_uncalibrated_baseline",
+          "output": "{\"lambda\": 0.01756825, \"r_squared\": 0.58316348, \"ece_0\": 0.21354082}",
+          "eval_lambda": 0.01756825,
+          "eval_r_squared": 0.58316348
+        },
+        {
+          "input": "Exponential growth rate for cls_fb_0.3_bootstrap_calibration",
+          "output": "{\"lambda\": -0.00661946, \"r_squared\": 0.12088675, \"ece_0\": 0.23129282}",
+          "eval_lambda": -0.00661946,
+          "eval_r_squared": 0.12088675
+        },
+        {
+          "input": "Exponential growth rate for cls_fb_0.3_conformal_aci",
+          "output": "{\"lambda\": 0.01356193, \"r_squared\": 0.49219432, \"ece_0\": 0.28758539}",
+          "eval_lambda": 0.01356193,
+          "eval_r_squared": 0.49219432
+        },
+        {
+          "input": "Exponential growth rate for cls_fb_0.3_ensemble_disagreement",
+          "output": "{\"lambda\": 0.0132452, \"r_squared\": 0.48875026, \"ece_0\": 0.29086209}",
+          "eval_lambda": 0.0132452,
+          "eval_r_squared": 0.48875026
+        },
+        {
+          "input": "Exponential growth rate for cls_fb_0.3_platt_scaling",
+          "output": "{\"lambda\": -0.0060622, \"r_squared\": 0.10696756, \"ece_0\": 0.22831835}",
+          "eval_lambda": -0.0060622,
+          "eval_r_squared": 0.10696756
+        },
+        {
+          "input": "Exponential growth rate for cls_fb_0.3_uncalibrated_baseline",
+          "output": "{\"lambda\": 0.01356193, \"r_squared\": 0.49219432, \"ece_0\": 0.28758539}",
+          "eval_lambda": 0.01356193,
+          "eval_r_squared": 0.49219432
+        },
+        {
+          "input": "Exponential growth rate for cls_fb_0.6_bootstrap_calibration",
+          "output": "{\"lambda\": 0.0008321, \"r_squared\": 0.00227756, \"ece_0\": 0.25375513}",
+          "eval_lambda": 0.0008321,
+          "eval_r_squared": 0.00227756
+        },
+        {
+          "input": "Exponential growth rate for cls_fb_0.6_conformal_aci",
+          "output": "{\"lambda\": 0.0090986, \"r_squared\": 0.27549992, \"ece_0\": 0.36181321}",
+          "eval_lambda": 0.0090986,
+          "eval_r_squared": 0.27549992
+        },
+        {
+          "input": "Exponential growth rate for cls_fb_0.6_ensemble_disagreement",
+          "output": "{\"lambda\": 0.00863003, \"r_squared\": 0.2626774, \"ece_0\": 0.36765353}",
+          "eval_lambda": 0.00863003,
+          "eval_r_squared": 0.2626774
+        },
+        {
+          "input": "Exponential growth rate for cls_fb_0.6_platt_scaling",
+          "output": "{\"lambda\": 0.00069843, \"r_squared\": 0.00163787, \"ece_0\": 0.25395704}",
+          "eval_lambda": 0.00069843,
+          "eval_r_squared": 0.00163787
+        },
+        {
+          "input": "Exponential growth rate for cls_fb_0.6_uncalibrated_baseline",
+          "output": "{\"lambda\": 0.0090986, \"r_squared\": 0.27549992, \"ece_0\": 0.36181321}",
+          "eval_lambda": 0.0090986,
+          "eval_r_squared": 0.27549992
+        },
+        {
+          "input": "Exponential growth rate for reg_fb_0.1_conformal_aci",
+          "output": "{\"lambda\": 0.01227755, \"r_squared\": 0.40132755, \"ece_0\": 0.08481232}",
+          "eval_lambda": 0.01227755,
+          "eval_r_squared": 0.40132755
+        },
+        {
+          "input": "Exponential growth rate for reg_fb_0.1_ensemble_disagreement",
+          "output": "{\"lambda\": 0.00470969, \"r_squared\": 0.62504448, \"ece_0\": 0.19068663}",
+          "eval_lambda": 0.00470969,
+          "eval_r_squared": 0.62504448
+        },
+        {
+          "input": "Exponential growth rate for reg_fb_0.1_heteroscedastic_bootstrap",
+          "output": "{\"lambda\": 0.0053076, \"r_squared\": 0.68207134, \"ece_0\": 0.24539201}",
+          "eval_lambda": 0.0053076,
+          "eval_r_squared": 0.68207134
+        },
+        {
+          "input": "Exponential growth rate for reg_fb_0.1_quantile_regression",
+          "output": "{\"lambda\": 0.00086226, \"r_squared\": 0.11417947, \"ece_0\": 0.25727892}",
+          "eval_lambda": 0.00086226,
+          "eval_r_squared": 0.11417947
+        },
+        {
+          "input": "Exponential growth rate for reg_fb_0.3_conformal_aci",
+          "output": "{\"lambda\": 5.658e-05, \"r_squared\": 9.11e-06, \"ece_0\": 0.13573422}",
+          "eval_lambda": 5.658e-05,
+          "eval_r_squared": 9.11e-06
+        },
+        {
+          "input": "Exponential growth rate for reg_fb_0.3_ensemble_disagreement",
+          "output": "{\"lambda\": 0.00657541, \"r_squared\": 0.77225567, \"ece_0\": 0.21401388}",
+          "eval_lambda": 0.00657541,
+          "eval_r_squared": 0.77225567
+        },
+        {
+          "input": "Exponential growth rate for reg_fb_0.3_heteroscedastic_bootstrap",
+          "output": "{\"lambda\": 0.00757357, \"r_squared\": 0.82131298, \"ece_0\": 0.26745554}",
+          "eval_lambda": 0.00757357,
+          "eval_r_squared": 0.82131298
+        },
+        {
+          "input": "Exponential growth rate for reg_fb_0.3_quantile_regression",
+          "output": "{\"lambda\": 0.00252263, \"r_squared\": 0.64656988, \"ece_0\": 0.25510783}",
+          "eval_lambda": 0.00252263,
+          "eval_r_squared": 0.64656988
+        },
+        {
+          "input": "Exponential growth rate for reg_fb_0.6_conformal_aci",
+          "output": "{\"lambda\": -0.00104596, \"r_squared\": 0.00489834, \"ece_0\": 0.14685984}",
+          "eval_lambda": -0.00104596,
+          "eval_r_squared": 0.00489834
+        },
+        {
+          "input": "Exponential growth rate for reg_fb_0.6_ensemble_disagreement",
+          "output": "{\"lambda\": 0.00872695, \"r_squared\": 0.86323994, \"ece_0\": 0.22466189}",
+          "eval_lambda": 0.00872695,
+          "eval_r_squared": 0.86323994
+        },
+        {
+          "input": "Exponential growth rate for reg_fb_0.6_heteroscedastic_bootstrap",
+          "output": "{\"lambda\": 0.00819827, \"r_squared\": 0.80579852, \"ece_0\": 0.29341406}",
+          "eval_lambda": 0.00819827,
+          "eval_r_squared": 0.80579852
+        },
+        {
+          "input": "Exponential growth rate for reg_fb_0.6_quantile_regression",
+          "output": "{\"lambda\": 0.00447637, \"r_squared\": 0.8012654, \"ece_0\": 0.25817985}",
+          "eval_lambda": 0.00447637,
+          "eval_r_squared": 0.8012654
+        }
+      ]
+    },
+    {
+      "dataset": "nonmonotonicity_investigation",
+      "examples": [
+        {
+          "input": "Non-monotonicity investigation for ensemble_disagreement (classification)",
+          "output": "{\"maf_by_feedback\": {\"0.1\": 1.0322537192048138, \"0.3\": 1.0391921279381715, \"0.6\": 1.051030297577884}, \"quadratic_fit\": {\"a\": 0.00953704, \"b\": 0.03087723, \"c\": 1.02907063, \"negative_a_confirms_nonmonotonic\": false, \"peak_feedback_strength\": -1.61880492}, \"wilcoxon_test\": {\"statistic\": 339.0, \"p_value\": 0.00586834, \"significant\": true, \"mean_maf_03\": 1.0391921279381715, \"mean_maf_06\": 1.051030297577884}, \"ceiling_effect\": {}}",
+          "eval_nonmonotonic": 0.0
+        },
+        {
+          "input": "Non-monotonicity investigation for ensemble_disagreement (regression)",
+          "output": "{\"maf_by_feedback\": {\"0.1\": 1.0061165624687727, \"0.3\": 1.0080982677361192, \"0.6\": 1.0117148011380255}, \"quadratic_fit\": {\"a\": 0.00429317, \"b\": 0.00819126, \"c\": 1.0052545, \"negative_a_confirms_nonmonotonic\": false, \"peak_feedback_strength\": -0.95398718}, \"wilcoxon_test\": {\"statistic\": null, \"p_value\": null, \"significant\": false, \"mean_maf_03\": NaN, \"mean_maf_06\": NaN}, \"ceiling_effect\": {\"reg_fb_0.6\": {\"final_cal_error_values\": [0.3425, 0.1075, 0.3225, 0.4], \"cv\": 0.378277, \"low_cv_ceiling\": false}}}",
+          "eval_nonmonotonic": 0.0
+        }
+      ]
+    },
+    {
+      "dataset": "maf_agreement",
+      "examples": [
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.1_bootstrap_calibration",
+          "output": "{\"n_pairs\": 3, \"mae\": 0.308368, \"empirical_values\": [1.242877, 0.940575, 0.99311], \"jacobian_values\": [1.322521, 1.372945, 1.406201]}",
+          "eval_mae": 0.308368
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.1_conformal_aci",
+          "output": "{\"n_pairs\": 3, \"mae\": 0.530109, \"empirical_values\": [1.220855, 1.001702, 1.0052], \"jacobian_values\": [0.911244, 1.591985, 1.695633]}",
+          "eval_mae": 0.530109
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.1_ensemble_disagreement",
+          "output": "{\"n_pairs\": 3, \"mae\": 0.916033, \"empirical_values\": [1.09099, 1.012626, 0.985489], \"jacobian_values\": [1.233342, 1.049071, 3.554791]}",
+          "eval_mae": 0.916033
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.1_platt_scaling",
+          "output": "{\"n_pairs\": 3, \"mae\": 0.347104, \"empirical_values\": [1.237862, 0.948208, 0.999569], \"jacobian_values\": [0.97912, 1.397028, 1.33332]}",
+          "eval_mae": 0.347104
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.1_uncalibrated_baseline",
+          "output": "{\"n_pairs\": 3, \"mae\": 0.530109, \"empirical_values\": [1.220855, 1.001702, 1.0052], \"jacobian_values\": [0.911244, 1.591985, 1.695633]}",
+          "eval_mae": 0.530109
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.3_bootstrap_calibration",
+          "output": "{\"n_pairs\": 3, \"mae\": 0.823882, \"empirical_values\": [0.995962, 0.922204, 0.88018], \"jacobian_values\": [1.226664, 2.09089, 1.952439]}",
+          "eval_mae": 0.823882
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.3_conformal_aci",
+          "output": "{\"n_pairs\": 3, \"mae\": 0.93434, \"empirical_values\": [1.059049, 1.016496, 1.00189], \"jacobian_values\": [1.978581, 2.058343, 1.84353]}",
+          "eval_mae": 0.93434
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.3_ensemble_disagreement",
+          "output": "{\"n_pairs\": 3, \"mae\": 0.932325, \"empirical_values\": [1.06257, 1.00723, 1.004209], \"jacobian_values\": [1.328015, 2.015628, 2.527341]}",
+          "eval_mae": 0.932325
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.3_platt_scaling",
+          "output": "{\"n_pairs\": 3, \"mae\": 0.55235, \"empirical_values\": [0.988972, 0.899569, 0.85744], \"jacobian_values\": [0.88327, 1.740608, 1.567748]}",
+          "eval_mae": 0.55235
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.3_uncalibrated_baseline",
+          "output": "{\"n_pairs\": 3, \"mae\": 0.93434, \"empirical_values\": [1.059049, 1.016496, 1.00189], \"jacobian_values\": [1.978581, 2.058343, 1.84353]}",
+          "eval_mae": 0.93434
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.6_bootstrap_calibration",
+          "output": "{\"n_pairs\": 3, \"mae\": 1.838049, \"empirical_values\": [1.010912, 1.010878, 1.011826], \"jacobian_values\": [1.523124, 3.178171, 3.846468]}",
+          "eval_mae": 1.838049
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.6_conformal_aci",
+          "output": "{\"n_pairs\": 3, \"mae\": 1.249786, \"empirical_values\": [1.056976, 1.0, 1.0], \"jacobian_values\": [1.273484, 2.688087, 2.844763]}",
+          "eval_mae": 1.249786
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.6_ensemble_disagreement",
+          "output": "{\"n_pairs\": 3, \"mae\": 0.961322, \"empirical_values\": [1.035401, 1.000126, 1.0], \"jacobian_values\": [1.594328, 1.187481, 3.137685]}",
+          "eval_mae": 0.961322
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.6_platt_scaling",
+          "output": "{\"n_pairs\": 3, \"mae\": 1.703754, \"empirical_values\": [0.970687, 1.0, 1.0], \"jacobian_values\": [1.278775, 3.345389, 3.457787]}",
+          "eval_mae": 1.703754
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for cls_fb_0.6_uncalibrated_baseline",
+          "output": "{\"n_pairs\": 3, \"mae\": 1.249786, \"empirical_values\": [1.056976, 1.0, 1.0], \"jacobian_values\": [1.273484, 2.688087, 2.844763]}",
+          "eval_mae": 1.249786
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for reg_fb_0.1_conformal_aci",
+          "output": "{\"n_pairs\": 3, \"mae\": 1.876723, \"empirical_values\": [0.998148, 0.968208, 0.982685], \"jacobian_values\": [2.685394, 3.165112, 2.728706]}",
+          "eval_mae": 1.876723
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for reg_fb_0.1_ensemble_disagreement",
+          "output": "{\"n_pairs\": 3, \"mae\": 3.479117, \"empirical_values\": [1.036483, 0.982981, 0.987688], \"jacobian_values\": [3.661722, 7.210336, 2.572445]}",
+          "eval_mae": 3.479117
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for reg_fb_0.1_heteroscedastic_bootstrap",
+          "output": "{\"n_pairs\": 3, \"mae\": 4.971186, \"empirical_values\": [1.001997, 1.006429, 1.003112], \"jacobian_values\": [5.294076, 6.671433, 5.959588]}",
+          "eval_mae": 4.971186
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for reg_fb_0.1_quantile_regression",
+          "output": "{\"n_pairs\": 3, \"mae\": 3.813385, \"empirical_values\": [1.020153, 1.019086, 0.967186], \"jacobian_values\": [4.483127, 4.892621, 5.070832]}",
+          "eval_mae": 3.813385
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for reg_fb_0.3_conformal_aci",
+          "output": "{\"n_pairs\": 3, \"mae\": 2.861611, \"empirical_values\": [1.113991, 1.049932, 1.119648], \"jacobian_values\": [3.498365, 6.11676, 2.25328]}",
+          "eval_mae": 2.861611
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for reg_fb_0.3_ensemble_disagreement",
+          "output": "{\"n_pairs\": 3, \"mae\": 4.332407, \"empirical_values\": [0.953845, 1.037807, 0.997076], \"jacobian_values\": [5.581815, 3.618873, 6.785263]}",
+          "eval_mae": 4.332407
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for reg_fb_0.3_heteroscedastic_bootstrap",
+          "output": "{\"n_pairs\": 3, \"mae\": 4.117767, \"empirical_values\": [0.974725, 0.997815, 0.997732], \"jacobian_values\": [5.603054, 4.652322, 5.068196]}",
+          "eval_mae": 4.117767
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for reg_fb_0.3_quantile_regression",
+          "output": "{\"n_pairs\": 3, \"mae\": 3.320171, \"empirical_values\": [1.015936, 1.016615, 1.009031], \"jacobian_values\": [4.175459, 5.229481, 3.597154]}",
+          "eval_mae": 3.320171
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for reg_fb_0.6_conformal_aci",
+          "output": "{\"n_pairs\": 3, \"mae\": 4.374283, \"empirical_values\": [1.032746, 1.13774, 0.983581], \"jacobian_values\": [4.361171, 7.677091, 4.238654]}",
+          "eval_mae": 4.374283
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for reg_fb_0.6_ensemble_disagreement",
+          "output": "{\"n_pairs\": 3, \"mae\": 3.325761, \"empirical_values\": [1.026644, 0.970723, 1.017925], \"jacobian_values\": [4.283547, 5.855764, 2.853263]}",
+          "eval_mae": 3.325761
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for reg_fb_0.6_heteroscedastic_bootstrap",
+          "output": "{\"n_pairs\": 3, \"mae\": 3.952953, \"empirical_values\": [1.014124, 1.003122, 0.992041], \"jacobian_values\": [5.497321, 4.503462, 4.867362]}",
+          "eval_mae": 3.952953
+        },
+        {
+          "input": "Empirical-vs-theoretical MAF for reg_fb_0.6_quantile_regression",
+          "output": "{\"n_pairs\": 3, \"mae\": 2.880702, \"empirical_values\": [0.994813, 1.020287, 0.983396], \"jacobian_values\": [3.245279, 4.616577, 3.778747]}",
+          "eval_mae": 2.880702
+        },
+        {
+          "input": "Global empirical-vs-theoretical MAF correlation",
+          "output": "{\"n_total_pairs\": 81, \"pearson_r\": -0.13485663, \"pearson_p\": 0.23000833, \"spearman_r\": -0.11417243, \"spearman_p\": 0.3101515, \"global_mae\": 2.115471, \"pearson_exceeds_0_8\": false}",
+          "eval_pearson_r": 0.13485663
+        }
+      ]
+    },
+    {
+      "dataset": "hypothesis_verdict",
+      "examples": [
+        {
+          "input": "Hypothesis success criterion: criterion_1_phase_transition",
+          "output": "{\"description\": \"MAF=1 reliably predicts phase transition in ECE dynamics\", \"n_aligned\": 21, \"n_total\": 27, \"alignment_ratio\": 0.7778, \"passed\": true}",
+          "eval_passed": 1.0
+        },
+        {
+          "input": "Hypothesis success criterion: criterion_2_different_maf",
+          "output": "{\"description\": \"Method MAF values are measurably different\", \"n_non_overlapping_ci_pairs\": 2, \"total_ci_pairs\": 48, \"friedman_cls_significant\": true, \"friedman_reg_significant\": true, \"passed\": true}",
+          "eval_passed": 1.0
+        },
+        {
+          "input": "Hypothesis success criterion: criterion_3_predicted_ordering",
+          "output": "{\"description\": \"Conformal has best calibration, ensemble has worst\", \"n_conformal_best\": 3, \"n_ensemble_worst\": 3, \"n_settings\": 6, \"conformal_best_ratio\": 0.5, \"ensemble_worst_ratio\": 0.5, \"passed\": false}",
+          "eval_passed": 0.0
+        },
+        {
+          "input": "Hypothesis success criterion: criterion_4_empirical_theoretical_corr",
+          "output": "{\"description\": \"Pearson r > 0.8 between empirical and Jacobian MAF\", \"pearson_r\": -0.13485663, \"passed\": false}",
+          "eval_passed": 0.0
+        },
+        {
+          "input": "Hypothesis success criterion: overall",
+          "output": "{\"verdict\": \"Partially confirmed\", \"n_passed\": 2, \"n_criteria\": 4, \"summary\": \"2/4 criteria passed. C1(phase transition): PASS, C2(different MAF): PASS, C3(ordering): FAIL, C4(emp-theo corr): FAIL.\"}",
+          "eval_passed": 0.0
+        }
+      ]
+    },
+    {
+      "dataset": "effect_sizes",
+      "examples": [
+        {
+          "input": "Effect size for cls_fb_0.1",
+          "output": "{\"best_method\": \"platt_scaling\", \"worst_method\": \"ensemble_disagreement\", \"best_mean_ece\": 0.233823, \"worst_mean_ece\": 0.407816, \"cohens_d\": 16.78054848, \"cliffs_delta\": 1.0, \"effect_magnitude\": \"large\"}",
+          "eval_cohens_d": 16.78054848,
+          "eval_cliffs_delta": 1.0
+        },
+        {
+          "input": "Effect size for cls_fb_0.3",
+          "output": "{\"best_method\": \"bootstrap_calibration\", \"worst_method\": \"ensemble_disagreement\", \"best_mean_ece\": 0.151554, \"worst_mean_ece\": 0.486055, \"cohens_d\": 22.89818763, \"cliffs_delta\": 1.0, \"effect_magnitude\": \"large\"}",
+          "eval_cohens_d": 22.89818763,
+          "eval_cliffs_delta": 1.0
+        },
+        {
+          "input": "Effect size for cls_fb_0.6",
+          "output": "{\"best_method\": \"platt_scaling\", \"worst_method\": \"ensemble_disagreement\", \"best_mean_ece\": 0.257498, \"worst_mean_ece\": 0.495, \"cohens_d\": 100.0, \"cliffs_delta\": 1.0, \"effect_magnitude\": \"large\"}",
+          "eval_cohens_d": 100.0,
+          "eval_cliffs_delta": 1.0
+        },
+        {
+          "input": "Effect size for reg_fb_0.1",
+          "output": "{\"best_method\": \"conformal_aci\", \"worst_method\": \"heteroscedastic_bootstrap\", \"best_mean_cal_error\": 0.1285, \"worst_mean_cal_error\": 0.30775, \"cohens_d\": 11.99357437, \"cliffs_delta\": 1.0, \"effect_magnitude\": \"large\"}",
+          "eval_cohens_d": 11.99357437,
+          "eval_cliffs_delta": 1.0
+        },
+        {
+          "input": "Effect size for reg_fb_0.3",
+          "output": "{\"best_method\": \"conformal_aci\", \"worst_method\": \"heteroscedastic_bootstrap\", \"best_mean_cal_error\": 0.114, \"worst_mean_cal_error\": 0.3635, \"cohens_d\": 20.39994265, \"cliffs_delta\": 1.0, \"effect_magnitude\": \"large\"}",
+          "eval_cohens_d": 20.39994265,
+          "eval_cliffs_delta": 1.0
+        },
+        {
+          "input": "Effect size for reg_fb_0.6",
+          "output": "{\"best_method\": \"conformal_aci\", \"worst_method\": \"heteroscedastic_bootstrap\", \"best_mean_cal_error\": 0.133, \"worst_mean_cal_error\": 0.40525, \"cohens_d\": 21.91433264, \"cliffs_delta\": 1.0, \"effect_magnitude\": \"large\"}",
+          "eval_cohens_d": 21.91433264,
+          "eval_cliffs_delta": 1.0
+        }
+      ]
+    },
+    {
+      "dataset": "posthoc_vs_conformal",
+      "examples": [
+        {
+          "input": "Post-hoc vs conformal comparison: cls_fb_0.1_bootstrap_calibration_vs_conformal",
+          "output": "{\"posthoc_lambda\": 0.00815739, \"conformal_lambda\": 0.01756825, \"lambda_ratio\": 0.4643257, \"posthoc_more_stable\": true}",
+          "eval_lambda_ratio": 0.4643257
+        },
+        {
+          "input": "Post-hoc vs conformal comparison: cls_fb_0.1_platt_scaling_vs_conformal",
+          "output": "{\"posthoc_lambda\": 0.00802262, \"conformal_lambda\": 0.01756825, \"lambda_ratio\": 0.45665448, \"posthoc_more_stable\": true}",
+          "eval_lambda_ratio": 0.45665448
+        },
+        {
+          "input": "Post-hoc vs conformal comparison: cls_fb_0.3_bootstrap_calibration_vs_conformal",
+          "output": "{\"posthoc_lambda\": -0.00661946, \"conformal_lambda\": 0.01356193, \"lambda_ratio\": -0.4880913, \"posthoc_more_stable\": true}",
+          "eval_lambda_ratio": 0.4880913
+        },
+        {
+          "input": "Post-hoc vs conformal comparison: cls_fb_0.3_platt_scaling_vs_conformal",
+          "output": "{\"posthoc_lambda\": -0.0060622, \"conformal_lambda\": 0.01356193, \"lambda_ratio\": -0.44700127, \"posthoc_more_stable\": true}",
+          "eval_lambda_ratio": 0.44700127
+        },
+        {
+          "input": "Post-hoc vs conformal comparison: cls_fb_0.6_bootstrap_calibration_vs_conformal",
+          "output": "{\"posthoc_lambda\": 0.0008321, \"conformal_lambda\": 0.0090986, \"lambda_ratio\": 0.09145363, \"posthoc_more_stable\": true}",
+          "eval_lambda_ratio": 0.09145363
+        },
+        {
+          "input": "Post-hoc vs conformal comparison: cls_fb_0.6_platt_scaling_vs_conformal",
+          "output": "{\"posthoc_lambda\": 0.00069843, \"conformal_lambda\": 0.0090986, \"lambda_ratio\": 0.07676236, \"posthoc_more_stable\": true}",
+          "eval_lambda_ratio": 0.07676236
+        },
+        {
+          "input": "Post-hoc vs conformal comparison: reg_fb_0.1_heteroscedastic_vs_conformal",
+          "output": "{\"posthoc_lambda\": 0.0053076, \"conformal_lambda\": 0.01227755, \"lambda_ratio\": 0.43230123, \"posthoc_more_stable\": true}",
+          "eval_lambda_ratio": 0.43230123
+        },
+        {
+          "input": "Post-hoc vs conformal comparison: reg_fb_0.3_heteroscedastic_vs_conformal",
+          "output": "{\"posthoc_lambda\": 0.00757357, \"conformal_lambda\": 5.658e-05, \"lambda_ratio\": 133.85595617, \"posthoc_more_stable\": false}",
+          "eval_lambda_ratio": 133.85595617
+        },
+        {
+          "input": "Post-hoc vs conformal comparison: reg_fb_0.6_heteroscedastic_vs_conformal",
+          "output": "{\"posthoc_lambda\": 0.00819827, \"conformal_lambda\": -0.00104596, \"lambda_ratio\": -7.83803396, \"posthoc_more_stable\": false}",
+          "eval_lambda_ratio": 7.83803396
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "metadata": {
+    "evaluation_name": "MAF Framework Statistical Evaluation",
+    "description": "Comprehensive statistical evaluation of the MAF framework's classification and regression experiments. Computes bootstrap CIs, Friedman+Nemenyi ranking tests, phase transition analysis, exponential gr...",
+    "n_bootstrap": 10000,
+    "block_size": 5,
+    "experiments_evaluated": [
+      "classification (exp_id1)",
+      "regression (exp_id2)"
+    ],
+    "classification_methods": [
+      "ensemble_disagreement",
+      "conformal_aci",
+      "platt_scaling"
+    ],
+    "regression_methods": [
+      "ensemble_disagreement",
+      "conformal_aci",
+      "quantile_regression"
+    ],
+    "feedback_strengths": [
+      0.1,
+      0.3,
+      0.6
+    ],
+    "verdict_summary": {
+      "verdict": "Partially confirmed",
+      "n_passed": 2,
+      "n_criteria": 4,
+      "summary": "2/4 criteria passed. C1(phase transition): PASS, C2(different MAF): PASS, C3(ordering): FAIL, C4(emp-theo corr): FAIL."
+    }
+  },
+  "metrics_agg": {
+    "n_criteria_passed": 2,
+    "n_criteria_total": 4,
+    "global_empirical_jacobian_pearson_r": -0.13485663,
+    "global_empirical_jacobian_spearman_r": -0.11417243,
+    "global_empirical_jacobian_mae": 2.115471,
+    "cls_friedman_p_value": 0.04273457,
+    "reg_friedman_p_value": 0.04205418,
+    "mean_changepoint_maf_diff": 9.6296,
+    "criterion_1_phase_transition_passed": 1.0,
+    "criterion_2_different_maf_passed": 1.0,
+    "criterion_3_predicted_ordering_passed": 0.0,
+    "criterion_4_empirical_theoretical_corr_passed": 0.0,
+    "mean_abs_cohens_d": 32.331098
+  },
+  "datasets": [
+    {
+      "dataset": "bootstrap_confidence_intervals",
+      "examples": [
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.1_bootstrap_calibration",
+          "output": "{\"maf_mean\": 1.0439961440958065, \"maf_ci_low\": 1.0166752931838374, \"maf_ci_high\": 1.1521659500216017, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.18078954237698336, \"ci_l...",
+          "eval_maf_ci_mean": 1.0439961440958065,
+          "eval_maf_ci_width": 0.13549066
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.1_conformal_aci",
+          "output": "{\"maf_mean\": 1.0322866772029862, \"maf_ci_low\": 1.0138531347077189, \"maf_ci_high\": 1.0940756583347628, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.20161649552349797, \"ci_l...",
+          "eval_maf_ci_mean": 1.0322866772029862,
+          "eval_maf_ci_width": 0.08022252
+        },
+        {
+          "input": "Bootstrap CI analysis for cls_fb_0.1_ensemble_disagreement",
+          "output": "{\"maf_mean\": 1.0322537192048138, \"maf_ci_low\": 1.0157604151412651, \"maf_ci_high\": 1.0870258571408085, \"ci_includes_1\": false, \"ece_milestones\": {\"mean_ece_0_to_10\": {\"mean\": 0.21284386869569433, \"ci_l...",
+          "eval_maf_ci_mean": 1.0322537192048138,
+          "eval_maf_ci_width": 0.07126544
+        }
+      ]
+    },
+    {
+      "dataset": "friedman_nemenyi_rankings",
+      "examples": [
+        {
+          "input": "Friedman + Nemenyi test for classification",
+          "output": "{\"friedman_statistic\": 9.86666667, \"friedman_p_value\": 0.04273457, \"avg_ranks\": {\"ensemble_disagreement\": 4.3333, \"conformal_aci\": 3.3333, \"platt_scaling\": 1.3333, \"bootstrap_calibration\": 1.6667, \"un...",
+          "eval_friedman_p_value": 0.04273457
+        },
+        {
+          "input": "Friedman + Nemenyi test for regression",
+          "output": "{\"friedman_statistic\": 8.2, \"friedman_p_value\": 0.04205418, \"avg_ranks\": {\"ensemble_disagreement\": 2.6667, \"conformal_aci\": 1.0, \"quantile_regression\": 2.3333, \"heteroscedastic_bootstrap\": 4.0}, \"crit...",
+          "eval_friedman_p_value": 0.04205418
+        }
+      ]
+    },
+    {
+      "dataset": "phase_transition_analysis",
+      "examples": [
+        {
+          "input": "Phase transition analysis for cls_fb_0.1_bootstrap_calibration",
+          "output": "{\"changepoint_round\": 8, \"slope_pre\": 0.02682927, \"slope_post\": -0.00100753, \"sharpness_ratio\": 0.03755345, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 6}",
+          "eval_sharpness_ratio": 0.03755345,
+          "eval_changepoint_maf_diff": 6.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.1_conformal_aci",
+          "output": "{\"changepoint_round\": 10, \"slope_pre\": 0.02265473, \"slope_post\": 0.0023516, \"sharpness_ratio\": 0.10380192, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 8}",
+          "eval_sharpness_ratio": 0.10380192,
+          "eval_changepoint_maf_diff": 8.0
+        },
+        {
+          "input": "Phase transition analysis for cls_fb_0.1_ensemble_disagreement",
+          "output": "{\"changepoint_round\": 10, \"slope_pre\": 0.02260482, \"slope_post\": 0.0021967, \"sharpness_ratio\": 0.09717861, \"maf_crossing_round\": 2, \"changepoint_maf_difference\": 8}",
+          "eval_sharpness_ratio": 0.09717861,
+          "eval_changepoint_maf_diff": 8.0
+        }
+      ]
+    }
+  ]
+}

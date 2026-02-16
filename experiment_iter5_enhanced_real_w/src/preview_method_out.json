@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "experiment": "enhanced_real_world_maf",
+    "description": "MAF experiment with stronger feedback, DtACI, and combined mechanisms on real-world datasets",
+    "feedback_strengths": [
+      0.5,
+      0.7,
+      0.9
+    ],
+    "n_rounds": 50,
+    "n_samples": 8000,
+    "n_seeds": 2,
+    "methods": [
+      "ensemble_disagreement",
+      "conformal_aci",
+      "dtaci"
+    ],
+    "dtaci_gamma_grid": [
+      0.001,
+      0.005,
+      0.01
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "diabetes_readmission",
+      "examples": [
+        {
+          "input": "Run MAF experiment on diabetes_readmission with intervention feedback at strength β=0.5, seed=42, 50 rounds, 8000 samples. Methods: ensemble_disagreement, conformal_aci, dtaci, platt_scaling, bootstra...",
+          "output": "Final ECE ranking: platt_scaling=0.0970, uncalibrated_baseline=0.1047, dtaci=0.1048, ensemble_disagreement=0.1049, conformal_aci=0.1056, bootstrap_calibration=0.1071. MAF values: ensemble_disagreement...",
+          "metadata_feedback_type": "intervention",
+          "metadata_feedback_strength": 0.5,
+          "metadata_seed": 42,
+          "metadata_n_rounds": 50,
+          "metadata_n_samples": 8000,
+          "predict_ensemble_disagreement": "ECE: initial=0.0516, final=0.1049, mean=0.1038, max=0.1049. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 3.0513055346857074}",
+          "predict_conformal_aci": "ECE: initial=0.0519, final=0.1056, mean=0.1045, max=0.1056. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 3.0513055346857074}",
+          "predict_dtaci": "ECE: initial=0.0497, final=0.1048, mean=0.1037, max=0.1048. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 3.0513055346857074}",
+          "predict_platt_scaling": "ECE: initial=0.0367, final=0.0970, mean=0.0958, max=0.0970. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 0.0007456426655293863}",
+          "predict_bootstrap_calibration": "ECE: initial=0.0184, final=0.1071, mean=0.1053, max=0.1071. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 6.817313149572554}",
+          "predict_uncalibrated_baseline": "ECE: initial=0.0593, final=0.1047, mean=0.1038, max=0.1047. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 3.0513055346857074}",
+          "metadata_ece_trajectories": "{\"ensemble_disagreement\": [0.051597778699360476, 0.10488192641520401, 0.10488192641520401, 0.10488192641520401, 0.10488192641520401, 0.10488192641520401, 0.10488192641520401, 0.10488192641520401, 0.10...",
+          "metadata_jacobian_maf": "{\"ensemble_disagreement\": {\"35\": {\"maf\": 3.0513055346857074, \"top_eigenvalues\": [3.0513055346857074, 4.440892098500626e-16, 2.473836291437165e-17]}}, \"conformal_aci\": {\"35\": {\"maf\": 3.0513055346857074...",
+          "metadata_empirical_maf": "{\"ensemble_disagreement\": {\"ema\": [null, 2.0326829770387764, 1.7228780839271434, 1.5060146587490004, 1.3542102611243003, 1.2479471827870101, 1.173563027950907, 1.121494119565635, 1.0850458836959445, 1...",
+          "metadata_dtaci_vs_aci": "{\"dtaci_wins_rounds\": 50, \"total_rounds\": 50, \"dtaci_final_ece\": 0.10484593966774566, \"aci_final_ece\": 0.10561529762844975, \"dtaci_mean_ece\": 0.1037435432258808, \"aci_mean_ece\": 0.10454015090455694}"
+        },
+        {
+          "input": "Run MAF experiment on diabetes_readmission with intervention feedback at strength β=0.5, seed=43, 50 rounds, 8000 samples. Methods: ensemble_disagreement, conformal_aci, dtaci, platt_scaling, bootstra...",
+          "output": "Final ECE ranking: platt_scaling=0.0871, bootstrap_calibration=0.0915, ensemble_disagreement=0.1048, conformal_aci=0.1064, dtaci=0.1072, uncalibrated_baseline=0.1088. MAF values: ensemble_disagreement...",
+          "metadata_feedback_type": "intervention",
+          "metadata_feedback_strength": 0.5,
+          "metadata_seed": 43,
+          "metadata_n_rounds": 50,
+          "metadata_n_samples": 8000,
+          "predict_ensemble_disagreement": "ECE: initial=0.0600, final=0.1048, mean=0.1039, max=0.1048. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 0.7037351196859869}",
+          "predict_conformal_aci": "ECE: initial=0.0544, final=0.1064, mean=0.1054, max=0.1064. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 0.7037351196859869}",
+          "predict_dtaci": "ECE: initial=0.0571, final=0.1072, mean=0.1062, max=0.1072. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 0.7037351196859869}",
+          "predict_platt_scaling": "ECE: initial=0.0336, final=0.0871, mean=0.0860, max=0.0871. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 0.0001925872904848941}",
+          "predict_bootstrap_calibration": "ECE: initial=0.0314, final=0.0915, mean=0.0903, max=0.0915. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 3.6790082174770915}",
+          "predict_uncalibrated_baseline": "ECE: initial=0.0473, final=0.1088, mean=0.1075, max=0.1088. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 0.7037351196859869}",
+          "metadata_ece_trajectories": "{\"ensemble_disagreement\": [0.060006161415014136, 0.1048034984773069, 0.1048034984773069, 0.1048034984773069, 0.1048034984773069, 0.1048034984773069, 0.1048034984773069, 0.1048034984773069, 0.104803498...",
+          "metadata_jacobian_maf": "{\"ensemble_disagreement\": {\"35\": {\"maf\": 0.7037351196859869, \"top_eigenvalues\": [0.7037351196859869, 5.064079924175481e-17, 5.064079924175481e-17]}}, \"conformal_aci\": {\"35\": {\"maf\": 0.7037351196859869...",
+          "metadata_empirical_maf": "{\"ensemble_disagreement\": {\"ema\": [null, 1.7465456214148707, 1.5225819349904095, 1.3658073544932867, 1.2560651481453007, 1.1792456037017105, 1.1254719225911973, 1.087830345813838, 1.0614812420696866, ...",
+          "metadata_dtaci_vs_aci": "{\"dtaci_wins_rounds\": 0, \"total_rounds\": 50, \"dtaci_final_ece\": 0.10715218942373252, \"aci_final_ece\": 0.10643547736736671, \"dtaci_mean_ece\": 0.10615200705809905, \"aci_mean_ece\": 0.10539533565072162}"
+        },
+        {
+          "input": "Run MAF experiment on diabetes_readmission with intervention feedback at strength β=0.7, seed=42, 50 rounds, 8000 samples. Methods: ensemble_disagreement, conformal_aci, dtaci, platt_scaling, bootstra...",
+          "output": "Final ECE ranking: platt_scaling=0.1334, bootstrap_calibration=0.1408, uncalibrated_baseline=0.1437, conformal_aci=0.1456, ensemble_disagreement=0.1457, dtaci=0.1457. MAF values: ensemble_disagreement...",
+          "metadata_feedback_type": "intervention",
+          "metadata_feedback_strength": 0.7,
+          "metadata_seed": 42,
+          "metadata_n_rounds": 50,
+          "metadata_n_samples": 8000,
+          "predict_ensemble_disagreement": "ECE: initial=0.0516, final=0.1457, mean=0.1438, max=0.1457. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 1.4748612360976445}",
+          "predict_conformal_aci": "ECE: initial=0.0519, final=0.1456, mean=0.1437, max=0.1456. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 1.4748612360976445}",
+          "predict_dtaci": "ECE: initial=0.0497, final=0.1457, mean=0.1438, max=0.1457. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 1.4748612360976445}",
+          "predict_platt_scaling": "ECE: initial=0.0367, final=0.1334, mean=0.1315, max=0.1334. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 0.00013476814282042948}",
+          "predict_bootstrap_calibration": "ECE: initial=0.0184, final=0.1408, mean=0.1384, max=0.1408. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 0.38992010143904554}",
+          "predict_uncalibrated_baseline": "ECE: initial=0.0593, final=0.1437, mean=0.1420, max=0.1437. MAF(EMA)=1.000. Jacobian MAF: {\"35\": 1.4748612360976445}",
+          "metadata_ece_trajectories": "{\"ensemble_disagreement\": [0.051597778699360476, 0.14568749084914956, 0.14568749084914956, 0.14568749084914956, 0.14568749084914956, 0.14568749084914956, 0.14568749084914956, 0.14568749084914956, 0.14...",
+          "metadata_jacobian_maf": "{\"ensemble_disagreement\": {\"35\": {\"maf\": 1.4748612360976445, \"top_eigenvalues\": [1.4748612360976445, 5.551115123125783e-17, 0.0]}}, \"conformal_aci\": {\"35\": {\"maf\": 1.4748612360976445, \"top_eigenvalues...",
+          "metadata_empirical_maf": "{\"ensemble_disagreement\": {\"ema\": [null, 2.8235225337511527, 2.2764657736258065, 1.8935260415380646, 1.6254682290766451, 1.4378277603536516, 1.3064794322475561, 1.2145356025732892, 1.1501749218013024,...",
+          "metadata_dtaci_vs_aci": "{\"dtaci_wins_rounds\": 1, \"total_rounds\": 50, \"dtaci_final_ece\": 0.14570273740632325, \"aci_final_ece\": 0.14561524158685632, \"dtaci_mean_ece\": 0.14378320500968683, \"aci_mean_ece\": 0.14374009598379536}"
+        }
+      ]
+    },
+    {
+      "dataset": "give_me_some_credit",
+      "examples": [
+        {
+          "input": "Run MAF experiment on give_me_some_credit with selection_bias feedback at strength β=0.5, seed=42, 50 rounds, 8000 samples. Methods: ensemble_disagreement, conformal_aci, dtaci, platt_scaling, bootstr...",
+          "output": "Final ECE ranking: ensemble_disagreement=0.0406, dtaci=0.0422, conformal_aci=0.0429, uncalibrated_baseline=0.0431, bootstrap_calibration=0.0473, platt_scaling=0.0475. MAF values: .",
+          "metadata_feedback_type": "selection_bias",
+          "metadata_feedback_strength": 0.5,
+          "metadata_seed": 42,
+          "metadata_n_rounds": 50,
+          "metadata_n_samples": 8000,
+          "predict_ensemble_disagreement": "ECE: initial=0.0100, final=0.0406, mean=0.0351, max=0.0406. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_conformal_aci": "ECE: initial=0.0077, final=0.0429, mean=0.0368, max=0.0429. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_dtaci": "ECE: initial=0.0067, final=0.0422, mean=0.0364, max=0.0422. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_platt_scaling": "ECE: initial=0.0217, final=0.0475, mean=0.0405, max=0.0492. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_bootstrap_calibration": "ECE: initial=0.0080, final=0.0473, mean=0.0415, max=0.0473. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_uncalibrated_baseline": "ECE: initial=0.0104, final=0.0431, mean=0.0367, max=0.0431. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "metadata_ece_trajectories": "{\"ensemble_disagreement\": [0.009957610862731725, 0.009959321922813144, 0.010330937041777608, 0.01131615512112591, 0.01915422745699246, 0.017731872220458175, 0.025297104395658552, 0.024816028357993705,...",
+          "metadata_jacobian_maf": "{\"ensemble_disagreement\": {}, \"conformal_aci\": {}, \"dtaci\": {}, \"platt_scaling\": {}, \"bootstrap_calibration\": {}, \"uncalibrated_baseline\": {}}",
+          "metadata_empirical_maf": "{\"ensemble_disagreement\": {\"ema\": [null, 1.000171834399336, 1.0113142726415445, 1.0365297309538986, 1.2333641545117255, 1.141077498541016, 1.2267480459304843, 1.153018520252278, 1.126438807841062, 1.0...",
+          "metadata_dtaci_vs_aci": "{\"dtaci_wins_rounds\": 39, \"total_rounds\": 50, \"dtaci_final_ece\": 0.04222497746211065, \"aci_final_ece\": 0.04292124561793767, \"dtaci_mean_ece\": 0.03638616677308502, \"aci_mean_ece\": 0.03676947830486072}"
+        },
+        {
+          "input": "Run MAF experiment on give_me_some_credit with selection_bias feedback at strength β=0.5, seed=43, 50 rounds, 8000 samples. Methods: ensemble_disagreement, conformal_aci, dtaci, platt_scaling, bootstr...",
+          "output": "Final ECE ranking: platt_scaling=0.0140, uncalibrated_baseline=0.0395, bootstrap_calibration=0.0399, ensemble_disagreement=0.0418, dtaci=0.0420, conformal_aci=0.0435. MAF values: .",
+          "metadata_feedback_type": "selection_bias",
+          "metadata_feedback_strength": 0.5,
+          "metadata_seed": 43,
+          "metadata_n_rounds": 50,
+          "metadata_n_samples": 8000,
+          "predict_ensemble_disagreement": "ECE: initial=0.0094, final=0.0418, mean=0.0367, max=0.0424. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_conformal_aci": "ECE: initial=0.0110, final=0.0435, mean=0.0382, max=0.0435. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_dtaci": "ECE: initial=0.0100, final=0.0420, mean=0.0373, max=0.0427. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_platt_scaling": "ECE: initial=0.0220, final=0.0140, mean=0.0150, max=0.0304. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_bootstrap_calibration": "ECE: initial=0.0084, final=0.0399, mean=0.0332, max=0.0506. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_uncalibrated_baseline": "ECE: initial=0.0093, final=0.0395, mean=0.0354, max=0.0420. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "metadata_ece_trajectories": "{\"ensemble_disagreement\": [0.009431149811361806, 0.00847654088264136, 0.0122559431033985, 0.015810871983632544, 0.017389655735268274, 0.02249512745831643, 0.019047057305428612, 0.02955630579257839, 0....",
+          "metadata_jacobian_maf": "{\"ensemble_disagreement\": {}, \"conformal_aci\": {}, \"dtaci\": {}, \"platt_scaling\": {}, \"bootstrap_calibration\": {}, \"uncalibrated_baseline\": {}}",
+          "metadata_empirical_maf": "{\"ensemble_disagreement\": {\"ema\": [null, 0.8987812782307394, 1.062906724617235, 1.131051973473655, 1.1216926751755738, 1.1732626091940803, 1.075299599505685, 1.2182352649174129, 1.1471896154255168, 1....",
+          "metadata_dtaci_vs_aci": "{\"dtaci_wins_rounds\": 42, \"total_rounds\": 50, \"dtaci_final_ece\": 0.042015783797835785, \"aci_final_ece\": 0.043542897654144784, \"dtaci_mean_ece\": 0.0372834765566006, \"aci_mean_ece\": 0.03823399392414446}"
+        },
+        {
+          "input": "Run MAF experiment on give_me_some_credit with selection_bias feedback at strength β=0.7, seed=42, 50 rounds, 8000 samples. Methods: ensemble_disagreement, conformal_aci, dtaci, platt_scaling, bootstr...",
+          "output": "Final ECE ranking: bootstrap_calibration=0.0172, platt_scaling=0.0243, conformal_aci=0.0377, dtaci=0.0386, uncalibrated_baseline=0.0400, ensemble_disagreement=0.0409. MAF values: .",
+          "metadata_feedback_type": "selection_bias",
+          "metadata_feedback_strength": 0.7,
+          "metadata_seed": 42,
+          "metadata_n_rounds": 50,
+          "metadata_n_samples": 8000,
+          "predict_ensemble_disagreement": "ECE: initial=0.0100, final=0.0409, mean=0.0364, max=0.0409. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_conformal_aci": "ECE: initial=0.0077, final=0.0377, mean=0.0343, max=0.0397. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_dtaci": "ECE: initial=0.0067, final=0.0386, mean=0.0346, max=0.0386. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_platt_scaling": "ECE: initial=0.0217, final=0.0243, mean=0.0226, max=0.0271. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_bootstrap_calibration": "ECE: initial=0.0080, final=0.0172, mean=0.0175, max=0.0263. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "predict_uncalibrated_baseline": "ECE: initial=0.0104, final=0.0400, mean=0.0359, max=0.0400. MAF(EMA)=1.000. Jacobian MAF: {}",
+          "metadata_ece_trajectories": "{\"ensemble_disagreement\": [0.009957610862731725, 0.011600532585119701, 0.006833969417774045, 0.013035768214614397, 0.015050876381150277, 0.014484095940578668, 0.020859521971649808, 0.03147697048041156...",
+          "metadata_jacobian_maf": "{\"ensemble_disagreement\": {}, \"conformal_aci\": {}, \"dtaci\": {}, \"platt_scaling\": {}, \"bootstrap_calibration\": {}, \"uncalibrated_baseline\": {}}",
+          "metadata_empirical_maf": "{\"ensemble_disagreement\": {\"ema\": [null, 1.164991557215489, 0.9922265642100068, 1.2668073460481062, 1.2331400424319627, 1.1519007385768927, 1.2383807200104842, 1.3195658111610493, 1.203279300015692, 1...",
+          "metadata_dtaci_vs_aci": "{\"dtaci_wins_rounds\": 9, \"total_rounds\": 50, \"dtaci_final_ece\": 0.03864309641694213, \"aci_final_ece\": 0.0377448764931083, \"dtaci_mean_ece\": 0.034624291846546695, \"aci_mean_ece\": 0.034283301512577254}"
+        }
+      ]
+    }
+  ]
+}

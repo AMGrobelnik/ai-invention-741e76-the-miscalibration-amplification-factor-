@@ -1,0 +1,16 @@
+[project]
+name = "eval_maf_framework"
+version = "0.1.0"
+description = "Unified MAF Framework Statistical Evaluation"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "numpy>=1.26.0,<2.3.0",
+    "pandas>=2.0.0",
+    "scipy>=1.11.0",
+    "scikit-posthocs>=0.9.0",
+    "loguru>=0.7.0",
+]
+
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"

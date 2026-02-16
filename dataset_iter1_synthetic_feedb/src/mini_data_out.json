@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "description": "Synthetic binary classification datasets with feedback loop mechanisms",
+    "generation_method": "sklearn.datasets.make_classification",
+    "n_samples_per_dataset": 2000,
+    "n_features": 10,
+    "n_informative": 10,
+    "n_redundant": 0,
+    "class_sep": 1.0,
+    "flip_y": 0.05,
+    "random_state": 42,
+    "feedback_strengths": [
+      0.1,
+      0.3,
+      0.6
+    ],
+    "fold_split": "60/20/20 train/cal/test",
+    "feedback_mechanism": "label-flipping intervention on positive predictions"
+  },
+  "datasets": [
+    {
+      "dataset": "cls_fb_0.1",
+      "examples": [
+        {
+          "input": "[-2.0792787201976752, -2.266225096218457, -0.7468973829161633, 1.7353825189660834, 2.9547913288753245, -2.092730251237652, -0.42313355640810746, -2.978305937614687, 1.8306627782200837, 0.3066228359160157]",
+          "output": "1",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "classification",
+          "metadata_config_id": "cls_fb_0.1",
+          "metadata_feature_names": "[\"x0\", \"x1\", \"x2\", \"x3\", \"x4\", \"x5\", \"x6\", \"x7\", \"x8\", \"x9\"]",
+          "metadata_round": 0,
+          "metadata_original_label": "1"
+        },
+        {
+          "input": "[2.2285745739209726, 0.027580512504666754, 2.8260442934618135, -1.7218503663052118, 2.8505491217142964, -1.866683839654978, -0.6825030057454137, -0.09990754807697733, 3.273827386026532, 0.9083983699567324]",
+          "output": "1",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "classification",
+          "metadata_config_id": "cls_fb_0.1",
+          "metadata_feature_names": "[\"x0\", \"x1\", \"x2\", \"x3\", \"x4\", \"x5\", \"x6\", \"x7\", \"x8\", \"x9\"]",
+          "metadata_round": 0,
+          "metadata_original_label": "1"
+        },
+        {
+          "input": "[-1.55646559055212, -4.813245042974108, 0.19304497893871275, -1.2425662433146871, -2.7302184074530285, -1.1721556435833858, -3.143374065727259, 0.22757101155330928, -1.7170638500726527, 1.337346018784046]",
+          "output": "0",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "classification",
+          "metadata_config_id": "cls_fb_0.1",
+          "metadata_feature_names": "[\"x0\", \"x1\", \"x2\", \"x3\", \"x4\", \"x5\", \"x6\", \"x7\", \"x8\", \"x9\"]",
+          "metadata_round": 0,
+          "metadata_original_label": "0"
+        }
+      ]
+    },
+    {
+      "dataset": "cls_fb_0.3",
+      "examples": [
+        {
+          "input": "[-2.0792787201976752, -2.266225096218457, -0.7468973829161633, 1.7353825189660834, 2.9547913288753245, -2.092730251237652, -0.42313355640810746, -2.978305937614687, 1.8306627782200837, 0.3066228359160157]",
+          "output": "1",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.3,
+          "metadata_task_type": "classification",
+          "metadata_config_id": "cls_fb_0.3",
+          "metadata_feature_names": "[\"x0\", \"x1\", \"x2\", \"x3\", \"x4\", \"x5\", \"x6\", \"x7\", \"x8\", \"x9\"]",
+          "metadata_round": 0,
+          "metadata_original_label": "1"
+        },
+        {
+          "input": "[2.2285745739209726, 0.027580512504666754, 2.8260442934618135, -1.7218503663052118, 2.8505491217142964, -1.866683839654978, -0.6825030057454137, -0.09990754807697733, 3.273827386026532, 0.9083983699567324]",
+          "output": "1",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.3,
+          "metadata_task_type": "classification",
+          "metadata_config_id": "cls_fb_0.3",
+          "metadata_feature_names": "[\"x0\", \"x1\", \"x2\", \"x3\", \"x4\", \"x5\", \"x6\", \"x7\", \"x8\", \"x9\"]",
+          "metadata_round": 0,
+          "metadata_original_label": "1"
+        },
+        {
+          "input": "[-1.55646559055212, -4.813245042974108, 0.19304497893871275, -1.2425662433146871, -2.7302184074530285, -1.1721556435833858, -3.143374065727259, 0.22757101155330928, -1.7170638500726527, 1.337346018784046]",
+          "output": "0",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.3,
+          "metadata_task_type": "classification",
+          "metadata_config_id": "cls_fb_0.3",
+          "metadata_feature_names": "[\"x0\", \"x1\", \"x2\", \"x3\", \"x4\", \"x5\", \"x6\", \"x7\", \"x8\", \"x9\"]",
+          "metadata_round": 0,
+          "metadata_original_label": "0"
+        }
+      ]
+    },
+    {
+      "dataset": "cls_fb_0.6",
+      "examples": [
+        {
+          "input": "[-2.0792787201976752, -2.266225096218457, -0.7468973829161633, 1.7353825189660834, 2.9547913288753245, -2.092730251237652, -0.42313355640810746, -2.978305937614687, 1.8306627782200837, 0.3066228359160157]",
+          "output": "1",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.6,
+          "metadata_task_type": "classification",
+          "metadata_config_id": "cls_fb_0.6",
+          "metadata_feature_names": "[\"x0\", \"x1\", \"x2\", \"x3\", \"x4\", \"x5\", \"x6\", \"x7\", \"x8\", \"x9\"]",
+          "metadata_round": 0,
+          "metadata_original_label": "1"
+        },
+        {
+          "input": "[2.2285745739209726, 0.027580512504666754, 2.8260442934618135, -1.7218503663052118, 2.8505491217142964, -1.866683839654978, -0.6825030057454137, -0.09990754807697733, 3.273827386026532, 0.9083983699567324]",
+          "output": "1",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.6,
+          "metadata_task_type": "classification",
+          "metadata_config_id": "cls_fb_0.6",
+          "metadata_feature_names": "[\"x0\", \"x1\", \"x2\", \"x3\", \"x4\", \"x5\", \"x6\", \"x7\", \"x8\", \"x9\"]",
+          "metadata_round": 0,
+          "metadata_original_label": "1"
+        },
+        {
+          "input": "[-1.55646559055212, -4.813245042974108, 0.19304497893871275, -1.2425662433146871, -2.7302184074530285, -1.1721556435833858, -3.143374065727259, 0.22757101155330928, -1.7170638500726527, 1.337346018784046]",
+          "output": "0",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.6,
+          "metadata_task_type": "classification",
+          "metadata_config_id": "cls_fb_0.6",
+          "metadata_feature_names": "[\"x0\", \"x1\", \"x2\", \"x3\", \"x4\", \"x5\", \"x6\", \"x7\", \"x8\", \"x9\"]",
+          "metadata_round": 0,
+          "metadata_original_label": "0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+2026-02-16 13:56:58.867 | INFO     | __main__:main:1652 - ======================================================================
+2026-02-16 13:56:58.867 | INFO     | __main__:main:1653 - Definitive Capstone MAF Framework Evaluation
+2026-02-16 13:56:58.867 | INFO     | __main__:main:1654 - ======================================================================
+2026-02-16 13:56:58.867 | INFO     | __main__:main:1659 - Step 1: Loading all 5 experiment datasets...
+2026-02-16 13:56:58.867 | INFO     | __main__:load_experiment:85 - Loading exp_id1_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_method_out.json
+2026-02-16 13:56:58.872 | INFO     | __main__:load_experiment:88 -   -> 750 examples across 3 datasets
+2026-02-16 13:56:58.872 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id2_it2__opus/full_method_out.json
+2026-02-16 13:56:58.875 | INFO     | __main__:load_experiment:88 -   -> 601 examples across 4 datasets
+2026-02-16 13:56:58.875 | INFO     | __main__:load_experiment:85 - Loading exp_id1_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id1_it4__opus/full_method_out.json
+2026-02-16 13:56:58.880 | INFO     | __main__:load_experiment:88 -   -> 6 examples across 2 datasets
+2026-02-16 13:56:58.880 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id2_it4__opus/full_method_out.json
+2026-02-16 13:56:58.882 | INFO     | __main__:load_experiment:88 -   -> 135 examples across 6 datasets
+2026-02-16 13:56:58.882 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it5 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_5/gen_art/exp_id2_it5__opus/full_method_out.json
+2026-02-16 13:56:58.885 | INFO     | __main__:load_experiment:88 -   -> 24 examples across 2 datasets
+2026-02-16 13:56:58.885 | INFO     | __main__:main:1672 - Loaded 5 experiments successfully
+2026-02-16 13:56:58.885 | INFO     | __main__:main:1677 - Step 2: Extracting records from all experiments...
+2026-02-16 13:56:58.887 | INFO     | __main__:main:1684 -   exp_id1_it2: 750 records
+2026-02-16 13:56:58.891 | INFO     | __main__:main:1689 -   exp_id2_it2: 600 records
+2026-02-16 13:56:58.891 | INFO     | __main__:main:1694 -   exp_id1_it4: 30 records
+2026-02-16 13:56:58.895 | INFO     | __main__:main:1699 -   exp_id2_it4: 135 records
+2026-02-16 13:56:58.909 | INFO     | __main__:main:1704 -   exp_id2_it5: 144 records
+2026-02-16 13:56:58.909 | INFO     | __main__:main:1706 - Total records: 1659
+2026-02-16 13:56:58.909 | INFO     | __main__:main:1711 - Step 3: Computing evaluation metrics...
+2026-02-16 13:56:58.910 | INFO     | __main__:compute_grand_friedman:464 - Computing Grand Friedman test...
+2026-02-16 13:56:58.911 | INFO     | __main__:compute_grand_friedman:510 -   Common methods for Friedman: ['ensemble_disagreement', 'conformal_aci', 'platt_scaling', 'bootstrap_calibration', 'dtaci', 'quantile_regression', 'heteroscedastic_bootstrap']
+2026-02-16 13:56:58.911 | WARNING  | __main__:compute_grand_friedman:527 -   Only 0 settings with all methods, need at least 3
+2026-02-16 13:56:58.911 | INFO     | __main__:compute_nemenyi_posthoc:564 - Computing Nemenyi post-hoc test...
+2026-02-16 13:56:58.911 | INFO     | __main__:compute_rct_hierarchy_accuracy:654 - Computing RCT hierarchy accuracy...
+2026-02-16 13:56:58.915 | INFO     | __main__:compute_rct_hierarchy_accuracy:740 -   RCT hierarchy accuracy: 27/66 = 0.4091
+2026-02-16 13:56:58.915 | INFO     | __main__:compute_empirical_jacobian_correlation:756 - Computing empirical-Jacobian MAF correlation...
+2026-02-16 13:56:58.917 | INFO     | __main__:compute_empirical_jacobian_correlation:785 -   Pearson r = -0.0970 (p=0.438260), n=66
+2026-02-16 13:56:58.917 | INFO     | __main__:compute_empirical_jacobian_correlation:786 -   Spearman rho = 0.3939 (p=0.001068)
+2026-02-16 13:56:58.917 | INFO     | __main__:compute_dtaci_vs_aci:802 - Computing DtACI vs ACI comparison...
+2026-02-16 13:56:58.918 | INFO     | __main__:compute_dtaci_vs_aci:845 -   Cohen's d = -0.0849, Wilcoxon p = 0.831392, n_pairs = 24
+2026-02-16 13:56:58.918 | INFO     | __main__:compute_dtaci_vs_aci:846 -   DtACI mean ECE = 0.165138, ACI mean ECE = 0.164896
+2026-02-16 13:56:58.918 | INFO     | __main__:compute_phase_transition_detection:865 - Computing phase transition detection rate...
+2026-02-16 13:56:58.919 | INFO     | __main__:compute_phase_transition_detection:956 -   Phase transition detection: 1/4 = 0.2500
+2026-02-16 13:56:58.920 | INFO     | __main__:compute_kendalls_tau_single_vs_combined:971 - Computing Kendall's tau single vs combined feedback...
+2026-02-16 13:56:59.347 | INFO     | __main__:compute_kendalls_tau_single_vs_combined:1027 -   Kendall's tau = 0.0000 (p=1.000000), 95% CI = [-1.0000, 1.0000]
+2026-02-16 13:56:59.347 | INFO     | __main__:compute_cohens_d_per_beta:1045 - Computing Cohen's d per beta...
+2026-02-16 13:56:59.348 | INFO     | __main__:compute_cohens_d_per_beta:1095 -   real_world_beta_0.1: d=0.0253 (bootstrap_calibration vs platt_scaling)
+2026-02-16 13:56:59.348 | INFO     | __main__:compute_cohens_d_per_beta:1095 -   real_world_beta_0.3: d=0.0059 (bootstrap_calibration vs platt_scaling)
+2026-02-16 13:56:59.349 | INFO     | __main__:compute_cohens_d_per_beta:1095 -   real_world_beta_0.5: d=0.8818 (conformal_aci vs platt_scaling)
+2026-02-16 13:56:59.349 | INFO     | __main__:compute_cohens_d_per_beta:1095 -   real_world_beta_0.6: d=0.0024 (platt_scaling vs ensemble_disagreement)
+2026-02-16 13:56:59.349 | INFO     | __main__:compute_cohens_d_per_beta:1095 -   real_world_beta_0.7: d=0.5477 (ensemble_disagreement vs platt_scaling)
+2026-02-16 13:56:59.349 | INFO     | __main__:compute_cohens_d_per_beta:1095 -   real_world_beta_0.9: d=0.4503 (dtaci vs bootstrap_calibration)
+2026-02-16 13:56:59.350 | INFO     | __main__:compute_cohens_d_per_beta:1095 -   synthetic_beta_0.1: d=0.7313 (heteroscedastic_bootstrap vs conformal_aci)
+2026-02-16 13:56:59.350 | INFO     | __main__:compute_cohens_d_per_beta:1095 -   synthetic_beta_0.3: d=1.8271 (heteroscedastic_bootstrap vs platt_scaling)
+2026-02-16 13:56:59.350 | INFO     | __main__:compute_cohens_d_per_beta:1095 -   synthetic_beta_0.6: d=1.5480 (heteroscedastic_bootstrap vs platt_scaling)
+2026-02-16 13:56:59.351 | INFO     | __main__:compute_synthetic_to_real_gap:1102 - Computing synthetic-to-real gap ratio...
+2026-02-16 13:56:59.354 | INFO     | __main__:compute_synthetic_to_real_gap:1166 -   Computed gap ratios for 4 methods
+2026-02-16 13:56:59.354 | INFO     | __main__:compute_per_method_mean_maf:1172 - Computing per-method mean MAF...
+2026-02-16 13:56:59.380 | INFO     | __main__:compute_per_method_mean_maf:1214 -   bootstrap_calibration: MAF=1.0581 [1.0064, 1.1371] (n=180)
+2026-02-16 13:56:59.406 | INFO     | __main__:compute_per_method_mean_maf:1214 -   conformal_aci: MAF=1.0318 [1.0178, 1.0478] (n=327)
+2026-02-16 13:56:59.428 | INFO     | __main__:compute_per_method_mean_maf:1214 -   dtaci: MAF=1.0012 [1.0002, 1.0024] (n=24)
+2026-02-16 13:56:59.456 | INFO     | __main__:compute_per_method_mean_maf:1214 -   ensemble_disagreement: MAF=1.0227 [1.0121, 1.0382] (n=327)
+2026-02-16 13:56:59.480 | INFO     | __main__:compute_per_method_mean_maf:1214 -   heteroscedastic_bootstrap: MAF=1.0116 [1.0074, 1.0157] (n=147)
+2026-02-16 13:56:59.504 | INFO     | __main__:compute_per_method_mean_maf:1214 -   platt_scaling: MAF=1.0595 [1.0063, 1.1362] (n=180)
+2026-02-16 13:56:59.531 | INFO     | __main__:compute_per_method_mean_maf:1214 -   quantile_regression: MAF=1.0046 [1.0019, 1.0070] (n=147)
+2026-02-16 13:56:59.565 | INFO     | __main__:compute_per_method_mean_maf:1214 -   uncalibrated_baseline: MAF=1.0335 [1.0155, 1.0592] (n=180)
+2026-02-16 13:56:59.565 | INFO     | __main__:compute_power_analysis:1224 - Computing statistical power analysis...
+2026-02-16 13:56:59.566 | INFO     | __main__:compute_power_analysis:1245 -   exp_id1_it2: n=3, min detectable d=1.6175
+2026-02-16 13:56:59.567 | INFO     | __main__:compute_power_analysis:1245 -   exp_id1_it4: n=6, min detectable d=1.1437
+2026-02-16 13:56:59.567 | INFO     | __main__:compute_power_analysis:1245 -   exp_id2_it2: n=3, min detectable d=1.6175
+2026-02-16 13:56:59.568 | INFO     | __main__:compute_power_analysis:1245 -   exp_id2_it4: n=30, min detectable d=0.5115
+2026-02-16 13:56:59.568 | INFO     | __main__:compute_power_analysis:1245 -   exp_id2_it5: n=24, min detectable d=0.5719
+2026-02-16 13:56:59.568 | INFO     | __main__:compute_framework_utility_score:1266 - Computing framework utility score...
+2026-02-16 13:56:59.569 | INFO     | __main__:compute_framework_utility_score:1442 -   Framework utility: 1 green, 1 yellow, 8 red
+2026-02-16 13:56:59.569 | INFO     | __main__:compute_framework_utility_score:1444 -     [RED   ] Method differentiation (Friedman p<0.05): 1.0
+2026-02-16 13:56:59.569 | INFO     | __main__:compute_framework_utility_score:1444 -     [RED   ] RCT ordering prediction (accuracy≥0.75): 0.4090909090909091
+2026-02-16 13:56:59.569 | INFO     | __main__:compute_framework_utility_score:1444 -     [RED   ] MAF monitorability (|r|≥0.8): -0.09704120343364049
+2026-02-16 13:56:59.569 | INFO     | __main__:compute_framework_utility_score:1444 -     [RED   ] Phase transition at MAF≈1 (rate≥0.70): 0.25
+2026-02-16 13:56:59.569 | INFO     | __main__:compute_framework_utility_score:1444 -     [RED   ] DtACI improvement (|d|≥0.5): -0.08488150356289774
+2026-02-16 13:56:59.569 | INFO     | __main__:compute_framework_utility_score:1444 -     [RED   ] Ranking robustness across feedback (τ≥0.8): 0.0
+2026-02-16 13:56:59.569 | INFO     | __main__:compute_framework_utility_score:1444 -     [RED   ] Post-hoc significant pairs (≥3): 0
+2026-02-16 13:56:59.569 | INFO     | __main__:compute_framework_utility_score:1444 -     [GREEN ] Real-world generalization (median gap<2.0): 0.900962713771858
+2026-02-16 13:56:59.569 | INFO     | __main__:compute_framework_utility_score:1444 -     [YELLOW] Statistical power (min d<0.8 in ≥4 experiments): 2
+2026-02-16 13:56:59.569 | INFO     | __main__:compute_framework_utility_score:1444 -     [RED   ] Platt scaling best/near-best method: 1.0594636149959202
+2026-02-16 13:56:59.569 | INFO     | __main__:main:1747 - Step 4: Building evaluation output...
+2026-02-16 13:56:59.570 | ERROR    | __main__:<module>:1848 - An error has been caught in function '<module>', process 'MainProcess' (1312379), thread 'MainThread' (140112446494528):
+Traceback (most recent call last):
+
+> File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_6/gen_art/eval_id2_it6__opus/eval.py", line 1848, in <module>
+    main()
+    └ <function main at 0x7f6e549e5090>
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_6/gen_art/eval_id2_it6__opus/eval.py", line 1761, in main
+    eval_examples = build_eval_examples(
+                    └ <function build_eval_examples at 0x7f6e549e4f70>
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_6/gen_art/eval_id2_it6__opus/eval.py", line 1589, in build_eval_examples
+    f"Critical Difference (CD) = {nemenyi_result.get('cd', 0):.4f}, "
+
+TypeError: unsupported format string passed to NoneType.__format__
+2026-02-16 13:57:40.297 | INFO     | __main__:main:1691 - ======================================================================
+2026-02-16 13:57:40.297 | INFO     | __main__:main:1692 - Definitive Capstone MAF Framework Evaluation
+2026-02-16 13:57:40.297 | INFO     | __main__:main:1693 - ======================================================================
+2026-02-16 13:57:40.297 | INFO     | __main__:main:1698 - Step 1: Loading all 5 experiment datasets...
+2026-02-16 13:57:40.298 | INFO     | __main__:load_experiment:85 - Loading exp_id1_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_method_out.json
+2026-02-16 13:57:40.302 | INFO     | __main__:load_experiment:88 -   -> 750 examples across 3 datasets
+2026-02-16 13:57:40.302 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id2_it2__opus/full_method_out.json
+2026-02-16 13:57:40.305 | INFO     | __main__:load_experiment:88 -   -> 601 examples across 4 datasets
+2026-02-16 13:57:40.305 | INFO     | __main__:load_experiment:85 - Loading exp_id1_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id1_it4__opus/full_method_out.json
+2026-02-16 13:57:40.310 | INFO     | __main__:load_experiment:88 -   -> 6 examples across 2 datasets
+2026-02-16 13:57:40.310 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id2_it4__opus/full_method_out.json
+2026-02-16 13:57:40.312 | INFO     | __main__:load_experiment:88 -   -> 135 examples across 6 datasets
+2026-02-16 13:57:40.312 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it5 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_5/gen_art/exp_id2_it5__opus/full_method_out.json
+2026-02-16 13:57:40.315 | INFO     | __main__:load_experiment:88 -   -> 24 examples across 2 datasets
+2026-02-16 13:57:40.315 | INFO     | __main__:main:1711 - Loaded 5 experiments successfully
+2026-02-16 13:57:40.315 | INFO     | __main__:main:1716 - Step 2: Extracting records from all experiments...
+2026-02-16 13:57:40.317 | INFO     | __main__:main:1723 -   exp_id1_it2: 750 records
+2026-02-16 13:57:40.321 | INFO     | __main__:main:1728 -   exp_id2_it2: 600 records
+2026-02-16 13:57:40.321 | INFO     | __main__:main:1733 -   exp_id1_it4: 30 records
+2026-02-16 13:57:40.324 | INFO     | __main__:main:1738 -   exp_id2_it4: 135 records
+2026-02-16 13:57:40.337 | INFO     | __main__:main:1743 -   exp_id2_it5: 144 records
+2026-02-16 13:57:40.338 | INFO     | __main__:main:1745 - Total records: 1659
+2026-02-16 13:57:40.338 | INFO     | __main__:main:1750 - Step 3: Computing evaluation metrics...
+2026-02-16 13:57:40.338 | INFO     | __main__:compute_grand_friedman:464 - Computing Grand Friedman test...
+2026-02-16 13:57:40.339 | INFO     | __main__:compute_grand_friedman:507 -   All methods seen: ['ensemble_disagreement', 'conformal_aci', 'platt_scaling', 'bootstrap_calibration', 'dtaci', 'quantile_regression', 'heteroscedastic_bootstrap']
+2026-02-16 13:57:40.340 | INFO     | __main__:compute_grand_friedman:555 -   Selected methods for Friedman: ['ensemble_disagreement', 'conformal_aci', 'platt_scaling', 'bootstrap_calibration', 'dtaci']
+2026-02-16 13:57:40.340 | INFO     | __main__:compute_grand_friedman:568 -   Friedman matrix shape: (24, 5) (settings × methods)
+2026-02-16 13:57:40.344 | INFO     | __main__:compute_grand_friedman:583 -   Friedman statistic=35.6000, p=0.000000
+2026-02-16 13:57:40.345 | INFO     | __main__:compute_grand_friedman:584 -   Mean ranks: {'ensemble_disagreement': 3.6666666666666665, 'conformal_aci': 3.6666666666666665, 'platt_scaling': 1.75, 'bootstrap_calibration': 2.1666666666666665, 'dtaci': 3.75}
+2026-02-16 13:57:40.345 | INFO     | __main__:compute_nemenyi_posthoc:601 - Computing Nemenyi post-hoc test...
+2026-02-16 13:57:40.369 | INFO     | __main__:compute_nemenyi_posthoc:676 -   Nemenyi CD = 1.2451, 6 significant pairs
+2026-02-16 13:57:40.369 | INFO     | __main__:compute_rct_hierarchy_accuracy:691 - Computing RCT hierarchy accuracy...
+2026-02-16 13:57:40.374 | INFO     | __main__:compute_rct_hierarchy_accuracy:777 -   RCT hierarchy accuracy: 27/66 = 0.4091
+2026-02-16 13:57:40.374 | INFO     | __main__:compute_empirical_jacobian_correlation:793 - Computing empirical-Jacobian MAF correlation...
+2026-02-16 13:57:40.376 | INFO     | __main__:compute_empirical_jacobian_correlation:822 -   Pearson r = -0.0970 (p=0.438260), n=66
+2026-02-16 13:57:40.376 | INFO     | __main__:compute_empirical_jacobian_correlation:823 -   Spearman rho = 0.3939 (p=0.001068)
+2026-02-16 13:57:40.376 | INFO     | __main__:compute_dtaci_vs_aci:839 - Computing DtACI vs ACI comparison...
+2026-02-16 13:57:40.377 | INFO     | __main__:compute_dtaci_vs_aci:882 -   Cohen's d = -0.0849, Wilcoxon p = 0.831392, n_pairs = 24
+2026-02-16 13:57:40.377 | INFO     | __main__:compute_dtaci_vs_aci:883 -   DtACI mean ECE = 0.165138, ACI mean ECE = 0.164896
+2026-02-16 13:57:40.378 | INFO     | __main__:compute_phase_transition_detection:902 - Computing phase transition detection rate...
+2026-02-16 13:57:40.378 | INFO     | __main__:compute_phase_transition_detection:993 -   Phase transition detection: 1/4 = 0.2500
+2026-02-16 13:57:40.379 | INFO     | __main__:compute_kendalls_tau_single_vs_combined:1008 - Computing Kendall's tau single vs combined feedback...
+2026-02-16 13:57:40.762 | INFO     | __main__:compute_kendalls_tau_single_vs_combined:1064 -   Kendall's tau = 0.0000 (p=1.000000), 95% CI = [-1.0000, 1.0000]
+2026-02-16 13:57:40.762 | INFO     | __main__:compute_cohens_d_per_beta:1082 - Computing Cohen's d per beta...
+2026-02-16 13:57:40.763 | INFO     | __main__:compute_cohens_d_per_beta:1132 -   real_world_beta_0.1: d=0.0253 (bootstrap_calibration vs platt_scaling)
+2026-02-16 13:57:40.763 | INFO     | __main__:compute_cohens_d_per_beta:1132 -   real_world_beta_0.3: d=0.0059 (bootstrap_calibration vs platt_scaling)
+2026-02-16 13:57:40.763 | INFO     | __main__:compute_cohens_d_per_beta:1132 -   real_world_beta_0.5: d=0.8818 (conformal_aci vs platt_scaling)
+2026-02-16 13:57:40.764 | INFO     | __main__:compute_cohens_d_per_beta:1132 -   real_world_beta_0.6: d=0.0024 (platt_scaling vs ensemble_disagreement)
+2026-02-16 13:57:40.764 | INFO     | __main__:compute_cohens_d_per_beta:1132 -   real_world_beta_0.7: d=0.5477 (ensemble_disagreement vs platt_scaling)
+2026-02-16 13:57:40.764 | INFO     | __main__:compute_cohens_d_per_beta:1132 -   real_world_beta_0.9: d=0.4503 (dtaci vs bootstrap_calibration)
+2026-02-16 13:57:40.764 | INFO     | __main__:compute_cohens_d_per_beta:1132 -   synthetic_beta_0.1: d=0.7313 (heteroscedastic_bootstrap vs conformal_aci)
+2026-02-16 13:57:40.765 | INFO     | __main__:compute_cohens_d_per_beta:1132 -   synthetic_beta_0.3: d=1.8271 (heteroscedastic_bootstrap vs platt_scaling)
+2026-02-16 13:57:40.765 | INFO     | __main__:compute_cohens_d_per_beta:1132 -   synthetic_beta_0.6: d=1.5480 (heteroscedastic_bootstrap vs platt_scaling)
+2026-02-16 13:57:40.765 | INFO     | __main__:compute_synthetic_to_real_gap:1139 - Computing synthetic-to-real gap ratio...
+2026-02-16 13:57:40.768 | INFO     | __main__:compute_synthetic_to_real_gap:1203 -   Computed gap ratios for 4 methods
+2026-02-16 13:57:40.768 | INFO     | __main__:compute_per_method_mean_maf:1209 - Computing per-method mean MAF...
+2026-02-16 13:57:40.790 | INFO     | __main__:compute_per_method_mean_maf:1251 -   bootstrap_calibration: MAF=1.0581 [1.0064, 1.1371] (n=180)
+2026-02-16 13:57:40.815 | INFO     | __main__:compute_per_method_mean_maf:1251 -   conformal_aci: MAF=1.0318 [1.0178, 1.0478] (n=327)
+2026-02-16 13:57:40.835 | INFO     | __main__:compute_per_method_mean_maf:1251 -   dtaci: MAF=1.0012 [1.0002, 1.0024] (n=24)
+2026-02-16 13:57:40.859 | INFO     | __main__:compute_per_method_mean_maf:1251 -   ensemble_disagreement: MAF=1.0227 [1.0121, 1.0382] (n=327)
+2026-02-16 13:57:40.882 | INFO     | __main__:compute_per_method_mean_maf:1251 -   heteroscedastic_bootstrap: MAF=1.0116 [1.0074, 1.0157] (n=147)
+2026-02-16 13:57:40.906 | INFO     | __main__:compute_per_method_mean_maf:1251 -   platt_scaling: MAF=1.0595 [1.0063, 1.1362] (n=180)
+2026-02-16 13:57:40.935 | INFO     | __main__:compute_per_method_mean_maf:1251 -   quantile_regression: MAF=1.0046 [1.0019, 1.0070] (n=147)
+2026-02-16 13:57:40.967 | INFO     | __main__:compute_per_method_mean_maf:1251 -   uncalibrated_baseline: MAF=1.0335 [1.0155, 1.0592] (n=180)
+2026-02-16 13:57:40.967 | INFO     | __main__:compute_power_analysis:1261 - Computing statistical power analysis...
+2026-02-16 13:57:40.969 | INFO     | __main__:compute_power_analysis:1282 -   exp_id1_it2: n=3, min detectable d=1.6175
+2026-02-16 13:57:40.969 | INFO     | __main__:compute_power_analysis:1282 -   exp_id1_it4: n=6, min detectable d=1.1437
+2026-02-16 13:57:40.970 | INFO     | __main__:compute_power_analysis:1282 -   exp_id2_it2: n=3, min detectable d=1.6175
+2026-02-16 13:57:40.970 | INFO     | __main__:compute_power_analysis:1282 -   exp_id2_it4: n=30, min detectable d=0.5115
+2026-02-16 13:57:40.970 | INFO     | __main__:compute_power_analysis:1282 -   exp_id2_it5: n=24, min detectable d=0.5719
+2026-02-16 13:57:40.970 | INFO     | __main__:compute_framework_utility_score:1303 - Computing framework utility score...
+2026-02-16 13:57:40.971 | INFO     | __main__:compute_framework_utility_score:1479 -   Framework utility: 3 green, 1 yellow, 6 red
+2026-02-16 13:57:40.971 | INFO     | __main__:compute_framework_utility_score:1481 -     [GREEN ] Method differentiation (Friedman p<0.05): 3.497164582180173e-07
+2026-02-16 13:57:40.971 | INFO     | __main__:compute_framework_utility_score:1481 -     [RED   ] RCT ordering prediction (accuracy≥0.75): 0.4090909090909091
+2026-02-16 13:57:40.971 | INFO     | __main__:compute_framework_utility_score:1481 -     [RED   ] MAF monitorability (|r|≥0.8): -0.09704120343364049
+2026-02-16 13:57:40.971 | INFO     | __main__:compute_framework_utility_score:1481 -     [RED   ] Phase transition at MAF≈1 (rate≥0.70): 0.25
+2026-02-16 13:57:40.971 | INFO     | __main__:compute_framework_utility_score:1481 -     [RED   ] DtACI improvement (|d|≥0.5): -0.08488150356289774
+2026-02-16 13:57:40.971 | INFO     | __main__:compute_framework_utility_score:1481 -     [RED   ] Ranking robustness across feedback (τ≥0.8): 0.0
+2026-02-16 13:57:40.971 | INFO     | __main__:compute_framework_utility_score:1481 -     [GREEN ] Post-hoc significant pairs (≥3): 6
+2026-02-16 13:57:40.971 | INFO     | __main__:compute_framework_utility_score:1481 -     [GREEN ] Real-world generalization (median gap<2.0): 0.900962713771858
+2026-02-16 13:57:40.971 | INFO     | __main__:compute_framework_utility_score:1481 -     [YELLOW] Statistical power (min d<0.8 in ≥4 experiments): 2
+2026-02-16 13:57:40.971 | INFO     | __main__:compute_framework_utility_score:1481 -     [RED   ] Platt scaling best/near-best method: 1.0594636149959202
+2026-02-16 13:57:40.971 | INFO     | __main__:main:1786 - Step 4: Building evaluation output...
+2026-02-16 13:57:40.973 | INFO     | __main__:main:1861 - Saved evaluation output to /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_6/gen_art/eval_id2_it6__opus/eval_out.json
+2026-02-16 13:57:40.973 | INFO     | __main__:main:1862 - Output file size: 34.7 KB
+2026-02-16 13:57:40.973 | INFO     | __main__:main:1865 - ======================================================================
+2026-02-16 13:57:40.973 | INFO     | __main__:main:1866 - EVALUATION SUMMARY
+2026-02-16 13:57:40.973 | INFO     | __main__:main:1867 - ======================================================================
+2026-02-16 13:57:40.973 | INFO     | __main__:main:1869 -   grand_friedman_p: 3.497164582180173e-07
+2026-02-16 13:57:40.973 | INFO     | __main__:main:1869 -   rct_hierarchy_accuracy: 0.4090909090909091
+2026-02-16 13:57:40.973 | INFO     | __main__:main:1869 -   empirical_jacobian_pearson_r: -0.09704120343364049
+2026-02-16 13:57:40.973 | INFO     | __main__:main:1869 -   dtaci_vs_aci_cohens_d: -0.08488150356289774
+2026-02-16 13:57:40.973 | INFO     | __main__:main:1869 -   phase_transition_detection_rate: 0.25
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1869 -   kendalls_tau_single_vs_combined: 0.0
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1869 -   framework_utility_score: 3
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1870 - ======================================================================
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1871 - Framework utility criteria:
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1874 -   [GREEN ] Method differentiation (Friedman p<0.05): 3.497164582180173e-07
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1874 -   [RED   ] RCT ordering prediction (accuracy≥0.75): 0.4090909090909091
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1874 -   [RED   ] MAF monitorability (|r|≥0.8): -0.09704120343364049
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1874 -   [RED   ] Phase transition at MAF≈1 (rate≥0.70): 0.25
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1874 -   [RED   ] DtACI improvement (|d|≥0.5): -0.08488150356289774
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1874 -   [RED   ] Ranking robustness across feedback (τ≥0.8): 0.0
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1874 -   [GREEN ] Post-hoc significant pairs (≥3): 6
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1874 -   [GREEN ] Real-world generalization (median gap<2.0): 0.900962713771858
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1874 -   [YELLOW] Statistical power (min d<0.8 in ≥4 experiments): 2
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1874 -   [RED   ] Platt scaling best/near-best method: 1.0594636149959202
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1875 - ======================================================================
+2026-02-16 13:57:40.974 | INFO     | __main__:main:1882 - FINAL VERDICT: INSUFFICIENT evidence (3/10 green)
+2026-02-16 13:57:40.975 | INFO     | __main__:main:1883 - Evaluation complete.
+2026-02-16 14:00:45.720 | INFO     | __main__:main:1768 - ======================================================================
+2026-02-16 14:00:45.720 | INFO     | __main__:main:1769 - Definitive Capstone MAF Framework Evaluation
+2026-02-16 14:00:45.720 | INFO     | __main__:main:1770 - ======================================================================
+2026-02-16 14:00:45.720 | INFO     | __main__:main:1775 - Step 1: Loading all 5 experiment datasets...
+2026-02-16 14:00:45.720 | INFO     | __main__:load_experiment:85 - Loading exp_id1_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_method_out.json
+2026-02-16 14:00:45.724 | INFO     | __main__:load_experiment:88 -   -> 750 examples across 3 datasets
+2026-02-16 14:00:45.725 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id2_it2__opus/full_method_out.json
+2026-02-16 14:00:45.727 | INFO     | __main__:load_experiment:88 -   -> 601 examples across 4 datasets
+2026-02-16 14:00:45.727 | INFO     | __main__:load_experiment:85 - Loading exp_id1_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id1_it4__opus/full_method_out.json
+2026-02-16 14:00:45.732 | INFO     | __main__:load_experiment:88 -   -> 6 examples across 2 datasets
+2026-02-16 14:00:45.732 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id2_it4__opus/full_method_out.json
+2026-02-16 14:00:45.734 | INFO     | __main__:load_experiment:88 -   -> 135 examples across 6 datasets
+2026-02-16 14:00:45.734 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it5 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_5/gen_art/exp_id2_it5__opus/full_method_out.json
+2026-02-16 14:00:45.737 | INFO     | __main__:load_experiment:88 -   -> 24 examples across 2 datasets
+2026-02-16 14:00:45.738 | INFO     | __main__:main:1788 - Loaded 5 experiments successfully
+2026-02-16 14:00:45.738 | INFO     | __main__:main:1793 - Step 2: Extracting records from all experiments...
+2026-02-16 14:00:45.740 | INFO     | __main__:main:1800 -   exp_id1_it2: 750 records
+2026-02-16 14:00:45.743 | INFO     | __main__:main:1805 -   exp_id2_it2: 600 records
+2026-02-16 14:00:45.743 | INFO     | __main__:main:1810 -   exp_id1_it4: 30 records
+2026-02-16 14:00:45.760 | INFO     | __main__:main:1815 -   exp_id2_it4: 135 records
+2026-02-16 14:00:45.773 | INFO     | __main__:main:1820 -   exp_id2_it5: 144 records
+2026-02-16 14:00:45.774 | INFO     | __main__:main:1822 - Total records: 1659
+2026-02-16 14:00:45.774 | INFO     | __main__:main:1827 - Step 3: Computing evaluation metrics...
+2026-02-16 14:00:45.774 | INFO     | __main__:compute_grand_friedman:487 - Computing Grand Friedman test...
+2026-02-16 14:00:45.775 | INFO     | __main__:compute_grand_friedman:521 -   Total settings before filtering: 66
+2026-02-16 14:00:45.775 | INFO     | __main__:compute_grand_friedman:534 -   All methods seen: ['ensemble_disagreement', 'conformal_aci', 'platt_scaling', 'bootstrap_calibration', 'dtaci', 'quantile_regression', 'heteroscedastic_bootstrap']
+2026-02-16 14:00:45.776 | INFO     | __main__:compute_grand_friedman:582 -   Selected methods for Friedman: ['ensemble_disagreement', 'conformal_aci', 'platt_scaling', 'bootstrap_calibration', 'dtaci']
+2026-02-16 14:00:45.776 | INFO     | __main__:compute_grand_friedman:595 -   Friedman matrix shape: (24, 5) (settings × methods)
+2026-02-16 14:00:45.780 | INFO     | __main__:compute_grand_friedman:610 -   Friedman statistic=35.6000, p=0.000000
+2026-02-16 14:00:45.780 | INFO     | __main__:compute_grand_friedman:611 -   Mean ranks: {'ensemble_disagreement': 3.6666666666666665, 'conformal_aci': 3.6666666666666665, 'platt_scaling': 1.75, 'bootstrap_calibration': 2.1666666666666665, 'dtaci': 3.75}
+2026-02-16 14:00:45.781 | INFO     | __main__:compute_nemenyi_posthoc:628 - Computing Nemenyi post-hoc test...
+2026-02-16 14:00:45.801 | INFO     | __main__:compute_nemenyi_posthoc:703 -   Nemenyi CD = 1.2451, 6 significant pairs
+2026-02-16 14:00:45.801 | INFO     | __main__:compute_rct_hierarchy_accuracy:722 - Computing RCT hierarchy accuracy...
+2026-02-16 14:00:45.805 | INFO     | __main__:compute_rct_hierarchy_accuracy:797 -   RCT hierarchy accuracy: 35/66 = 0.5303
+2026-02-16 14:00:45.805 | INFO     | __main__:compute_empirical_jacobian_correlation:820 - Computing empirical-Jacobian MAF correlation...
+2026-02-16 14:00:45.805 | INFO     | __main__:compute_empirical_jacobian_correlation:834 -   Pre-computed EMA ratio correlation from exp_id2_it4 metadata:
+2026-02-16 14:00:45.805 | INFO     | __main__:compute_empirical_jacobian_correlation:835 -     Pearson r = 0.6257 (p=2.1701304192281192e-45), n=405
+2026-02-16 14:00:45.806 | INFO     | __main__:compute_empirical_jacobian_correlation:864 -   Direct extraction: Pearson r = -0.1316 (p=0.062654), n=201
+2026-02-16 14:00:45.806 | INFO     | __main__:compute_empirical_jacobian_correlation:886 -   Final: Pearson r = 0.6257 (p=2.1701304192281192e-45), n=405, source=exp_id2_it4_metadata
+2026-02-16 14:00:45.806 | INFO     | __main__:compute_dtaci_vs_aci:916 - Computing DtACI vs ACI comparison...
+2026-02-16 14:00:45.807 | INFO     | __main__:compute_dtaci_vs_aci:959 -   Cohen's d = -0.0849, Wilcoxon p = 0.831392, n_pairs = 24
+2026-02-16 14:00:45.808 | INFO     | __main__:compute_dtaci_vs_aci:960 -   DtACI mean ECE = 0.165138, ACI mean ECE = 0.164896
+2026-02-16 14:00:45.808 | INFO     | __main__:compute_phase_transition_detection:979 - Computing phase transition detection rate...
+2026-02-16 14:00:45.809 | INFO     | __main__:compute_phase_transition_detection:1070 -   Phase transition detection: 4/20 = 0.2000
+2026-02-16 14:00:45.809 | INFO     | __main__:compute_kendalls_tau_single_vs_combined:1085 - Computing Kendall's tau single vs combined feedback...
+2026-02-16 14:00:46.199 | INFO     | __main__:compute_kendalls_tau_single_vs_combined:1141 -   Kendall's tau = 0.0000 (p=1.000000), 95% CI = [-1.0000, 1.0000]
+2026-02-16 14:00:46.199 | INFO     | __main__:compute_cohens_d_per_beta:1159 - Computing Cohen's d per beta...
+2026-02-16 14:00:46.200 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.1: d=0.0253 (bootstrap_calibration vs platt_scaling)
+2026-02-16 14:00:46.200 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.3: d=0.0059 (bootstrap_calibration vs platt_scaling)
+2026-02-16 14:00:46.200 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.5: d=0.8818 (conformal_aci vs platt_scaling)
+2026-02-16 14:00:46.201 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.6: d=0.0024 (platt_scaling vs ensemble_disagreement)
+2026-02-16 14:00:46.201 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.7: d=0.5477 (ensemble_disagreement vs platt_scaling)
+2026-02-16 14:00:46.201 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.9: d=0.4503 (dtaci vs bootstrap_calibration)
+2026-02-16 14:00:46.201 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   synthetic_beta_0.1: d=0.7313 (heteroscedastic_bootstrap vs conformal_aci)
+2026-02-16 14:00:46.202 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   synthetic_beta_0.3: d=1.8271 (heteroscedastic_bootstrap vs platt_scaling)
+2026-02-16 14:00:46.202 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   synthetic_beta_0.6: d=1.5480 (heteroscedastic_bootstrap vs platt_scaling)
+2026-02-16 14:00:46.202 | INFO     | __main__:compute_synthetic_to_real_gap:1216 - Computing synthetic-to-real gap ratio...
+2026-02-16 14:00:46.204 | INFO     | __main__:compute_synthetic_to_real_gap:1280 -   Computed gap ratios for 4 methods
+2026-02-16 14:00:46.205 | INFO     | __main__:compute_per_method_mean_maf:1286 - Computing per-method mean MAF...
+2026-02-16 14:00:46.226 | INFO     | __main__:compute_per_method_mean_maf:1328 -   bootstrap_calibration: MAF=1.0539 [1.0061, 1.1310] (n=195)
+2026-02-16 14:00:46.250 | INFO     | __main__:compute_per_method_mean_maf:1328 -   conformal_aci: MAF=1.7719 [1.3303, 2.3241] (n=357)
+2026-02-16 14:00:46.269 | INFO     | __main__:compute_per_method_mean_maf:1328 -   dtaci: MAF=1.0012 [1.0002, 1.0024] (n=24)
+2026-02-16 14:00:46.293 | INFO     | __main__:compute_per_method_mean_maf:1328 -   ensemble_disagreement: MAF=1.0209 [1.0113, 1.0353] (n=357)
+2026-02-16 14:00:46.315 | INFO     | __main__:compute_per_method_mean_maf:1328 -   heteroscedastic_bootstrap: MAF=1.0108 [1.0068, 1.0147] (n=162)
+2026-02-16 14:00:46.337 | INFO     | __main__:compute_per_method_mean_maf:1328 -   platt_scaling: MAF=1.0546 [1.0067, 1.1297] (n=195)
+2026-02-16 14:00:46.364 | INFO     | __main__:compute_per_method_mean_maf:1328 -   quantile_regression: MAF=1.0054 [1.0029, 1.0077] (n=162)
+2026-02-16 14:00:46.393 | INFO     | __main__:compute_per_method_mean_maf:1328 -   uncalibrated: MAF=1.0001 [0.9997, 1.0007] (n=15)
+2026-02-16 14:00:46.425 | INFO     | __main__:compute_per_method_mean_maf:1328 -   uncalibrated_baseline: MAF=1.0335 [1.0155, 1.0592] (n=180)
+2026-02-16 14:00:46.425 | INFO     | __main__:compute_power_analysis:1338 - Computing statistical power analysis...
+2026-02-16 14:00:46.427 | INFO     | __main__:compute_power_analysis:1359 -   exp_id1_it2: n=3, min detectable d=1.6175
+2026-02-16 14:00:46.427 | INFO     | __main__:compute_power_analysis:1359 -   exp_id1_it4: n=6, min detectable d=1.1437
+2026-02-16 14:00:46.428 | INFO     | __main__:compute_power_analysis:1359 -   exp_id2_it2: n=3, min detectable d=1.6175
+2026-02-16 14:00:46.428 | INFO     | __main__:compute_power_analysis:1359 -   exp_id2_it4: n=30, min detectable d=0.5115
+2026-02-16 14:00:46.428 | INFO     | __main__:compute_power_analysis:1359 -   exp_id2_it5: n=24, min detectable d=0.5719
+2026-02-16 14:00:46.429 | INFO     | __main__:compute_framework_utility_score:1380 - Computing framework utility score...
+2026-02-16 14:00:46.429 | INFO     | __main__:compute_framework_utility_score:1556 -   Framework utility: 3 green, 3 yellow, 4 red
+2026-02-16 14:00:46.429 | INFO     | __main__:compute_framework_utility_score:1558 -     [GREEN ] Method differentiation (Friedman p<0.05): 3.497164582180173e-07
+2026-02-16 14:00:46.429 | INFO     | __main__:compute_framework_utility_score:1558 -     [YELLOW] RCT ordering prediction (accuracy≥0.75): 0.5303030303030303
+2026-02-16 14:00:46.429 | INFO     | __main__:compute_framework_utility_score:1558 -     [YELLOW] MAF monitorability (|r|≥0.8): 0.6256609831070056
+2026-02-16 14:00:46.429 | INFO     | __main__:compute_framework_utility_score:1558 -     [RED   ] Phase transition at MAF≈1 (rate≥0.70): 0.2
+2026-02-16 14:00:46.429 | INFO     | __main__:compute_framework_utility_score:1558 -     [RED   ] DtACI improvement (|d|≥0.5): -0.08488150356289774
+2026-02-16 14:00:46.429 | INFO     | __main__:compute_framework_utility_score:1558 -     [RED   ] Ranking robustness across feedback (τ≥0.8): 0.0
+2026-02-16 14:00:46.429 | INFO     | __main__:compute_framework_utility_score:1558 -     [GREEN ] Post-hoc significant pairs (≥3): 6
+2026-02-16 14:00:46.429 | INFO     | __main__:compute_framework_utility_score:1558 -     [GREEN ] Real-world generalization (median gap<2.0): 0.900962713771858
+2026-02-16 14:00:46.429 | INFO     | __main__:compute_framework_utility_score:1558 -     [YELLOW] Statistical power (min d<0.8 in ≥4 experiments): 2
+2026-02-16 14:00:46.429 | INFO     | __main__:compute_framework_utility_score:1558 -     [RED   ] Platt scaling best/near-best method: 1.0545940339531668
+2026-02-16 14:00:46.430 | INFO     | __main__:main:1863 - Step 4: Building evaluation output...
+2026-02-16 14:00:46.432 | INFO     | __main__:main:1938 - Saved evaluation output to /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_6/gen_art/eval_id2_it6__opus/eval_out.json
+2026-02-16 14:00:46.432 | INFO     | __main__:main:1939 - Output file size: 40.1 KB
+2026-02-16 14:00:46.432 | INFO     | __main__:main:1942 - ======================================================================
+2026-02-16 14:00:46.432 | INFO     | __main__:main:1943 - EVALUATION SUMMARY
+2026-02-16 14:00:46.432 | INFO     | __main__:main:1944 - ======================================================================
+2026-02-16 14:00:46.432 | INFO     | __main__:main:1946 -   grand_friedman_p: 3.497164582180173e-07
+2026-02-16 14:00:46.432 | INFO     | __main__:main:1946 -   rct_hierarchy_accuracy: 0.5303030303030303
+2026-02-16 14:00:46.432 | INFO     | __main__:main:1946 -   empirical_jacobian_pearson_r: 0.6256609831070056
+2026-02-16 14:00:46.432 | INFO     | __main__:main:1946 -   dtaci_vs_aci_cohens_d: -0.08488150356289774
+2026-02-16 14:00:46.432 | INFO     | __main__:main:1946 -   phase_transition_detection_rate: 0.2
+2026-02-16 14:00:46.432 | INFO     | __main__:main:1946 -   kendalls_tau_single_vs_combined: 0.0
+2026-02-16 14:00:46.433 | INFO     | __main__:main:1946 -   framework_utility_score: 3
+2026-02-16 14:00:46.433 | INFO     | __main__:main:1947 - ======================================================================
+2026-02-16 14:00:46.433 | INFO     | __main__:main:1948 - Framework utility criteria:
+2026-02-16 14:00:46.433 | INFO     | __main__:main:1951 -   [GREEN ] Method differentiation (Friedman p<0.05): 3.497164582180173e-07
+2026-02-16 14:00:46.433 | INFO     | __main__:main:1951 -   [YELLOW] RCT ordering prediction (accuracy≥0.75): 0.5303030303030303
+2026-02-16 14:00:46.433 | INFO     | __main__:main:1951 -   [YELLOW] MAF monitorability (|r|≥0.8): 0.6256609831070056
+2026-02-16 14:00:46.433 | INFO     | __main__:main:1951 -   [RED   ] Phase transition at MAF≈1 (rate≥0.70): 0.2
+2026-02-16 14:00:46.433 | INFO     | __main__:main:1951 -   [RED   ] DtACI improvement (|d|≥0.5): -0.08488150356289774
+2026-02-16 14:00:46.433 | INFO     | __main__:main:1951 -   [RED   ] Ranking robustness across feedback (τ≥0.8): 0.0
+2026-02-16 14:00:46.433 | INFO     | __main__:main:1951 -   [GREEN ] Post-hoc significant pairs (≥3): 6
+2026-02-16 14:00:46.433 | INFO     | __main__:main:1951 -   [GREEN ] Real-world generalization (median gap<2.0): 0.900962713771858
+2026-02-16 14:00:46.433 | INFO     | __main__:main:1951 -   [YELLOW] Statistical power (min d<0.8 in ≥4 experiments): 2
+2026-02-16 14:00:46.433 | INFO     | __main__:main:1951 -   [RED   ] Platt scaling best/near-best method: 1.0545940339531668
+2026-02-16 14:00:46.434 | INFO     | __main__:main:1952 - ======================================================================
+2026-02-16 14:00:46.434 | INFO     | __main__:main:1959 - FINAL VERDICT: INSUFFICIENT evidence (3/10 green)
+2026-02-16 14:00:46.434 | INFO     | __main__:main:1960 - Evaluation complete.
+2026-02-16 14:01:58.009 | INFO     | __main__:main:1799 - ======================================================================
+2026-02-16 14:01:58.010 | INFO     | __main__:main:1800 - Definitive Capstone MAF Framework Evaluation
+2026-02-16 14:01:58.010 | INFO     | __main__:main:1801 - ======================================================================
+2026-02-16 14:01:58.010 | INFO     | __main__:main:1806 - Step 1: Loading all 5 experiment datasets...
+2026-02-16 14:01:58.010 | INFO     | __main__:load_experiment:85 - Loading exp_id1_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_method_out.json
+2026-02-16 14:01:58.015 | INFO     | __main__:load_experiment:88 -   -> 750 examples across 3 datasets
+2026-02-16 14:01:58.015 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id2_it2__opus/full_method_out.json
+2026-02-16 14:01:58.018 | INFO     | __main__:load_experiment:88 -   -> 601 examples across 4 datasets
+2026-02-16 14:01:58.018 | INFO     | __main__:load_experiment:85 - Loading exp_id1_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id1_it4__opus/full_method_out.json
+2026-02-16 14:01:58.024 | INFO     | __main__:load_experiment:88 -   -> 6 examples across 2 datasets
+2026-02-16 14:01:58.024 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id2_it4__opus/full_method_out.json
+2026-02-16 14:01:58.026 | INFO     | __main__:load_experiment:88 -   -> 135 examples across 6 datasets
+2026-02-16 14:01:58.026 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it5 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_5/gen_art/exp_id2_it5__opus/full_method_out.json
+2026-02-16 14:01:58.030 | INFO     | __main__:load_experiment:88 -   -> 24 examples across 2 datasets
+2026-02-16 14:01:58.030 | INFO     | __main__:main:1819 - Loaded 5 experiments successfully
+2026-02-16 14:01:58.030 | INFO     | __main__:main:1824 - Step 2: Extracting records from all experiments...
+2026-02-16 14:01:58.032 | INFO     | __main__:main:1831 -   exp_id1_it2: 750 records
+2026-02-16 14:01:58.036 | INFO     | __main__:main:1836 -   exp_id2_it2: 600 records
+2026-02-16 14:01:58.037 | INFO     | __main__:main:1841 -   exp_id1_it4: 30 records
+2026-02-16 14:01:58.054 | INFO     | __main__:main:1846 -   exp_id2_it4: 135 records
+2026-02-16 14:01:58.069 | INFO     | __main__:main:1851 -   exp_id2_it5: 144 records
+2026-02-16 14:01:58.069 | INFO     | __main__:main:1853 - Total records: 1659
+2026-02-16 14:01:58.069 | INFO     | __main__:main:1858 - Step 3: Computing evaluation metrics...
+2026-02-16 14:01:58.069 | INFO     | __main__:compute_grand_friedman:487 - Computing Grand Friedman test...
+2026-02-16 14:01:58.070 | INFO     | __main__:compute_grand_friedman:521 -   Total settings before filtering: 66
+2026-02-16 14:01:58.070 | INFO     | __main__:compute_grand_friedman:534 -   All methods seen: ['ensemble_disagreement', 'conformal_aci', 'platt_scaling', 'bootstrap_calibration', 'dtaci', 'quantile_regression', 'heteroscedastic_bootstrap']
+2026-02-16 14:01:58.071 | INFO     | __main__:compute_grand_friedman:582 -   Selected methods for Friedman: ['ensemble_disagreement', 'conformal_aci', 'platt_scaling', 'bootstrap_calibration', 'dtaci']
+2026-02-16 14:01:58.071 | INFO     | __main__:compute_grand_friedman:595 -   Friedman matrix shape: (24, 5) (settings × methods)
+2026-02-16 14:01:58.076 | INFO     | __main__:compute_grand_friedman:610 -   Friedman statistic=35.6000, p=0.000000
+2026-02-16 14:01:58.076 | INFO     | __main__:compute_grand_friedman:611 -   Mean ranks: {'ensemble_disagreement': 3.6666666666666665, 'conformal_aci': 3.6666666666666665, 'platt_scaling': 1.75, 'bootstrap_calibration': 2.1666666666666665, 'dtaci': 3.75}
+2026-02-16 14:01:58.076 | INFO     | __main__:compute_nemenyi_posthoc:628 - Computing Nemenyi post-hoc test...
+2026-02-16 14:01:58.097 | INFO     | __main__:compute_nemenyi_posthoc:703 -   Nemenyi CD = 1.2451, 6 significant pairs
+2026-02-16 14:01:58.097 | INFO     | __main__:compute_rct_hierarchy_accuracy:722 - Computing RCT hierarchy accuracy...
+2026-02-16 14:01:58.102 | INFO     | __main__:compute_rct_hierarchy_accuracy:797 -   RCT hierarchy accuracy: 35/66 = 0.5303
+2026-02-16 14:01:58.102 | INFO     | __main__:compute_empirical_jacobian_correlation:820 - Computing empirical-Jacobian MAF correlation...
+2026-02-16 14:01:58.102 | INFO     | __main__:compute_empirical_jacobian_correlation:834 -   Pre-computed EMA ratio correlation from exp_id2_it4 metadata:
+2026-02-16 14:01:58.102 | INFO     | __main__:compute_empirical_jacobian_correlation:835 -     Pearson r = 0.6257 (p=2.1701304192281192e-45), n=405
+2026-02-16 14:01:58.103 | INFO     | __main__:compute_empirical_jacobian_correlation:864 -   Direct extraction: Pearson r = -0.1316 (p=0.062654), n=201
+2026-02-16 14:01:58.104 | INFO     | __main__:compute_empirical_jacobian_correlation:886 -   Final: Pearson r = 0.6257 (p=2.1701304192281192e-45), n=405, source=exp_id2_it4_metadata
+2026-02-16 14:01:58.104 | INFO     | __main__:compute_dtaci_vs_aci:916 - Computing DtACI vs ACI comparison...
+2026-02-16 14:01:58.105 | INFO     | __main__:compute_dtaci_vs_aci:959 -   Cohen's d = -0.0849, Wilcoxon p = 0.831392, n_pairs = 24
+2026-02-16 14:01:58.105 | INFO     | __main__:compute_dtaci_vs_aci:960 -   DtACI mean ECE = 0.165138, ACI mean ECE = 0.164896
+2026-02-16 14:01:58.105 | INFO     | __main__:compute_phase_transition_detection:979 - Computing phase transition detection rate...
+2026-02-16 14:01:58.106 | INFO     | __main__:compute_phase_transition_detection:1070 -   Phase transition detection: 4/20 = 0.2000
+2026-02-16 14:01:58.106 | INFO     | __main__:compute_kendalls_tau_single_vs_combined:1085 - Computing Kendall's tau single vs combined feedback...
+2026-02-16 14:01:58.486 | INFO     | __main__:compute_kendalls_tau_single_vs_combined:1141 -   Kendall's tau = 0.0000 (p=1.000000), 95% CI = [-1.0000, 1.0000]
+2026-02-16 14:01:58.486 | INFO     | __main__:compute_cohens_d_per_beta:1159 - Computing Cohen's d per beta...
+2026-02-16 14:01:58.487 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.1: d=0.0253 (bootstrap_calibration vs platt_scaling)
+2026-02-16 14:01:58.487 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.3: d=0.0059 (bootstrap_calibration vs platt_scaling)
+2026-02-16 14:01:58.487 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.5: d=0.8818 (conformal_aci vs platt_scaling)
+2026-02-16 14:01:58.488 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.6: d=0.0024 (platt_scaling vs ensemble_disagreement)
+2026-02-16 14:01:58.488 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.7: d=0.5477 (ensemble_disagreement vs platt_scaling)
+2026-02-16 14:01:58.488 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.9: d=0.4503 (dtaci vs bootstrap_calibration)
+2026-02-16 14:01:58.488 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   synthetic_beta_0.1: d=0.7313 (heteroscedastic_bootstrap vs conformal_aci)
+2026-02-16 14:01:58.489 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   synthetic_beta_0.3: d=1.8271 (heteroscedastic_bootstrap vs platt_scaling)
+2026-02-16 14:01:58.489 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   synthetic_beta_0.6: d=1.5480 (heteroscedastic_bootstrap vs platt_scaling)
+2026-02-16 14:01:58.489 | INFO     | __main__:compute_synthetic_to_real_gap:1216 - Computing synthetic-to-real gap ratio...
+2026-02-16 14:01:58.492 | INFO     | __main__:compute_synthetic_to_real_gap:1280 -   Computed gap ratios for 4 methods
+2026-02-16 14:01:58.492 | INFO     | __main__:compute_per_method_mean_maf:1291 - Computing per-method mean MAF...
+2026-02-16 14:01:58.519 | INFO     | __main__:compute_per_method_mean_maf:1354 -   bootstrap_calibration: MAF mean=1.0104, median=1.0000, CI=[1.0018, 1.0253] (n_settings=48)
+2026-02-16 14:01:58.539 | INFO     | __main__:compute_per_method_mean_maf:1354 -   conformal_aci: MAF mean=5.0193, median=1.0000, CI=[2.7959, 7.5094] (n_settings=66)
+2026-02-16 14:01:58.559 | INFO     | __main__:compute_per_method_mean_maf:1354 -   dtaci: MAF mean=1.0012, median=1.0000, CI=[1.0002, 1.0024] (n_settings=24)
+2026-02-16 14:01:58.588 | INFO     | __main__:compute_per_method_mean_maf:1354 -   ensemble_disagreement: MAF mean=1.0024, median=1.0000, CI=[1.0014, 1.0036] (n_settings=66)
+2026-02-16 14:01:58.617 | INFO     | __main__:compute_per_method_mean_maf:1354 -   heteroscedastic_bootstrap: MAF mean=1.0037, median=1.0037, CI=[1.0015, 1.0058] (n_settings=18)
+2026-02-16 14:01:58.647 | INFO     | __main__:compute_per_method_mean_maf:1354 -   platt_scaling: MAF mean=1.0142, median=1.0000, CI=[0.9899, 1.0508] (n_settings=48)
+2026-02-16 14:01:58.675 | INFO     | __main__:compute_per_method_mean_maf:1354 -   quantile_regression: MAF mean=1.0117, median=1.0098, CI=[1.0079, 1.0162] (n_settings=18)
+2026-02-16 14:01:58.704 | INFO     | __main__:compute_per_method_mean_maf:1354 -   uncalibrated: MAF mean=1.0001, median=1.0000, CI=[0.9997, 1.0007] (n_settings=15)
+2026-02-16 14:01:58.733 | INFO     | __main__:compute_per_method_mean_maf:1354 -   uncalibrated_baseline: MAF mean=1.0029, median=1.0000, CI=[1.0014, 1.0047] (n_settings=33)
+2026-02-16 14:01:58.733 | INFO     | __main__:compute_power_analysis:1365 - Computing statistical power analysis...
+2026-02-16 14:01:58.735 | INFO     | __main__:compute_power_analysis:1386 -   exp_id1_it2: n=3, min detectable d=1.6175
+2026-02-16 14:01:58.735 | INFO     | __main__:compute_power_analysis:1386 -   exp_id1_it4: n=6, min detectable d=1.1437
+2026-02-16 14:01:58.735 | INFO     | __main__:compute_power_analysis:1386 -   exp_id2_it2: n=3, min detectable d=1.6175
+2026-02-16 14:01:58.736 | INFO     | __main__:compute_power_analysis:1386 -   exp_id2_it4: n=30, min detectable d=0.5115
+2026-02-16 14:01:58.736 | INFO     | __main__:compute_power_analysis:1386 -   exp_id2_it5: n=24, min detectable d=0.5719
+2026-02-16 14:01:58.736 | INFO     | __main__:compute_framework_utility_score:1407 - Computing framework utility score...
+2026-02-16 14:01:58.736 | INFO     | __main__:compute_framework_utility_score:1587 -   Framework utility: 4 green, 3 yellow, 3 red
+2026-02-16 14:01:58.737 | INFO     | __main__:compute_framework_utility_score:1589 -     [GREEN ] Method differentiation (Friedman p<0.05): 3.497164582180173e-07
+2026-02-16 14:01:58.737 | INFO     | __main__:compute_framework_utility_score:1589 -     [YELLOW] RCT ordering prediction (accuracy≥0.75): 0.5303030303030303
+2026-02-16 14:01:58.737 | INFO     | __main__:compute_framework_utility_score:1589 -     [YELLOW] MAF monitorability (|r|≥0.8): 0.6256609831070056
+2026-02-16 14:01:58.737 | INFO     | __main__:compute_framework_utility_score:1589 -     [RED   ] Phase transition at MAF≈1 (rate≥0.70): 0.2
+2026-02-16 14:01:58.737 | INFO     | __main__:compute_framework_utility_score:1589 -     [RED   ] DtACI improvement (|d|≥0.5): -0.08488150356289774
+2026-02-16 14:01:58.737 | INFO     | __main__:compute_framework_utility_score:1589 -     [RED   ] Ranking robustness across feedback (τ≥0.8): 0.0
+2026-02-16 14:01:58.737 | INFO     | __main__:compute_framework_utility_score:1589 -     [GREEN ] Post-hoc significant pairs (≥3): 6
+2026-02-16 14:01:58.737 | INFO     | __main__:compute_framework_utility_score:1589 -     [GREEN ] Real-world generalization (median gap<2.0): 0.900962713771858
+2026-02-16 14:01:58.737 | INFO     | __main__:compute_framework_utility_score:1589 -     [YELLOW] Statistical power (min d<0.8 in ≥4 experiments): 2
+2026-02-16 14:01:58.737 | INFO     | __main__:compute_framework_utility_score:1589 -     [GREEN ] Platt scaling best/near-best method: 1.0000009671815522
+2026-02-16 14:01:58.737 | INFO     | __main__:main:1894 - Step 4: Building evaluation output...
+2026-02-16 14:01:58.739 | INFO     | __main__:main:1969 - Saved evaluation output to /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_6/gen_art/eval_id2_it6__opus/eval_out.json
+2026-02-16 14:01:58.740 | INFO     | __main__:main:1970 - Output file size: 40.9 KB
+2026-02-16 14:01:58.740 | INFO     | __main__:main:1973 - ======================================================================
+2026-02-16 14:01:58.740 | INFO     | __main__:main:1974 - EVALUATION SUMMARY
+2026-02-16 14:01:58.740 | INFO     | __main__:main:1975 - ======================================================================
+2026-02-16 14:01:58.740 | INFO     | __main__:main:1977 -   grand_friedman_p: 3.497164582180173e-07
+2026-02-16 14:01:58.740 | INFO     | __main__:main:1977 -   rct_hierarchy_accuracy: 0.5303030303030303
+2026-02-16 14:01:58.740 | INFO     | __main__:main:1977 -   empirical_jacobian_pearson_r: 0.6256609831070056
+2026-02-16 14:01:58.740 | INFO     | __main__:main:1977 -   dtaci_vs_aci_cohens_d: -0.08488150356289774
+2026-02-16 14:01:58.740 | INFO     | __main__:main:1977 -   phase_transition_detection_rate: 0.2
+2026-02-16 14:01:58.740 | INFO     | __main__:main:1977 -   kendalls_tau_single_vs_combined: 0.0
+2026-02-16 14:01:58.740 | INFO     | __main__:main:1977 -   framework_utility_score: 4
+2026-02-16 14:01:58.740 | INFO     | __main__:main:1978 - ======================================================================
+2026-02-16 14:01:58.741 | INFO     | __main__:main:1979 - Framework utility criteria:
+2026-02-16 14:01:58.741 | INFO     | __main__:main:1982 -   [GREEN ] Method differentiation (Friedman p<0.05): 3.497164582180173e-07
+2026-02-16 14:01:58.741 | INFO     | __main__:main:1982 -   [YELLOW] RCT ordering prediction (accuracy≥0.75): 0.5303030303030303
+2026-02-16 14:01:58.741 | INFO     | __main__:main:1982 -   [YELLOW] MAF monitorability (|r|≥0.8): 0.6256609831070056
+2026-02-16 14:01:58.741 | INFO     | __main__:main:1982 -   [RED   ] Phase transition at MAF≈1 (rate≥0.70): 0.2
+2026-02-16 14:01:58.741 | INFO     | __main__:main:1982 -   [RED   ] DtACI improvement (|d|≥0.5): -0.08488150356289774
+2026-02-16 14:01:58.741 | INFO     | __main__:main:1982 -   [RED   ] Ranking robustness across feedback (τ≥0.8): 0.0
+2026-02-16 14:01:58.741 | INFO     | __main__:main:1982 -   [GREEN ] Post-hoc significant pairs (≥3): 6
+2026-02-16 14:01:58.741 | INFO     | __main__:main:1982 -   [GREEN ] Real-world generalization (median gap<2.0): 0.900962713771858
+2026-02-16 14:01:58.741 | INFO     | __main__:main:1982 -   [YELLOW] Statistical power (min d<0.8 in ≥4 experiments): 2
+2026-02-16 14:01:58.741 | INFO     | __main__:main:1982 -   [GREEN ] Platt scaling best/near-best method: 1.0000009671815522
+2026-02-16 14:01:58.741 | INFO     | __main__:main:1983 - ======================================================================
+2026-02-16 14:01:58.741 | INFO     | __main__:main:1990 - FINAL VERDICT: INSUFFICIENT evidence (4/10 green)
+2026-02-16 14:01:58.741 | INFO     | __main__:main:1991 - Evaluation complete.
+2026-02-16 14:02:29.218 | INFO     | __main__:main:1799 - ======================================================================
+2026-02-16 14:02:29.218 | INFO     | __main__:main:1800 - Definitive Capstone MAF Framework Evaluation
+2026-02-16 14:02:29.218 | INFO     | __main__:main:1801 - ======================================================================
+2026-02-16 14:02:29.218 | INFO     | __main__:main:1806 - Step 1: Loading all 5 experiment datasets...
+2026-02-16 14:02:29.218 | INFO     | __main__:load_experiment:85 - Loading exp_id1_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_method_out.json
+2026-02-16 14:02:29.223 | INFO     | __main__:load_experiment:88 -   -> 750 examples across 3 datasets
+2026-02-16 14:02:29.223 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it2 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id2_it2__opus/full_method_out.json
+2026-02-16 14:02:29.226 | INFO     | __main__:load_experiment:88 -   -> 601 examples across 4 datasets
+2026-02-16 14:02:29.226 | INFO     | __main__:load_experiment:85 - Loading exp_id1_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id1_it4__opus/full_method_out.json
+2026-02-16 14:02:29.231 | INFO     | __main__:load_experiment:88 -   -> 6 examples across 2 datasets
+2026-02-16 14:02:29.231 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it4 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id2_it4__opus/full_method_out.json
+2026-02-16 14:02:29.233 | INFO     | __main__:load_experiment:88 -   -> 135 examples across 6 datasets
+2026-02-16 14:02:29.233 | INFO     | __main__:load_experiment:85 - Loading exp_id2_it5 from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_5/gen_art/exp_id2_it5__opus/full_method_out.json
+2026-02-16 14:02:29.236 | INFO     | __main__:load_experiment:88 -   -> 24 examples across 2 datasets
+2026-02-16 14:02:29.237 | INFO     | __main__:main:1819 - Loaded 5 experiments successfully
+2026-02-16 14:02:29.237 | INFO     | __main__:main:1824 - Step 2: Extracting records from all experiments...
+2026-02-16 14:02:29.239 | INFO     | __main__:main:1831 -   exp_id1_it2: 750 records
+2026-02-16 14:02:29.243 | INFO     | __main__:main:1836 -   exp_id2_it2: 600 records
+2026-02-16 14:02:29.243 | INFO     | __main__:main:1841 -   exp_id1_it4: 30 records
+2026-02-16 14:02:29.261 | INFO     | __main__:main:1846 -   exp_id2_it4: 135 records
+2026-02-16 14:02:29.275 | INFO     | __main__:main:1851 -   exp_id2_it5: 144 records
+2026-02-16 14:02:29.275 | INFO     | __main__:main:1853 - Total records: 1659
+2026-02-16 14:02:29.275 | INFO     | __main__:main:1858 - Step 3: Computing evaluation metrics...
+2026-02-16 14:02:29.275 | INFO     | __main__:compute_grand_friedman:487 - Computing Grand Friedman test...
+2026-02-16 14:02:29.276 | INFO     | __main__:compute_grand_friedman:521 -   Total settings before filtering: 66
+2026-02-16 14:02:29.276 | INFO     | __main__:compute_grand_friedman:534 -   All methods seen: ['ensemble_disagreement', 'conformal_aci', 'platt_scaling', 'bootstrap_calibration', 'dtaci', 'quantile_regression', 'heteroscedastic_bootstrap']
+2026-02-16 14:02:29.277 | INFO     | __main__:compute_grand_friedman:582 -   Selected methods for Friedman: ['ensemble_disagreement', 'conformal_aci', 'platt_scaling', 'bootstrap_calibration', 'dtaci']
+2026-02-16 14:02:29.277 | INFO     | __main__:compute_grand_friedman:595 -   Friedman matrix shape: (24, 5) (settings × methods)
+2026-02-16 14:02:29.282 | INFO     | __main__:compute_grand_friedman:610 -   Friedman statistic=35.6000, p=0.000000
+2026-02-16 14:02:29.282 | INFO     | __main__:compute_grand_friedman:611 -   Mean ranks: {'ensemble_disagreement': 3.6666666666666665, 'conformal_aci': 3.6666666666666665, 'platt_scaling': 1.75, 'bootstrap_calibration': 2.1666666666666665, 'dtaci': 3.75}
+2026-02-16 14:02:29.282 | INFO     | __main__:compute_nemenyi_posthoc:628 - Computing Nemenyi post-hoc test...
+2026-02-16 14:02:29.302 | INFO     | __main__:compute_nemenyi_posthoc:703 -   Nemenyi CD = 1.2451, 6 significant pairs
+2026-02-16 14:02:29.303 | INFO     | __main__:compute_rct_hierarchy_accuracy:722 - Computing RCT hierarchy accuracy...
+2026-02-16 14:02:29.306 | INFO     | __main__:compute_rct_hierarchy_accuracy:797 -   RCT hierarchy accuracy: 35/66 = 0.5303
+2026-02-16 14:02:29.307 | INFO     | __main__:compute_empirical_jacobian_correlation:820 - Computing empirical-Jacobian MAF correlation...
+2026-02-16 14:02:29.307 | INFO     | __main__:compute_empirical_jacobian_correlation:834 -   Pre-computed EMA ratio correlation from exp_id2_it4 metadata:
+2026-02-16 14:02:29.307 | INFO     | __main__:compute_empirical_jacobian_correlation:835 -     Pearson r = 0.6257 (p=2.1701304192281192e-45), n=405
+2026-02-16 14:02:29.308 | INFO     | __main__:compute_empirical_jacobian_correlation:864 -   Direct extraction: Pearson r = -0.1316 (p=0.062654), n=201
+2026-02-16 14:02:29.308 | INFO     | __main__:compute_empirical_jacobian_correlation:886 -   Final: Pearson r = 0.6257 (p=2.1701304192281192e-45), n=405, source=exp_id2_it4_metadata
+2026-02-16 14:02:29.308 | INFO     | __main__:compute_dtaci_vs_aci:916 - Computing DtACI vs ACI comparison...
+2026-02-16 14:02:29.309 | INFO     | __main__:compute_dtaci_vs_aci:959 -   Cohen's d = -0.0849, Wilcoxon p = 0.831392, n_pairs = 24
+2026-02-16 14:02:29.309 | INFO     | __main__:compute_dtaci_vs_aci:960 -   DtACI mean ECE = 0.165138, ACI mean ECE = 0.164896
+2026-02-16 14:02:29.309 | INFO     | __main__:compute_phase_transition_detection:979 - Computing phase transition detection rate...
+2026-02-16 14:02:29.311 | INFO     | __main__:compute_phase_transition_detection:1070 -   Phase transition detection: 4/20 = 0.2000
+2026-02-16 14:02:29.311 | INFO     | __main__:compute_kendalls_tau_single_vs_combined:1085 - Computing Kendall's tau single vs combined feedback...
+2026-02-16 14:02:29.688 | INFO     | __main__:compute_kendalls_tau_single_vs_combined:1141 -   Kendall's tau = 0.0000 (p=1.000000), 95% CI = [-1.0000, 1.0000]
+2026-02-16 14:02:29.688 | INFO     | __main__:compute_cohens_d_per_beta:1159 - Computing Cohen's d per beta...
+2026-02-16 14:02:29.690 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.1: d=0.0253 (bootstrap_calibration vs platt_scaling)
+2026-02-16 14:02:29.690 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.3: d=0.0059 (bootstrap_calibration vs platt_scaling)
+2026-02-16 14:02:29.690 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.5: d=0.8818 (conformal_aci vs platt_scaling)
+2026-02-16 14:02:29.690 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.6: d=0.0024 (platt_scaling vs ensemble_disagreement)
+2026-02-16 14:02:29.691 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.7: d=0.5477 (ensemble_disagreement vs platt_scaling)
+2026-02-16 14:02:29.691 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   real_world_beta_0.9: d=0.4503 (dtaci vs bootstrap_calibration)
+2026-02-16 14:02:29.691 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   synthetic_beta_0.1: d=0.7313 (heteroscedastic_bootstrap vs conformal_aci)
+2026-02-16 14:02:29.692 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   synthetic_beta_0.3: d=1.8271 (heteroscedastic_bootstrap vs platt_scaling)
+2026-02-16 14:02:29.692 | INFO     | __main__:compute_cohens_d_per_beta:1209 -   synthetic_beta_0.6: d=1.5480 (heteroscedastic_bootstrap vs platt_scaling)
+2026-02-16 14:02:29.692 | INFO     | __main__:compute_synthetic_to_real_gap:1216 - Computing synthetic-to-real gap ratio...
+2026-02-16 14:02:29.695 | INFO     | __main__:compute_synthetic_to_real_gap:1280 -   Computed gap ratios for 4 methods
+2026-02-16 14:02:29.696 | INFO     | __main__:compute_per_method_mean_maf:1291 - Computing per-method mean MAF...
+2026-02-16 14:02:29.735 | INFO     | __main__:compute_per_method_mean_maf:1354 -   bootstrap_calibration: MAF mean=1.0104, median=1.0000, CI=[1.0018, 1.0253] (n_settings=48)
+2026-02-16 14:02:29.764 | INFO     | __main__:compute_per_method_mean_maf:1354 -   conformal_aci: MAF mean=5.0193, median=1.0000, CI=[2.7959, 7.5094] (n_settings=66)
+2026-02-16 14:02:29.792 | INFO     | __main__:compute_per_method_mean_maf:1354 -   dtaci: MAF mean=1.0012, median=1.0000, CI=[1.0002, 1.0024] (n_settings=24)
+2026-02-16 14:02:29.821 | INFO     | __main__:compute_per_method_mean_maf:1354 -   ensemble_disagreement: MAF mean=1.0024, median=1.0000, CI=[1.0014, 1.0036] (n_settings=66)
+2026-02-16 14:02:29.850 | INFO     | __main__:compute_per_method_mean_maf:1354 -   heteroscedastic_bootstrap: MAF mean=1.0037, median=1.0037, CI=[1.0015, 1.0058] (n_settings=18)
+2026-02-16 14:02:29.871 | INFO     | __main__:compute_per_method_mean_maf:1354 -   platt_scaling: MAF mean=1.0142, median=1.0000, CI=[0.9899, 1.0508] (n_settings=48)
+2026-02-16 14:02:29.890 | INFO     | __main__:compute_per_method_mean_maf:1354 -   quantile_regression: MAF mean=1.0117, median=1.0098, CI=[1.0079, 1.0162] (n_settings=18)
+2026-02-16 14:02:29.910 | INFO     | __main__:compute_per_method_mean_maf:1354 -   uncalibrated: MAF mean=1.0001, median=1.0000, CI=[0.9997, 1.0007] (n_settings=15)
+2026-02-16 14:02:29.930 | INFO     | __main__:compute_per_method_mean_maf:1354 -   uncalibrated_baseline: MAF mean=1.0029, median=1.0000, CI=[1.0014, 1.0047] (n_settings=33)
+2026-02-16 14:02:29.930 | INFO     | __main__:compute_power_analysis:1365 - Computing statistical power analysis...
+2026-02-16 14:02:29.932 | INFO     | __main__:compute_power_analysis:1386 -   exp_id1_it2: n=3, min detectable d=1.6175
+2026-02-16 14:02:29.932 | INFO     | __main__:compute_power_analysis:1386 -   exp_id1_it4: n=6, min detectable d=1.1437
+2026-02-16 14:02:29.932 | INFO     | __main__:compute_power_analysis:1386 -   exp_id2_it2: n=3, min detectable d=1.6175
+2026-02-16 14:02:29.933 | INFO     | __main__:compute_power_analysis:1386 -   exp_id2_it4: n=30, min detectable d=0.5115
+2026-02-16 14:02:29.933 | INFO     | __main__:compute_power_analysis:1386 -   exp_id2_it5: n=24, min detectable d=0.5719
+2026-02-16 14:02:29.933 | INFO     | __main__:compute_framework_utility_score:1407 - Computing framework utility score...
+2026-02-16 14:02:29.933 | INFO     | __main__:compute_framework_utility_score:1587 -   Framework utility: 4 green, 3 yellow, 3 red
+2026-02-16 14:02:29.934 | INFO     | __main__:compute_framework_utility_score:1589 -     [GREEN ] Method differentiation (Friedman p<0.05): 3.497164582180173e-07
+2026-02-16 14:02:29.934 | INFO     | __main__:compute_framework_utility_score:1589 -     [YELLOW] RCT ordering prediction (accuracy≥0.75): 0.5303030303030303
+2026-02-16 14:02:29.934 | INFO     | __main__:compute_framework_utility_score:1589 -     [YELLOW] MAF monitorability (|r|≥0.8): 0.6256609831070056
+2026-02-16 14:02:29.934 | INFO     | __main__:compute_framework_utility_score:1589 -     [RED   ] Phase transition at MAF≈1 (rate≥0.70): 0.2
+2026-02-16 14:02:29.934 | INFO     | __main__:compute_framework_utility_score:1589 -     [RED   ] DtACI improvement (|d|≥0.5): -0.08488150356289774
+2026-02-16 14:02:29.934 | INFO     | __main__:compute_framework_utility_score:1589 -     [RED   ] Ranking robustness across feedback (τ≥0.8): 0.0
+2026-02-16 14:02:29.934 | INFO     | __main__:compute_framework_utility_score:1589 -     [GREEN ] Post-hoc significant pairs (≥3): 6
+2026-02-16 14:02:29.934 | INFO     | __main__:compute_framework_utility_score:1589 -     [GREEN ] Real-world generalization (median gap<2.0): 0.900962713771858
+2026-02-16 14:02:29.934 | INFO     | __main__:compute_framework_utility_score:1589 -     [YELLOW] Statistical power (min d<0.8 in ≥4 experiments): 2
+2026-02-16 14:02:29.934 | INFO     | __main__:compute_framework_utility_score:1589 -     [GREEN ] Platt scaling best/near-best method: 1.0000009671815522
+2026-02-16 14:02:29.934 | INFO     | __main__:main:1894 - Step 4: Building evaluation output...
+2026-02-16 14:02:29.936 | INFO     | __main__:main:1969 - Saved evaluation output to /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_6/gen_art/eval_id2_it6__opus/eval_out.json
+2026-02-16 14:02:29.936 | INFO     | __main__:main:1970 - Output file size: 40.9 KB
+2026-02-16 14:02:29.936 | INFO     | __main__:main:1973 - ======================================================================
+2026-02-16 14:02:29.936 | INFO     | __main__:main:1974 - EVALUATION SUMMARY
+2026-02-16 14:02:29.936 | INFO     | __main__:main:1975 - ======================================================================
+2026-02-16 14:02:29.936 | INFO     | __main__:main:1977 -   grand_friedman_p: 3.497164582180173e-07
+2026-02-16 14:02:29.936 | INFO     | __main__:main:1977 -   rct_hierarchy_accuracy: 0.5303030303030303
+2026-02-16 14:02:29.936 | INFO     | __main__:main:1977 -   empirical_jacobian_pearson_r: 0.6256609831070056
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1977 -   dtaci_vs_aci_cohens_d: -0.08488150356289774
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1977 -   phase_transition_detection_rate: 0.2
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1977 -   kendalls_tau_single_vs_combined: 0.0
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1977 -   framework_utility_score: 4
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1978 - ======================================================================
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1979 - Framework utility criteria:
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1982 -   [GREEN ] Method differentiation (Friedman p<0.05): 3.497164582180173e-07
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1982 -   [YELLOW] RCT ordering prediction (accuracy≥0.75): 0.5303030303030303
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1982 -   [YELLOW] MAF monitorability (|r|≥0.8): 0.6256609831070056
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1982 -   [RED   ] Phase transition at MAF≈1 (rate≥0.70): 0.2
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1982 -   [RED   ] DtACI improvement (|d|≥0.5): -0.08488150356289774
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1982 -   [RED   ] Ranking robustness across feedback (τ≥0.8): 0.0
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1982 -   [GREEN ] Post-hoc significant pairs (≥3): 6
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1982 -   [GREEN ] Real-world generalization (median gap<2.0): 0.900962713771858
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1982 -   [YELLOW] Statistical power (min d<0.8 in ≥4 experiments): 2
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1982 -   [GREEN ] Platt scaling best/near-best method: 1.0000009671815522
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1983 - ======================================================================
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1990 - FINAL VERDICT: INSUFFICIENT evidence (4/10 green)
+2026-02-16 14:02:29.937 | INFO     | __main__:main:1991 - Evaluation complete.

@@ -1,0 +1,190 @@
+2026-02-16 02:44:41.792 | INFO     | __main__:main:1582 - ============================================================
+2026-02-16 02:44:41.792 | INFO     | __main__:main:1583 - MAF Framework Statistical Evaluation — Starting
+2026-02-16 02:44:41.792 | INFO     | __main__:main:1584 - ============================================================
+2026-02-16 02:44:41.792 | INFO     | __main__:load_cls_data:88 - Loading classification data from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_method_out.json
+2026-02-16 02:44:41.797 | INFO     | __main__:load_cls_data:121 - Loaded 15 (fb, method) combinations for classification
+2026-02-16 02:44:41.797 | INFO     | __main__:load_reg_data:133 - Loading regression data from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id2_it2__opus/full_method_out.json
+2026-02-16 02:44:41.804 | INFO     | __main__:load_reg_data:170 - Loaded 12 (fb, method) combinations for regression
+2026-02-16 02:44:41.804 | INFO     | __main__:compute_bootstrap_cis:246 - Computing bootstrap confidence intervals...
+2026-02-16 02:45:01.098 | ERROR    | __main__:<module>:1660 - An error has been caught in function '<module>', process 'MainProcess' (278663), thread 'MainThread' (124879592572736):
+Traceback (most recent call last):
+
+> File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_3/gen_art/eval_id2_it3__opus/eval.py", line 1660, in <module>
+    main()
+    └ <function main at 0x7193a5e7dea0>
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_3/gen_art/eval_id2_it3__opus/eval.py", line 1591, in main
+    bootstrap_results = compute_bootstrap_cis(cls_data, reg_data)
+                        │                     │         └ {(0.1, 'ensemble_disagreement'): {'cal_error': array([0.2025, 0.205 , 0.1975, 0.1775, 0.2025, 0.2025, 0.19  , 0.2025,
+                        │                     │                  ...
+                        │                     └ {(0.1, 'ensemble_disagreement'): {'ece': array([0.097519  , 0.11666844, 0.16171861, 0.20036006, 0.20511631,
+                        │                              0.22377989...
+                        └ <function compute_bootstrap_cis at 0x7193a5e7d3f0>
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_3/gen_art/eval_id2_it3__opus/eval.py", line 303, in compute_bootstrap_cis
+    maf_mean, maf_ci_lo, maf_ci_hi = block_bootstrap_mean_ci(maf_values)
+    │         │                      │                       └ array([0.9878801565793435, 0.9581648301246256, 1.0009979605946888,
+    │         │                      │                                1.0131930825459083, 1.026372225120269, 1.0013536928...
+    │         │                      └ <function block_bootstrap_mean_ci at 0x7193a5e7d5a0>
+    │         └ 1.0105049581629755
+    └ 1.0493348920500827
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_3/gen_art/eval_id2_it3__opus/eval.py", line 197, in block_bootstrap_mean_ci
+    orig_mean = float(np.mean(arr))
+                      │  │    └ array([0.9878801565793435, 0.9581648301246256, 1.0009979605946888,
+                      │  │             1.0131930825459083, 1.026372225120269, 1.0013536928...
+                      │  └ <function mean at 0x7193c8b7aa70>
+                      └ <module 'numpy' from '/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_3/gen_ar...
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_3/gen_art/eval_id2_it3__opus/.venv/lib/python3.10/site-packages/numpy/_core/fromnumeric.py", line 3860, in mean
+    return _methods._mean(a, axis=axis, dtype=dtype,
+           │        │     │       │           └ None
+           │        │     │       └ None
+           │        │     └ array([0.9878801565793435, 0.9581648301246256, 1.0009979605946888,
+           │        │              1.0131930825459083, 1.026372225120269, 1.0013536928...
+           │        └ <function _mean at 0x7193c8b757e0>
+           └ <module 'numpy._core._methods' from '/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loo...
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_3/gen_art/eval_id2_it3__opus/.venv/lib/python3.10/site-packages/numpy/_core/_methods.py", line 135, in _mean
+    ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+          │       │    │     │      │    │               └ True
+          │       │    │     │      │    └ False
+          │       │    │     │      └ None
+          │       │    │     └ None
+          │       │    └ None
+          │       └ array([0.9878801565793435, 0.9581648301246256, 1.0009979605946888,
+          │                1.0131930825459083, 1.026372225120269, 1.0013536928...
+          └ <built-in method reduce of numpy.ufunc object at 0x7193cb073340>
+
+TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'
+2026-02-16 02:45:47.644 | INFO     | __main__:main:1592 - ============================================================
+2026-02-16 02:45:47.644 | INFO     | __main__:main:1593 - MAF Framework Statistical Evaluation — Starting
+2026-02-16 02:45:47.644 | INFO     | __main__:main:1594 - ============================================================
+2026-02-16 02:45:47.644 | INFO     | __main__:load_cls_data:88 - Loading classification data from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_method_out.json
+2026-02-16 02:45:47.650 | INFO     | __main__:load_cls_data:121 - Loaded 15 (fb, method) combinations for classification
+2026-02-16 02:45:47.650 | INFO     | __main__:load_reg_data:133 - Loading regression data from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id2_it2__opus/full_method_out.json
+2026-02-16 02:45:47.655 | INFO     | __main__:load_reg_data:172 - Loaded 12 (fb, method) combinations for regression
+2026-02-16 02:45:47.656 | INFO     | __main__:compute_bootstrap_cis:250 - Computing bootstrap confidence intervals...
+2026-02-16 02:46:25.153 | INFO     | __main__:compute_bootstrap_cis:352 - Bootstrap CIs done. 2/48 non-overlapping CI pairs
+2026-02-16 02:46:25.153 | INFO     | __main__:compute_friedman_nemenyi:368 - Computing Friedman + Nemenyi ranking tests...
+2026-02-16 02:46:25.155 | INFO     | __main__:compute_friedman_nemenyi:568 - Friedman tests done. CLS p=0.0427, REG p=0.0421
+2026-02-16 02:46:25.155 | INFO     | __main__:compute_phase_transitions:648 - Computing phase transition analysis...
+2026-02-16 02:46:25.403 | INFO     | __main__:compute_phase_transitions:707 - Phase transitions done. Mean CP-MAF diff: 9.62962962962963
+2026-02-16 02:46:25.403 | INFO     | __main__:compute_exponential_rates:743 - Computing exponential growth rates...
+2026-02-16 02:46:25.406 | INFO     | __main__:compute_exponential_rates:791 - Exponential growth rates done.
+2026-02-16 02:46:25.407 | INFO     | __main__:compute_nonmonotonicity:803 - Computing non-monotonicity investigation...
+2026-02-16 02:46:25.409 | INFO     | __main__:compute_nonmonotonicity:909 - Non-monotonicity investigation done.
+2026-02-16 02:46:25.409 | INFO     | __main__:compute_maf_agreement:921 - Computing empirical-vs-theoretical MAF agreement...
+2026-02-16 02:46:25.412 | INFO     | __main__:compute_maf_agreement:1055 - MAF agreement done. Global Pearson r = -0.13485663
+2026-02-16 02:46:25.412 | INFO     | __main__:compute_verdict:1072 - Computing hypothesis success criteria verdicts...
+2026-02-16 02:46:25.412 | INFO     | __main__:compute_verdict:1191 - Verdict: Partially confirmed (2/4 criteria)
+2026-02-16 02:46:25.412 | INFO     | __main__:compute_effect_sizes:1217 - Computing effect sizes...
+2026-02-16 02:46:25.413 | INFO     | __main__:compute_effect_sizes:1290 - Effect sizes done.
+2026-02-16 02:46:25.413 | INFO     | __main__:build_output:1356 - Building output JSON...
+2026-02-16 02:46:25.414 | ERROR    | __main__:<module>:1670 - An error has been caught in function '<module>', process 'MainProcess' (279864), thread 'MainThread' (136279010395968):
+Traceback (most recent call last):
+
+> File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_3/gen_art/eval_id2_it3__opus/eval.py", line 1670, in <module>
+    main()
+    └ <function main at 0x7bf1c833f6d0>
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_3/gen_art/eval_id2_it3__opus/eval.py", line 1633, in main
+    output = build_output(
+             └ <function build_output at 0x7bf1c833f5b0>
+
+  File "/home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_3/gen_art/eval_id2_it3__opus/eval.py", line 1491, in build_output
+    "output": json.dumps({
+              │    └ <function dumps at 0x7bf1ed52e5f0>
+              └ <module 'json' from '/home/adrian/.local/share/uv/python/cpython-3.10.19-linux-x86_64-gnu/lib/python3.10/json/__init__.py'>
+
+  File "/home/adrian/.local/share/uv/python/cpython-3.10.19-linux-x86_64-gnu/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+           │                │      └ {'maf_by_feedback': {0.1: 1.0322537192048138, 0.3: 1.0391921279381715, 0.6: 1.051030297577884}, 'quadratic_fit': {'a': 0.0095...
+           │                └ <function JSONEncoder.encode at 0x7bf1ed5716c0>
+           └ <json.encoder.JSONEncoder object at 0x7bf1ed5818a0>
+  File "/home/adrian/.local/share/uv/python/cpython-3.10.19-linux-x86_64-gnu/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             │    │          └ {'maf_by_feedback': {0.1: 1.0322537192048138, 0.3: 1.0391921279381715, 0.6: 1.051030297577884}, 'quadratic_fit': {'a': 0.0095...
+             │    └ <function JSONEncoder.iterencode at 0x7bf1ed573880>
+             └ <json.encoder.JSONEncoder object at 0x7bf1ed5818a0>
+  File "/home/adrian/.local/share/uv/python/cpython-3.10.19-linux-x86_64-gnu/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+           │           └ {'maf_by_feedback': {0.1: 1.0322537192048138, 0.3: 1.0391921279381715, 0.6: 1.051030297577884}, 'quadratic_fit': {'a': 0.0095...
+           └ <_json.Encoder object at 0x7bf1c83954e0>
+  File "/home/adrian/.local/share/uv/python/cpython-3.10.19-linux-x86_64-gnu/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+
+TypeError: Object of type bool is not JSON serializable
+2026-02-16 02:47:38.356 | INFO     | __main__:main:1615 - ============================================================
+2026-02-16 02:47:38.356 | INFO     | __main__:main:1616 - MAF Framework Statistical Evaluation — Starting
+2026-02-16 02:47:38.357 | INFO     | __main__:main:1617 - ============================================================
+2026-02-16 02:47:38.357 | INFO     | __main__:load_cls_data:88 - Loading classification data from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_method_out.json
+2026-02-16 02:47:38.362 | INFO     | __main__:load_cls_data:121 - Loaded 15 (fb, method) combinations for classification
+2026-02-16 02:47:38.362 | INFO     | __main__:load_reg_data:133 - Loading regression data from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id2_it2__opus/full_method_out.json
+2026-02-16 02:47:38.367 | INFO     | __main__:load_reg_data:172 - Loaded 12 (fb, method) combinations for regression
+2026-02-16 02:47:38.368 | INFO     | __main__:compute_bootstrap_cis:250 - Computing bootstrap confidence intervals...
+2026-02-16 02:48:11.499 | INFO     | __main__:compute_bootstrap_cis:352 - Bootstrap CIs done. 2/48 non-overlapping CI pairs
+2026-02-16 02:48:11.499 | INFO     | __main__:compute_friedman_nemenyi:368 - Computing Friedman + Nemenyi ranking tests...
+2026-02-16 02:48:11.501 | INFO     | __main__:compute_friedman_nemenyi:568 - Friedman tests done. CLS p=0.0427, REG p=0.0421
+2026-02-16 02:48:11.501 | INFO     | __main__:compute_phase_transitions:648 - Computing phase transition analysis...
+2026-02-16 02:48:11.726 | INFO     | __main__:compute_phase_transitions:707 - Phase transitions done. Mean CP-MAF diff: 9.62962962962963
+2026-02-16 02:48:11.726 | INFO     | __main__:compute_exponential_rates:743 - Computing exponential growth rates...
+2026-02-16 02:48:11.728 | INFO     | __main__:compute_exponential_rates:791 - Exponential growth rates done.
+2026-02-16 02:48:11.728 | INFO     | __main__:compute_nonmonotonicity:803 - Computing non-monotonicity investigation...
+2026-02-16 02:48:11.730 | INFO     | __main__:compute_nonmonotonicity:909 - Non-monotonicity investigation done.
+2026-02-16 02:48:11.730 | INFO     | __main__:compute_maf_agreement:921 - Computing empirical-vs-theoretical MAF agreement...
+2026-02-16 02:48:11.733 | INFO     | __main__:compute_maf_agreement:1055 - MAF agreement done. Global Pearson r = -0.13485663
+2026-02-16 02:48:11.733 | INFO     | __main__:compute_verdict:1072 - Computing hypothesis success criteria verdicts...
+2026-02-16 02:48:11.733 | INFO     | __main__:compute_verdict:1191 - Verdict: Partially confirmed (2/4 criteria)
+2026-02-16 02:48:11.733 | INFO     | __main__:compute_effect_sizes:1217 - Computing effect sizes...
+2026-02-16 02:48:11.734 | INFO     | __main__:compute_effect_sizes:1290 - Effect sizes done.
+2026-02-16 02:48:11.735 | INFO     | __main__:build_output:1379 - Building output JSON...
+2026-02-16 02:48:11.748 | INFO     | __main__:main:1672 - Saved evaluation output to /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_3/gen_art/eval_id2_it3__opus/eval_out.json
+2026-02-16 02:48:11.748 | INFO     | __main__:main:1675 - ============================================================
+2026-02-16 02:48:11.748 | INFO     | __main__:main:1676 - KEY RESULTS SUMMARY
+2026-02-16 02:48:11.748 | INFO     | __main__:main:1677 - ============================================================
+2026-02-16 02:48:11.748 | INFO     | __main__:main:1679 - Criteria passed: 2/4
+2026-02-16 02:48:11.749 | INFO     | __main__:main:1680 - Global Pearson r (emp-vs-theo MAF): -0.13485663
+2026-02-16 02:48:11.749 | INFO     | __main__:main:1681 - CLS Friedman p: 0.04273457
+2026-02-16 02:48:11.749 | INFO     | __main__:main:1682 - REG Friedman p: 0.04205418
+2026-02-16 02:48:11.749 | INFO     | __main__:main:1683 - Mean CP-MAF diff: 9.6296
+2026-02-16 02:48:11.749 | INFO     | __main__:main:1684 - Mean |Cohen's d|: 956690876242592.1
+2026-02-16 02:48:11.749 | INFO     | __main__:main:1687 - VERDICT: Partially confirmed
+2026-02-16 02:48:11.749 | INFO     | __main__:main:1688 -   2/4 criteria passed. C1(phase transition): PASS, C2(different MAF): PASS, C3(ordering): FAIL, C4(emp-theo corr): FAIL.
+2026-02-16 02:48:11.749 | INFO     | __main__:main:1689 - ============================================================
+2026-02-16 02:48:45.119 | INFO     | __main__:main:1629 - ============================================================
+2026-02-16 02:48:45.119 | INFO     | __main__:main:1630 - MAF Framework Statistical Evaluation — Starting
+2026-02-16 02:48:45.119 | INFO     | __main__:main:1631 - ============================================================
+2026-02-16 02:48:45.119 | INFO     | __main__:load_cls_data:88 - Loading classification data from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id1_it2__opus/full_method_out.json
+2026-02-16 02:48:45.125 | INFO     | __main__:load_cls_data:121 - Loaded 15 (fb, method) combinations for classification
+2026-02-16 02:48:45.125 | INFO     | __main__:load_reg_data:133 - Loading regression data from /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_2/gen_art/exp_id2_it2__opus/full_method_out.json
+2026-02-16 02:48:45.132 | INFO     | __main__:load_reg_data:172 - Loaded 12 (fb, method) combinations for regression
+2026-02-16 02:48:45.132 | INFO     | __main__:compute_bootstrap_cis:250 - Computing bootstrap confidence intervals...
+2026-02-16 02:49:17.828 | INFO     | __main__:compute_bootstrap_cis:352 - Bootstrap CIs done. 2/48 non-overlapping CI pairs
+2026-02-16 02:49:17.828 | INFO     | __main__:compute_friedman_nemenyi:368 - Computing Friedman + Nemenyi ranking tests...
+2026-02-16 02:49:17.832 | INFO     | __main__:compute_friedman_nemenyi:568 - Friedman tests done. CLS p=0.0427, REG p=0.0421
+2026-02-16 02:49:17.832 | INFO     | __main__:compute_phase_transitions:648 - Computing phase transition analysis...
+2026-02-16 02:49:18.130 | INFO     | __main__:compute_phase_transitions:707 - Phase transitions done. Mean CP-MAF diff: 9.62962962962963
+2026-02-16 02:49:18.130 | INFO     | __main__:compute_exponential_rates:743 - Computing exponential growth rates...
+2026-02-16 02:49:18.133 | INFO     | __main__:compute_exponential_rates:791 - Exponential growth rates done.
+2026-02-16 02:49:18.133 | INFO     | __main__:compute_nonmonotonicity:803 - Computing non-monotonicity investigation...
+2026-02-16 02:49:18.136 | INFO     | __main__:compute_nonmonotonicity:909 - Non-monotonicity investigation done.
+2026-02-16 02:49:18.136 | INFO     | __main__:compute_maf_agreement:921 - Computing empirical-vs-theoretical MAF agreement...
+2026-02-16 02:49:18.139 | INFO     | __main__:compute_maf_agreement:1055 - MAF agreement done. Global Pearson r = -0.13485663
+2026-02-16 02:49:18.139 | INFO     | __main__:compute_verdict:1072 - Computing hypothesis success criteria verdicts...
+2026-02-16 02:49:18.140 | INFO     | __main__:compute_verdict:1191 - Verdict: Partially confirmed (2/4 criteria)
+2026-02-16 02:49:18.140 | INFO     | __main__:compute_effect_sizes:1217 - Computing effect sizes...
+2026-02-16 02:49:18.141 | INFO     | __main__:compute_effect_sizes:1304 - Effect sizes done.
+2026-02-16 02:49:18.141 | INFO     | __main__:build_output:1393 - Building output JSON...
+2026-02-16 02:49:18.144 | INFO     | __main__:main:1686 - Saved evaluation output to /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_3/gen_art/eval_id2_it3__opus/eval_out.json
+2026-02-16 02:49:18.144 | INFO     | __main__:main:1689 - ============================================================
+2026-02-16 02:49:18.144 | INFO     | __main__:main:1690 - KEY RESULTS SUMMARY
+2026-02-16 02:49:18.144 | INFO     | __main__:main:1691 - ============================================================
+2026-02-16 02:49:18.144 | INFO     | __main__:main:1693 - Criteria passed: 2/4
+2026-02-16 02:49:18.144 | INFO     | __main__:main:1694 - Global Pearson r (emp-vs-theo MAF): -0.13485663
+2026-02-16 02:49:18.144 | INFO     | __main__:main:1695 - CLS Friedman p: 0.04273457
+2026-02-16 02:49:18.144 | INFO     | __main__:main:1696 - REG Friedman p: 0.04205418
+2026-02-16 02:49:18.144 | INFO     | __main__:main:1697 - Mean CP-MAF diff: 9.6296
+2026-02-16 02:49:18.144 | INFO     | __main__:main:1698 - Mean |Cohen's d|: 32.331098
+2026-02-16 02:49:18.145 | INFO     | __main__:main:1701 - VERDICT: Partially confirmed
+2026-02-16 02:49:18.145 | INFO     | __main__:main:1702 -   2/4 criteria passed. C1(phase transition): PASS, C2(different MAF): PASS, C3(ordering): FAIL, C4(emp-theo corr): FAIL.
+2026-02-16 02:49:18.145 | INFO     | __main__:main:1703 - ============================================================

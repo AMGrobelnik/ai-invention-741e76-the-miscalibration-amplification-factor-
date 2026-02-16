@@ -1,0 +1,242 @@
+\begin{thebibliography}{30}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adam et~al.(2022)Adam, Chang, Haibe{-}Kains, and Goldenberg]{Adam2022}
+George{-}Alexandru Adam, Chun{-}Hao~Kingsley Chang, Benjamin Haibe{-}Kains, and
+  Anna Goldenberg.
+\newblock Error amplification when updating deployed machine learning models.
+\newblock In \emph{Proceedings of the Machine Learning for Healthcare
+  Conference, {MLHC} 2022, 5-6 August 2022, Durham, NC, {USA}}, volume 182 of
+  \emph{Proceedings of Machine Learning Research}, pages 715--740. {PMLR},
+  2022.
+
+\bibitem[Angelopoulos and Bates(2023)]{Angelopoulos2023}
+Anastasios~N. Angelopoulos and Stephen Bates.
+\newblock Conformal prediction: {A} gentle introduction.
+\newblock \emph{Foundations and Trends in Machine Learning}, 16\penalty0
+  (4):\penalty0 494--591, 2023.
+\newblock \doi{10.1561/2200000101}.
+
+\bibitem[Banach(1922)]{Banach1922}
+Stefan Banach.
+\newblock Sur les op\'{e}rations dans les ensembles abstraits et leur
+  application aux \'{e}quations int\'{e}grales.
+\newblock \emph{Fundamenta Mathematicae}, 3\penalty0 (1):\penalty0 133--181,
+  1922.
+
+\bibitem[Bertrand et~al.(2024)Bertrand, Bose, Duplessis, Jiralerspong, and
+  Gidel]{Bertrand2024}
+Quentin Bertrand, Avishek~Joey Bose, Alexandre Duplessis, Marco Jiralerspong,
+  and Gauthier Gidel.
+\newblock On the stability of iterative retraining of generative models on
+  their own data.
+\newblock In \emph{The Twelfth International Conference on Learning
+  Representations, {ICLR} 2024, Vienna, Austria, May 7-11, 2024}.
+  OpenReview.net, 2024.
+
+\bibitem[Blasiok and Nakkiran(2024)]{Blasiok2024}
+Jaroslaw Blasiok and Preetum Nakkiran.
+\newblock Smooth {ECE}: Principled reliability diagrams via kernel smoothing.
+\newblock In \emph{The Twelfth International Conference on Learning
+  Representations, {ICLR} 2024, Vienna, Austria, May 7-11, 2024}.
+  OpenReview.net, 2024.
+
+\bibitem[Blasiok et~al.(2023)Blasiok, Gopalan, Hu, and Nakkiran]{Blasiok2023}
+Jaroslaw Blasiok, Parikshit Gopalan, Lunjia Hu, and Preetum Nakkiran.
+\newblock A unifying theory of distance from calibration.
+\newblock In \emph{Proceedings of the 55th Annual {ACM} Symposium on Theory of
+  Computing, {STOC} 2023, Orlando, FL, USA, June 20-23, 2023}, pages
+  1727--1740. {ACM}, 2023.
+\newblock \doi{10.1145/3564246.3585182}.
+
+\bibitem[Chen et~al.(2024)Chen, Tang, Ho, and Liu]{Chen2024}
+Yatong Chen, Wei Tang, Chien{-}Ju Ho, and Yang Liu.
+\newblock Performative prediction with bandit feedback: Learning through
+  reparameterization.
+\newblock In \emph{Forty-first International Conference on Machine Learning,
+  {ICML} 2024, Vienna, Austria, July 21-27, 2024}, volume 235 of
+  \emph{Proceedings of Machine Learning Research}, pages 7298--7324. {PMLR},
+  2024.
+
+\bibitem[Diekmann et~al.(1990)Diekmann, Heesterbeek, and Metz]{Diekmann1990}
+Otto Diekmann, J.~A.~P. Heesterbeek, and Johan A.~J. Metz.
+\newblock On the definition and the computation of the basic reproduction ratio
+  {$R_0$} in models for infectious diseases in heterogeneous populations.
+\newblock \emph{Journal of Mathematical Biology}, 28\penalty0 (4):\penalty0
+  365--382, 1990.
+
+\bibitem[Dobriban and Fan(2025)]{Dobriban2025}
+Edgar Dobriban and Yixuan Fan.
+\newblock Optimal and provable calibration in high-dimensional binary
+  classification.
+\newblock \emph{CoRR}, abs/2502.15131, 2025.
+
+\bibitem[Fannjiang et~al.(2022)Fannjiang, Bates, Angelopoulos, Listgarten, and
+  Jordan]{Fannjiang2022}
+Clara Fannjiang, Stephen Bates, Anastasios~N. Angelopoulos, Jennifer
+  Listgarten, and Michael~I. Jordan.
+\newblock Conformal prediction under feedback covariate shift for biomolecular
+  design.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 119\penalty0
+  (43):\penalty0 e2204569119, 2022.
+\newblock \doi{10.1073/pnas.2204569119}.
+
+\bibitem[Gal and Ghahramani(2016)]{Gal2016}
+Yarin Gal and Zoubin Ghahramani.
+\newblock Dropout as a {B}ayesian approximation: Representing model uncertainty
+  in deep learning.
+\newblock In \emph{Proceedings of the 33rd International Conference on Machine
+  Learning, {ICML} 2016, New York City, NY, USA, June 19-24, 2016}, volume~48
+  of \emph{{JMLR} Workshop and Conference Proceedings}, pages 1050--1059.
+  JMLR.org, 2016.
+
+\bibitem[Gibbs and Cand{\`{e}}s(2021)]{Gibbs2021}
+Isaac Gibbs and Emmanuel~J. Cand{\`{e}}s.
+\newblock Adaptive conformal inference under distribution shift.
+\newblock In \emph{Advances in Neural Information Processing Systems 34: Annual
+  Conference on Neural Information Processing Systems 2021, NeurIPS 2021,
+  December 6-14, 2021, virtual}, pages 1660--1672, 2021.
+
+\bibitem[Gibbs and Cand{\`{e}}s(2024)]{Gibbs2024}
+Isaac Gibbs and Emmanuel~J. Cand{\`{e}}s.
+\newblock Conformal inference for online prediction with arbitrary distribution
+  shifts.
+\newblock \emph{Journal of Machine Learning Research}, 25:\penalty0
+  162:1--162:36, 2024.
+
+\bibitem[Guo et~al.(2017)Guo, Pleiss, Sun, and Weinberger]{Guo2017}
+Chuan Guo, Geoff Pleiss, Yu~Sun, and Kilian~Q. Weinberger.
+\newblock On calibration of modern neural networks.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning, {ICML} 2017, Sydney, NSW, Australia, 6-11 August 2017}, volume~70
+  of \emph{Proceedings of Machine Learning Research}, pages 1321--1330. {PMLR},
+  2017.
+
+\bibitem[Gupta and Ramdas(2023)]{Gupta2023}
+Chirag Gupta and Aaditya Ramdas.
+\newblock Online {P}latt scaling with calibeating.
+\newblock In \emph{International Conference on Machine Learning, {ICML} 2023,
+  23-29 July 2023, Honolulu, Hawaii, {USA}}, volume 202 of \emph{Proceedings of
+  Machine Learning Research}, pages 12182--12204. {PMLR}, 2023.
+
+\bibitem[Kehrenberg et~al.(2026)Kehrenberg, Sanguino, Lozano, and
+  Quadrianto]{PerformativeSurvey2025}
+Thomas Kehrenberg, Javier Sanguino, Jose~A. Lozano, and Novi Quadrianto.
+\newblock Dissecting performative prediction: {A} comprehensive survey.
+\newblock \emph{CoRR}, abs/2602.10176, 2026.
+
+\bibitem[Lakshminarayanan et~al.(2017)Lakshminarayanan, Pritzel, and
+  Blundell]{Lakshminarayanan2017}
+Balaji Lakshminarayanan, Alexander Pritzel, and Charles Blundell.
+\newblock Simple and scalable predictive uncertainty estimation using deep
+  ensembles.
+\newblock In \emph{Advances in Neural Information Processing Systems 30: Annual
+  Conference on Neural Information Processing Systems 2017, December 4-9, 2017,
+  Long Beach, CA, {USA}}, pages 6402--6413, 2017.
+
+\bibitem[Li et~al.(2025)Li, Chen, Mao, Lei, and Deng]{Li2025}
+Victor Li, Baiting Chen, Yuzhen Mao, Qi~Lei, and Zhun Deng.
+\newblock Performative risk control: Calibrating models for reliable deployment
+  under performativity.
+\newblock \emph{CoRR}, abs/2505.24097, 2025.
+
+\bibitem[Mendler{-}D{\"{u}}nner et~al.(2020)Mendler{-}D{\"{u}}nner, Perdomo,
+  Zrnic, and Hardt]{Mendler2020}
+Celestine Mendler{-}D{\"{u}}nner, Juan~C. Perdomo, Tijana Zrnic, and Moritz
+  Hardt.
+\newblock Stochastic optimization for performative prediction.
+\newblock In \emph{Advances in Neural Information Processing Systems 33: Annual
+  Conference on Neural Information Processing Systems 2020, NeurIPS 2020,
+  December 6-12, 2020, virtual}, 2020.
+
+\bibitem[Minderer et~al.(2021)Minderer, Djolonga, Romijnders, Hubis, Zhai,
+  Houlsby, Tran, and Lucic]{Minderer2021}
+Matthias Minderer, Josip Djolonga, Rob Romijnders, Frances Hubis, Xiaohua Zhai,
+  Neil Houlsby, Dustin Tran, and Mario Lucic.
+\newblock Revisiting the calibration of modern neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems 34: Annual
+  Conference on Neural Information Processing Systems 2021, NeurIPS 2021,
+  December 6-14, 2021, virtual}, pages 15682--15694, 2021.
+
+\bibitem[Naeini et~al.(2015)Naeini, Cooper, and Hauskrecht]{Naeini2015}
+Mahdi~Pakdaman Naeini, Gregory~F. Cooper, and Milos Hauskrecht.
+\newblock Obtaining well calibrated probabilities using {B}ayesian binning.
+\newblock In \emph{Proceedings of the Twenty-Ninth {AAAI} Conference on
+  Artificial Intelligence}, pages 2901--2907. {AAAI} Press, 2015.
+\newblock \doi{10.1609/aaai.v29i1.9602}.
+
+\bibitem[Ovadia et~al.(2019)Ovadia, Fertig, Ren, Nado, Sculley, Nowozin,
+  Dillon, Lakshminarayanan, and Snoek]{Ovadia2019}
+Yaniv Ovadia, Emily Fertig, Jie Ren, Zachary Nado, David Sculley, Sebastian
+  Nowozin, Joshua~V. Dillon, Balaji Lakshminarayanan, and Jasper Snoek.
+\newblock Can you trust your model's uncertainty? {E}valuating predictive
+  uncertainty under dataset shift.
+\newblock In \emph{Advances in Neural Information Processing Systems 32: Annual
+  Conference on Neural Information Processing Systems 2019, NeurIPS 2019,
+  December 8-14, 2019, Vancouver, BC, Canada}, pages 13969--13980, 2019.
+
+\bibitem[Perdomo et~al.(2020)Perdomo, Zrnic, Mendler{-}D{\"{u}}nner, and
+  Hardt]{Perdomo2020}
+Juan~C. Perdomo, Tijana Zrnic, Celestine Mendler{-}D{\"{u}}nner, and Moritz
+  Hardt.
+\newblock Performative prediction.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning, {ICML} 2020, 13-18 July 2020, Virtual Event}, volume 119 of
+  \emph{Proceedings of Machine Learning Research}, pages 7599--7609. {PMLR},
+  2020.
+
+\bibitem[Platt(1999)]{Platt1999}
+John Platt.
+\newblock Probabilistic outputs for support vector machines and comparisons to
+  regularized likelihood methods.
+\newblock In \emph{Advances in Large Margin Classifiers}, pages 61--74. MIT
+  Press, 1999.
+
+\bibitem[Shumailov et~al.(2023)Shumailov, Shumaylov, Zhao, Gal, Papernot, and
+  Anderson]{Shumailov2023}
+Ilia Shumailov, Zakhar Shumaylov, Yiren Zhao, Yarin Gal, Nicolas Papernot, and
+  Ross~J. Anderson.
+\newblock The curse of recursion: Training on generated data makes models
+  forget.
+\newblock \emph{CoRR}, abs/2305.17493, 2023.
+
+\bibitem[Shumailov et~al.(2024)Shumailov, Shumaylov, Zhao, Papernot, Anderson,
+  and Gal]{Shumailov2024}
+Ilia Shumailov, Zakhar Shumaylov, Yiren Zhao, Nicolas Papernot, Ross~J.
+  Anderson, and Yarin Gal.
+\newblock {AI} models collapse when trained on recursively generated data.
+\newblock \emph{Nature}, 631\penalty0 (8022):\penalty0 755--759, 2024.
+\newblock \doi{10.1038/s41586-024-07566-y}.
+
+\bibitem[Taori and Hashimoto(2023)]{Taori2023}
+Rohan Taori and Tatsunori Hashimoto.
+\newblock Data feedback loops: Model-driven amplification of dataset biases.
+\newblock In \emph{International Conference on Machine Learning, {ICML} 2023,
+  23-29 July 2023, Honolulu, Hawaii, {USA}}, volume 202 of \emph{Proceedings of
+  Machine Learning Research}, pages 33883--33920. {PMLR}, 2023.
+
+\bibitem[Vovk et~al.(2005)Vovk, Gammerman, and Shafer]{Vovk2005}
+Vladimir Vovk, Alexander Gammerman, and Glenn Shafer.
+\newblock \emph{Algorithmic Learning in a Random World}.
+\newblock Springer, 2005.
+
+\bibitem[Zadrozny and Elkan(2002)]{Zadrozny2002}
+Bianca Zadrozny and Charles Elkan.
+\newblock Transforming classifier scores into accurate multiclass probability
+  estimates.
+\newblock In \emph{Proceedings of the Eighth {ACM} {SIGKDD} International
+  Conference on Knowledge Discovery and Data Mining}, pages 694--699. {ACM},
+  2002.
+\newblock \doi{10.1145/775047.775151}.
+
+\bibitem[Zhang(2002)]{Zhang2002}
+Cun-Hui Zhang.
+\newblock Risk bounds in isotonic regression.
+\newblock \emph{Annals of Statistics}, 30\penalty0 (2):\penalty0 528--555,
+  2002.
+
+\end{thebibliography}

@@ -1,0 +1,573 @@
+2026-02-16 07:11:02.176 | INFO     | __main__:main:1059 - ============================================================
+2026-02-16 07:11:02.176 | INFO     | __main__:main:1060 - MAF Real-World Validation Experiment
+2026-02-16 07:11:02.176 | INFO     | __main__:main:1061 - ============================================================
+2026-02-16 07:11:02.176 | INFO     | __main__:main:1062 - MAX_EXAMPLES=50, N_ROUNDS=3
+2026-02-16 07:11:02.176 | INFO     | __main__:main:1063 - JACOBIAN_K=2, JACOBIAN_ROUNDS=[1]
+2026-02-16 07:11:02.176 | INFO     | __main__:main:1064 - SKIP_JACOBIAN=True
+2026-02-16 07:11:02.176 | INFO     | __main__:load_research_dependencies:78 - Loaded research_id1 parameters: gamma=0.005, h=0.02, K=10
+2026-02-16 07:11:02.177 | INFO     | __main__:load_research_dependencies:89 - Loaded research_id3 baselines: ACI MAF≈0.995, ensemble MAF>1
+2026-02-16 07:11:02.177 | INFO     | __main__:load_data:163 - Loading datasets from dependency workspace...
+2026-02-16 07:11:02.838 | INFO     | __main__:load_data:174 -   Loaded 12307 examples from full_data_out_1.json
+2026-02-16 07:11:02.838 | INFO     | __main__:load_data:187 - Total raw examples loaded: 12307
+2026-02-16 07:11:02.841 | INFO     | __main__:load_data:198 - Limited to 50 per dataset, total: 50
+2026-02-16 07:11:02.844 | INFO     | __main__:parse_examples_to_arrays:150 -   diabetes_readmission: train=26, cal=8, test=16, features=150
+2026-02-16 07:11:02.880 | INFO     | __main__:main:1074 - Datasets available: ['diabetes_readmission']
+2026-02-16 07:11:02.880 | WARNING  | __main__:main:1081 -   diabetes_readmission/cal has only 8 samples — may be insufficient for meaningful results
+2026-02-16 07:11:02.880 | INFO     | __main__:main:1095 - 
+==================================================
+2026-02-16 07:11:02.880 | INFO     | __main__:main:1096 - Dataset: diabetes_readmission
+2026-02-16 07:11:02.880 | INFO     | __main__:main:1097 -   train=(26, 150), cal=(8, 150), test=(16, 150)
+2026-02-16 07:11:02.881 | INFO     | __main__:main:1100 -   Train label dist: 0.308 positive
+2026-02-16 07:11:02.881 | INFO     | __main__:main:1112 - 
+--- Experiment: diabetes_readmission_strength_0.1 ---
+2026-02-16 07:11:06.251 | INFO     | __main__:run_experiment:778 -   Round 0/3 (3.4s) flip_rate=0.000 | ECE: ensemble_disagreement=0.2538, conformal_aci=0.3087, platt_scaling=0.1877, bootstrap_calibration=0.1448, uncalibrated_baseline=0.3087
+2026-02-16 07:11:13.096 | INFO     | __main__:run_experiment:778 -   Round 2/3 (3.6s) flip_rate=0.038 | ECE: ensemble_disagreement=0.2750, conformal_aci=0.4162, platt_scaling=0.1923, bootstrap_calibration=0.2315, uncalibrated_baseline=0.4162
+2026-02-16 07:11:13.096 | INFO     | __main__:run_experiment:784 -   Experiment total time: 10.2s
+2026-02-16 07:11:13.098 | INFO     | __main__:main:1135 -   Total elapsed: 10s
+2026-02-16 07:11:13.098 | INFO     | __main__:main:1112 - 
+--- Experiment: diabetes_readmission_strength_0.3 ---
+2026-02-16 07:11:16.596 | INFO     | __main__:run_experiment:778 -   Round 0/3 (3.5s) flip_rate=0.000 | ECE: ensemble_disagreement=0.2538, conformal_aci=0.3087, platt_scaling=0.1877, bootstrap_calibration=0.1448, uncalibrated_baseline=0.3087
+2026-02-16 07:11:24.479 | INFO     | __main__:run_experiment:778 -   Round 2/3 (4.2s) flip_rate=0.077 | ECE: ensemble_disagreement=0.4016, conformal_aci=0.3100, platt_scaling=0.3875, bootstrap_calibration=0.1976, uncalibrated_baseline=0.3100
+2026-02-16 07:11:24.479 | INFO     | __main__:run_experiment:784 -   Experiment total time: 11.4s
+2026-02-16 07:11:24.481 | INFO     | __main__:main:1135 -   Total elapsed: 22s
+2026-02-16 07:11:24.482 | INFO     | __main__:main:1112 - 
+--- Experiment: diabetes_readmission_strength_0.6 ---
+2026-02-16 07:11:28.289 | INFO     | __main__:run_experiment:778 -   Round 0/3 (3.8s) flip_rate=0.000 | ECE: ensemble_disagreement=0.2538, conformal_aci=0.3087, platt_scaling=0.1877, bootstrap_calibration=0.1448, uncalibrated_baseline=0.3087
+2026-02-16 07:11:35.068 | INFO     | __main__:run_experiment:778 -   Round 2/3 (3.4s) flip_rate=0.154 | ECE: ensemble_disagreement=0.4185, conformal_aci=0.3912, platt_scaling=0.3032, bootstrap_calibration=0.2514, uncalibrated_baseline=0.3912
+2026-02-16 07:11:35.068 | INFO     | __main__:run_experiment:784 -   Experiment total time: 10.6s
+2026-02-16 07:11:35.069 | INFO     | __main__:main:1135 -   Total elapsed: 32s
+2026-02-16 07:11:35.070 | INFO     | __main__:main:1145 - 
+All experiments completed in 32.2s
+2026-02-16 07:11:35.070 | INFO     | __main__:main:1148 - Computing summary statistics...
+2026-02-16 07:11:35.070 | INFO     | __main__:main:1157 - Formatting output for schema...
+2026-02-16 07:11:35.072 | INFO     | __main__:main:1167 - Results written to /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id1_it4__opus/method_out.json
+2026-02-16 07:11:35.072 | INFO     | __main__:main:1168 - Output file size: 32.3 KB
+2026-02-16 07:11:35.072 | INFO     | __main__:main:1171 - 
+============================================================
+2026-02-16 07:11:35.072 | INFO     | __main__:main:1172 - KEY FINDINGS
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1173 - ============================================================
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1177 - Method robustness ranking (lower MAF = more stable):
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1179 -   conformal_aci: mean_MAF=1.0710 (±0.0723)
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1179 -   uncalibrated_baseline: mean_MAF=1.0710 (±0.0723)
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1179 -   ensemble_disagreement: mean_MAF=1.2413 (±0.1623)
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1179 -   platt_scaling: mean_MAF=1.3872 (±0.3456)
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1179 -   bootstrap_calibration: mean_MAF=1.3999 (±0.1847)
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1186 - 
+diabetes_readmission_strength_0.1:
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1187 -   ACI empirical MAF=1.0870 (theoretical=0.995, match=True)
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1191 -   Ensemble empirical MAF=1.0209 (theoretical >1, match=True)
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1195 -   Ordering correct (ACI < ensemble): False
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1186 - 
+diabetes_readmission_strength_0.3:
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1187 -   ACI empirical MAF=0.9755 (theoretical=0.995, match=True)
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1191 -   Ensemble empirical MAF=1.2960 (theoretical >1, match=True)
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1195 -   Ordering correct (ACI < ensemble): True
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1186 - 
+diabetes_readmission_strength_0.6:
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1187 -   ACI empirical MAF=1.1504 (theoretical=0.995, match=False)
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1191 -   Ensemble empirical MAF=1.4069 (theoretical >1, match=True)
+2026-02-16 07:11:35.073 | INFO     | __main__:main:1195 -   Ordering correct (ACI < ensemble): True
+2026-02-16 07:11:35.074 | SUCCESS  | __main__:main:1206 - Experiment complete!
+2026-02-16 07:12:27.584 | INFO     | __main__:main:1086 - ============================================================
+2026-02-16 07:12:27.586 | INFO     | __main__:main:1087 - MAF Real-World Validation Experiment
+2026-02-16 07:12:27.587 | INFO     | __main__:main:1088 - ============================================================
+2026-02-16 07:12:27.587 | INFO     | __main__:main:1089 - MAX_EXAMPLES=500, N_ROUNDS=5
+2026-02-16 07:12:27.588 | INFO     | __main__:main:1090 - JACOBIAN_K=5, JACOBIAN_ROUNDS=[10, 30]
+2026-02-16 07:12:27.588 | INFO     | __main__:main:1091 - SKIP_JACOBIAN=True
+2026-02-16 07:12:27.589 | INFO     | __main__:load_research_dependencies:78 - Loaded research_id1 parameters: gamma=0.005, h=0.02, K=10
+2026-02-16 07:12:27.590 | INFO     | __main__:load_research_dependencies:89 - Loaded research_id3 baselines: ACI MAF≈0.995, ensemble MAF>1
+2026-02-16 07:12:27.591 | INFO     | __main__:load_data:163 - Loading datasets from dependency workspace...
+2026-02-16 07:12:28.338 | INFO     | __main__:load_data:183 -   Loaded 12307 examples from full_data_out_1.json ({'diabetes_readmission'})
+2026-02-16 07:12:29.015 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_2.json ({'diabetes_readmission'})
+2026-02-16 07:12:29.608 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_3.json ({'diabetes_readmission'})
+2026-02-16 07:12:30.275 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_4.json ({'diabetes_readmission'})
+2026-02-16 07:12:30.937 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_5.json ({'diabetes_readmission'})
+2026-02-16 07:12:31.651 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_6.json ({'diabetes_readmission'})
+2026-02-16 07:12:32.417 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_7.json ({'diabetes_readmission'})
+2026-02-16 07:12:33.045 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_8.json ({'diabetes_readmission'})
+2026-02-16 07:12:33.913 | INFO     | __main__:load_data:183 -   Loaded 80039 examples from full_data_out_9.json ({'give_me_some_credit', 'diabetes_readmission'})
+2026-02-16 07:12:33.941 | INFO     | __main__:load_data:203 -   All datasets have 500 examples, stopping file loading
+2026-02-16 07:12:33.943 | INFO     | __main__:load_data:212 - Per-dataset counts: diabetes_readmission=500, give_me_some_credit=500
+2026-02-16 07:12:33.943 | INFO     | __main__:load_data:225 - Total examples to process: 1000
+2026-02-16 07:12:33.975 | INFO     | __main__:parse_examples_to_arrays:150 -   diabetes_readmission: train=287, cal=90, test=123, features=150
+2026-02-16 07:12:33.976 | INFO     | __main__:parse_examples_to_arrays:150 -   give_me_some_credit: train=293, cal=98, test=109, features=10
+2026-02-16 07:12:34.029 | INFO     | __main__:main:1101 - Datasets available: ['diabetes_readmission', 'give_me_some_credit']
+2026-02-16 07:12:34.030 | INFO     | __main__:main:1122 - 
+==================================================
+2026-02-16 07:12:34.030 | INFO     | __main__:main:1123 - Dataset: diabetes_readmission
+2026-02-16 07:12:34.031 | INFO     | __main__:main:1124 -   train=(287, 150), cal=(90, 150), test=(123, 150)
+2026-02-16 07:12:34.031 | INFO     | __main__:main:1127 -   Train label dist: 0.474 positive
+2026-02-16 07:12:34.031 | INFO     | __main__:main:1139 - 
+--- Experiment: diabetes_readmission_strength_0.1 ---
+2026-02-16 07:12:39.042 | INFO     | __main__:run_experiment:805 -   Round 0/5 (5.0s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0824, conformal_aci=0.0941, platt_scaling=0.0677, bootstrap_calibration=0.0415, uncalibrated_baseline=0.0941
+2026-02-16 07:13:00.662 | INFO     | __main__:run_experiment:805 -   Round 4/5 (5.3s) flip_rate=0.094 | ECE: ensemble_disagreement=0.1384, conformal_aci=0.1938, platt_scaling=0.1393, bootstrap_calibration=0.1705, uncalibrated_baseline=0.1938
+2026-02-16 07:13:00.663 | INFO     | __main__:run_experiment:811 -   Experiment total time: 26.6s
+2026-02-16 07:13:00.681 | INFO     | __main__:main:1162 -   Total elapsed: 27s
+2026-02-16 07:13:00.681 | INFO     | __main__:main:1139 - 
+--- Experiment: diabetes_readmission_strength_0.3 ---
+2026-02-16 07:13:06.151 | INFO     | __main__:run_experiment:805 -   Round 0/5 (5.5s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0824, conformal_aci=0.0941, platt_scaling=0.0677, bootstrap_calibration=0.0415, uncalibrated_baseline=0.0941
+2026-02-16 07:13:23.892 | INFO     | __main__:run_experiment:805 -   Round 4/5 (3.9s) flip_rate=0.209 | ECE: ensemble_disagreement=0.2464, conformal_aci=0.2453, platt_scaling=0.2543, bootstrap_calibration=0.2396, uncalibrated_baseline=0.2453
+2026-02-16 07:13:23.893 | INFO     | __main__:run_experiment:811 -   Experiment total time: 23.2s
+2026-02-16 07:13:23.896 | INFO     | __main__:main:1162 -   Total elapsed: 50s
+2026-02-16 07:13:23.897 | INFO     | __main__:main:1139 - 
+--- Experiment: diabetes_readmission_strength_0.6 ---
+2026-02-16 07:13:27.913 | INFO     | __main__:run_experiment:805 -   Round 0/5 (4.0s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0824, conformal_aci=0.0941, platt_scaling=0.0677, bootstrap_calibration=0.0415, uncalibrated_baseline=0.0941
+2026-02-16 07:13:43.771 | INFO     | __main__:run_experiment:805 -   Round 4/5 (3.9s) flip_rate=0.286 | ECE: ensemble_disagreement=0.3273, conformal_aci=0.3256, platt_scaling=0.3330, bootstrap_calibration=0.3113, uncalibrated_baseline=0.3256
+2026-02-16 07:13:43.772 | INFO     | __main__:run_experiment:811 -   Experiment total time: 19.9s
+2026-02-16 07:13:43.774 | INFO     | __main__:main:1162 -   Total elapsed: 70s
+2026-02-16 07:13:43.774 | INFO     | __main__:main:1122 - 
+==================================================
+2026-02-16 07:13:43.775 | INFO     | __main__:main:1123 - Dataset: give_me_some_credit
+2026-02-16 07:13:43.775 | INFO     | __main__:main:1124 -   train=(293, 10), cal=(98, 10), test=(109, 10)
+2026-02-16 07:13:43.775 | INFO     | __main__:main:1127 -   Train label dist: 0.058 positive
+2026-02-16 07:13:43.775 | INFO     | __main__:main:1139 - 
+--- Experiment: give_me_some_credit_strength_0.1 ---
+2026-02-16 07:13:47.692 | INFO     | __main__:run_experiment:805 -   Round 0/5 (3.9s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0320, conformal_aci=0.0527, platt_scaling=0.0291, bootstrap_calibration=0.0329, uncalibrated_baseline=0.0527
+2026-02-16 07:14:03.512 | INFO     | __main__:run_experiment:805 -   Round 4/5 (3.9s) flip_rate=0.014 | ECE: ensemble_disagreement=0.0317, conformal_aci=0.0350, platt_scaling=0.0179, bootstrap_calibration=0.0263, uncalibrated_baseline=0.0350
+2026-02-16 07:14:03.512 | INFO     | __main__:run_experiment:811 -   Experiment total time: 19.7s
+2026-02-16 07:14:03.514 | INFO     | __main__:main:1162 -   Total elapsed: 89s
+2026-02-16 07:14:03.515 | INFO     | __main__:main:1139 - 
+--- Experiment: give_me_some_credit_strength_0.3 ---
+2026-02-16 07:14:08.943 | INFO     | __main__:run_experiment:805 -   Round 0/5 (5.4s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0320, conformal_aci=0.0527, platt_scaling=0.0291, bootstrap_calibration=0.0329, uncalibrated_baseline=0.0527
+2026-02-16 07:14:32.074 | INFO     | __main__:run_experiment:805 -   Round 4/5 (6.0s) flip_rate=0.027 | ECE: ensemble_disagreement=0.0262, conformal_aci=0.0223, platt_scaling=0.0037, bootstrap_calibration=0.0346, uncalibrated_baseline=0.0223
+2026-02-16 07:14:32.074 | INFO     | __main__:run_experiment:811 -   Experiment total time: 28.6s
+2026-02-16 07:14:32.077 | INFO     | __main__:main:1162 -   Total elapsed: 118s
+2026-02-16 07:14:32.077 | INFO     | __main__:main:1139 - 
+--- Experiment: give_me_some_credit_strength_0.6 ---
+2026-02-16 07:14:37.536 | INFO     | __main__:run_experiment:805 -   Round 0/5 (5.5s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0320, conformal_aci=0.0527, platt_scaling=0.0291, bootstrap_calibration=0.0329, uncalibrated_baseline=0.0527
+2026-02-16 07:14:59.746 | INFO     | __main__:run_experiment:805 -   Round 4/5 (5.8s) flip_rate=0.048 | ECE: ensemble_disagreement=0.0273, conformal_aci=0.0249, platt_scaling=0.0138, bootstrap_calibration=0.0170, uncalibrated_baseline=0.0249
+2026-02-16 07:14:59.746 | INFO     | __main__:run_experiment:811 -   Experiment total time: 27.7s
+2026-02-16 07:14:59.749 | INFO     | __main__:main:1162 -   Total elapsed: 146s
+2026-02-16 07:14:59.749 | INFO     | __main__:main:1172 - 
+All experiments completed in 145.7s
+2026-02-16 07:14:59.750 | INFO     | __main__:main:1175 - Computing summary statistics...
+2026-02-16 07:14:59.751 | INFO     | __main__:main:1184 - Formatting output for schema...
+2026-02-16 07:14:59.760 | INFO     | __main__:main:1194 - Results written to /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id1_it4__opus/method_out.json
+2026-02-16 07:14:59.760 | INFO     | __main__:main:1195 - Output file size: 90.4 KB
+2026-02-16 07:14:59.760 | INFO     | __main__:main:1198 - 
+============================================================
+2026-02-16 07:14:59.760 | INFO     | __main__:main:1199 - KEY FINDINGS
+2026-02-16 07:14:59.760 | INFO     | __main__:main:1200 - ============================================================
+2026-02-16 07:14:59.761 | INFO     | __main__:main:1204 - Method robustness ranking (lower MAF = more stable):
+2026-02-16 07:14:59.761 | INFO     | __main__:main:1206 -   conformal_aci: mean_MAF=1.1195 (±0.3579)
+2026-02-16 07:14:59.761 | INFO     | __main__:main:1206 -   uncalibrated_baseline: mean_MAF=1.1195 (±0.3579)
+2026-02-16 07:14:59.761 | INFO     | __main__:main:1206 -   ensemble_disagreement: mean_MAF=1.2064 (±0.3174)
+2026-02-16 07:14:59.761 | INFO     | __main__:main:1206 -   platt_scaling: mean_MAF=1.2178 (±0.4884)
+2026-02-16 07:14:59.761 | INFO     | __main__:main:1206 -   bootstrap_calibration: mean_MAF=1.9677 (±0.9874)
+2026-02-16 07:14:59.761 | INFO     | __main__:main:1213 - 
+diabetes_readmission_strength_0.1:
+2026-02-16 07:14:59.761 | INFO     | __main__:main:1214 -   ACI empirical MAF=1.2261 (theoretical=0.995, match=False)
+2026-02-16 07:14:59.761 | INFO     | __main__:main:1218 -   Ensemble empirical MAF=1.1499 (theoretical >1, match=True)
+2026-02-16 07:14:59.761 | INFO     | __main__:main:1222 -   Ordering correct (ACI < ensemble): False
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1213 - 
+diabetes_readmission_strength_0.3:
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1214 -   ACI empirical MAF=1.4892 (theoretical=0.995, match=False)
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1218 -   Ensemble empirical MAF=1.4856 (theoretical >1, match=True)
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1222 -   Ordering correct (ACI < ensemble): False
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1213 - 
+diabetes_readmission_strength_0.6:
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1214 -   ACI empirical MAF=1.6483 (theoretical=0.995, match=False)
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1218 -   Ensemble empirical MAF=1.7693 (theoretical >1, match=True)
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1222 -   Ordering correct (ACI < ensemble): True
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1213 - 
+give_me_some_credit_strength_0.1:
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1214 -   ACI empirical MAF=0.8358 (theoretical=0.995, match=False)
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1218 -   Ensemble empirical MAF=0.9281 (theoretical >1, match=False)
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1222 -   Ordering correct (ACI < ensemble): True
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1213 - 
+give_me_some_credit_strength_0.3:
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1214 -   ACI empirical MAF=0.7554 (theoretical=0.995, match=False)
+2026-02-16 07:14:59.762 | INFO     | __main__:main:1218 -   Ensemble empirical MAF=0.9629 (theoretical >1, match=False)
+2026-02-16 07:14:59.763 | INFO     | __main__:main:1222 -   Ordering correct (ACI < ensemble): True
+2026-02-16 07:14:59.763 | INFO     | __main__:main:1213 - 
+give_me_some_credit_strength_0.6:
+2026-02-16 07:14:59.763 | INFO     | __main__:main:1214 -   ACI empirical MAF=0.7620 (theoretical=0.995, match=False)
+2026-02-16 07:14:59.763 | INFO     | __main__:main:1218 -   Ensemble empirical MAF=0.9427 (theoretical >1, match=False)
+2026-02-16 07:14:59.763 | INFO     | __main__:main:1222 -   Ordering correct (ACI < ensemble): True
+2026-02-16 07:14:59.763 | SUCCESS  | __main__:main:1233 - Experiment complete!
+2026-02-16 07:15:19.237 | INFO     | __main__:main:1086 - ============================================================
+2026-02-16 07:15:19.238 | INFO     | __main__:main:1087 - MAF Real-World Validation Experiment
+2026-02-16 07:15:19.238 | INFO     | __main__:main:1088 - ============================================================
+2026-02-16 07:15:19.238 | INFO     | __main__:main:1089 - MAX_EXAMPLES=2000, N_ROUNDS=10
+2026-02-16 07:15:19.238 | INFO     | __main__:main:1090 - JACOBIAN_K=5, JACOBIAN_ROUNDS=[10, 30]
+2026-02-16 07:15:19.238 | INFO     | __main__:main:1091 - SKIP_JACOBIAN=True
+2026-02-16 07:15:19.239 | INFO     | __main__:load_research_dependencies:78 - Loaded research_id1 parameters: gamma=0.005, h=0.02, K=10
+2026-02-16 07:15:19.239 | INFO     | __main__:load_research_dependencies:89 - Loaded research_id3 baselines: ACI MAF≈0.995, ensemble MAF>1
+2026-02-16 07:15:19.239 | INFO     | __main__:load_data:163 - Loading datasets from dependency workspace...
+2026-02-16 07:15:19.996 | INFO     | __main__:load_data:183 -   Loaded 12307 examples from full_data_out_1.json ({'diabetes_readmission'})
+2026-02-16 07:15:20.647 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_2.json ({'diabetes_readmission'})
+2026-02-16 07:15:21.251 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_3.json ({'diabetes_readmission'})
+2026-02-16 07:15:21.841 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_4.json ({'diabetes_readmission'})
+2026-02-16 07:15:22.490 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_5.json ({'diabetes_readmission'})
+2026-02-16 07:15:23.089 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_6.json ({'diabetes_readmission'})
+2026-02-16 07:15:23.716 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_7.json ({'diabetes_readmission'})
+2026-02-16 07:15:24.303 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_8.json ({'diabetes_readmission'})
+2026-02-16 07:15:25.095 | INFO     | __main__:load_data:183 -   Loaded 80039 examples from full_data_out_9.json ({'diabetes_readmission', 'give_me_some_credit'})
+2026-02-16 07:15:25.108 | INFO     | __main__:load_data:203 -   All datasets have 2000 examples, stopping file loading
+2026-02-16 07:15:25.108 | INFO     | __main__:load_data:212 - Per-dataset counts: diabetes_readmission=2000, give_me_some_credit=2000
+2026-02-16 07:15:25.108 | INFO     | __main__:load_data:225 - Total examples to process: 4000
+2026-02-16 07:15:25.258 | INFO     | __main__:parse_examples_to_arrays:150 -   diabetes_readmission: train=1184, cal=389, test=427, features=150
+2026-02-16 07:15:25.260 | INFO     | __main__:parse_examples_to_arrays:150 -   give_me_some_credit: train=1210, cal=393, test=397, features=10
+2026-02-16 07:15:25.317 | INFO     | __main__:main:1101 - Datasets available: ['diabetes_readmission', 'give_me_some_credit']
+2026-02-16 07:15:25.317 | INFO     | __main__:main:1122 - 
+==================================================
+2026-02-16 07:15:25.317 | INFO     | __main__:main:1123 - Dataset: diabetes_readmission
+2026-02-16 07:15:25.318 | INFO     | __main__:main:1124 -   train=(1184, 150), cal=(389, 150), test=(427, 150)
+2026-02-16 07:15:25.318 | INFO     | __main__:main:1127 -   Train label dist: 0.454 positive
+2026-02-16 07:15:25.318 | INFO     | __main__:main:1139 - 
+--- Experiment: diabetes_readmission_strength_0.1 ---
+2026-02-16 07:15:30.509 | INFO     | __main__:run_experiment:805 -   Round 0/10 (5.2s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0632, conformal_aci=0.0587, platt_scaling=0.0617, bootstrap_calibration=0.0767, uncalibrated_baseline=0.0587
+2026-02-16 07:16:22.188 | INFO     | __main__:run_experiment:805 -   Round 9/10 (7.4s) flip_rate=0.140 | ECE: ensemble_disagreement=0.1953, conformal_aci=0.1968, platt_scaling=0.1945, bootstrap_calibration=0.2107, uncalibrated_baseline=0.1968
+2026-02-16 07:16:22.188 | INFO     | __main__:run_experiment:811 -   Experiment total time: 56.9s
+2026-02-16 07:16:22.195 | INFO     | __main__:main:1162 -   Total elapsed: 57s
+2026-02-16 07:16:22.203 | INFO     | __main__:main:1139 - 
+--- Experiment: diabetes_readmission_strength_0.3 ---
+2026-02-16 07:16:29.027 | INFO     | __main__:run_experiment:805 -   Round 0/10 (6.8s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0632, conformal_aci=0.0587, platt_scaling=0.0617, bootstrap_calibration=0.0767, uncalibrated_baseline=0.0587
+2026-02-16 07:17:31.178 | INFO     | __main__:run_experiment:805 -   Round 9/10 (6.6s) flip_rate=0.272 | ECE: ensemble_disagreement=0.3274, conformal_aci=0.3332, platt_scaling=0.3263, bootstrap_calibration=0.3312, uncalibrated_baseline=0.3332
+2026-02-16 07:17:31.179 | INFO     | __main__:run_experiment:811 -   Experiment total time: 69.0s
+2026-02-16 07:17:31.183 | INFO     | __main__:main:1162 -   Total elapsed: 126s
+2026-02-16 07:17:31.191 | INFO     | __main__:main:1139 - 
+--- Experiment: diabetes_readmission_strength_0.6 ---
+2026-02-16 07:17:37.023 | INFO     | __main__:run_experiment:805 -   Round 0/10 (5.8s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0632, conformal_aci=0.0587, platt_scaling=0.0617, bootstrap_calibration=0.0767, uncalibrated_baseline=0.0587
+2026-02-16 07:18:26.229 | INFO     | __main__:run_experiment:805 -   Round 9/10 (5.6s) flip_rate=0.343 | ECE: ensemble_disagreement=0.3923, conformal_aci=0.3894, platt_scaling=0.3924, bootstrap_calibration=0.3973, uncalibrated_baseline=0.3894
+2026-02-16 07:18:26.229 | INFO     | __main__:run_experiment:811 -   Experiment total time: 55.0s
+2026-02-16 07:18:26.233 | INFO     | __main__:main:1162 -   Total elapsed: 181s
+2026-02-16 07:18:26.233 | INFO     | __main__:main:1122 - 
+==================================================
+2026-02-16 07:18:26.234 | INFO     | __main__:main:1123 - Dataset: give_me_some_credit
+2026-02-16 07:18:26.234 | INFO     | __main__:main:1124 -   train=(1210, 10), cal=(393, 10), test=(397, 10)
+2026-02-16 07:18:26.234 | INFO     | __main__:main:1127 -   Train label dist: 0.060 positive
+2026-02-16 07:18:26.234 | INFO     | __main__:main:1139 - 
+--- Experiment: give_me_some_credit_strength_0.1 ---
+2026-02-16 07:18:32.999 | INFO     | __main__:run_experiment:805 -   Round 0/10 (6.8s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0109, conformal_aci=0.0211, platt_scaling=0.0293, bootstrap_calibration=0.0069, uncalibrated_baseline=0.0211
+2026-02-16 07:19:32.559 | INFO     | __main__:run_experiment:805 -   Round 9/10 (6.3s) flip_rate=0.026 | ECE: ensemble_disagreement=0.0223, conformal_aci=0.0228, platt_scaling=0.0134, bootstrap_calibration=0.0172, uncalibrated_baseline=0.0228
+2026-02-16 07:19:32.559 | INFO     | __main__:run_experiment:811 -   Experiment total time: 66.3s
+2026-02-16 07:19:32.562 | INFO     | __main__:main:1162 -   Total elapsed: 247s
+2026-02-16 07:19:32.564 | INFO     | __main__:main:1139 - 
+--- Experiment: give_me_some_credit_strength_0.3 ---
+2026-02-16 07:19:39.175 | INFO     | __main__:run_experiment:805 -   Round 0/10 (6.6s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0109, conformal_aci=0.0211, platt_scaling=0.0293, bootstrap_calibration=0.0069, uncalibrated_baseline=0.0211
+2026-02-16 07:20:29.655 | INFO     | __main__:run_experiment:805 -   Round 9/10 (5.3s) flip_rate=0.048 | ECE: ensemble_disagreement=0.0371, conformal_aci=0.0340, platt_scaling=0.0311, bootstrap_calibration=0.0441, uncalibrated_baseline=0.0340
+2026-02-16 07:20:29.655 | INFO     | __main__:run_experiment:811 -   Experiment total time: 57.1s
+2026-02-16 07:20:29.657 | INFO     | __main__:main:1162 -   Total elapsed: 304s
+2026-02-16 07:20:29.659 | INFO     | __main__:main:1139 - 
+--- Experiment: give_me_some_credit_strength_0.6 ---
+2026-02-16 07:20:34.746 | INFO     | __main__:run_experiment:805 -   Round 0/10 (5.1s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0109, conformal_aci=0.0211, platt_scaling=0.0293, bootstrap_calibration=0.0069, uncalibrated_baseline=0.0211
+2026-02-16 07:21:29.105 | WARNING  | __main__:run_experiment:788 -   Method platt_scaling failed at round 9: Requesting 3-fold cross-validation but provided less than 3 examples for at least one class.
+2026-02-16 07:21:29.106 | WARNING  | __main__:run_experiment:788 -   Method bootstrap_calibration failed at round 9: The least populated class in y has only 1 member, which is too few. The minimum number of groups for any class cannot be less than 2.
+2026-02-16 07:21:29.469 | INFO     | __main__:run_experiment:805 -   Round 9/10 (2.9s) flip_rate=0.059 | ECE: ensemble_disagreement=0.0412, conformal_aci=0.0414, platt_scaling=nan, bootstrap_calibration=nan, uncalibrated_baseline=0.0414
+2026-02-16 07:21:29.469 | INFO     | __main__:run_experiment:811 -   Experiment total time: 59.8s
+2026-02-16 07:21:29.471 | INFO     | __main__:main:1162 -   Total elapsed: 364s
+2026-02-16 07:21:29.471 | INFO     | __main__:main:1172 - 
+All experiments completed in 364.2s
+2026-02-16 07:21:29.471 | INFO     | __main__:main:1175 - Computing summary statistics...
+2026-02-16 07:21:29.473 | INFO     | __main__:main:1184 - Formatting output for schema...
+2026-02-16 07:21:29.490 | INFO     | __main__:main:1194 - Results written to /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id1_it4__opus/method_out.json
+2026-02-16 07:21:29.494 | INFO     | __main__:main:1195 - Output file size: 163.5 KB
+2026-02-16 07:21:29.495 | INFO     | __main__:main:1198 - 
+============================================================
+2026-02-16 07:21:29.496 | INFO     | __main__:main:1199 - KEY FINDINGS
+2026-02-16 07:21:29.496 | INFO     | __main__:main:1200 - ============================================================
+2026-02-16 07:21:29.497 | INFO     | __main__:main:1204 - Method robustness ranking (lower MAF = more stable):
+2026-02-16 07:21:29.498 | INFO     | __main__:main:1206 -   platt_scaling: mean_MAF=1.2052 (±0.2336)
+2026-02-16 07:21:29.498 | INFO     | __main__:main:1206 -   conformal_aci: mean_MAF=1.2386 (±0.2364)
+2026-02-16 07:21:29.499 | INFO     | __main__:main:1206 -   uncalibrated_baseline: mean_MAF=1.2386 (±0.2364)
+2026-02-16 07:21:29.500 | INFO     | __main__:main:1206 -   ensemble_disagreement: mean_MAF=1.2843 (±0.1618)
+2026-02-16 07:21:29.500 | INFO     | __main__:main:1206 -   bootstrap_calibration: mean_MAF=1.3819 (±0.1023)
+2026-02-16 07:21:29.501 | INFO     | __main__:main:1213 - 
+diabetes_readmission_strength_0.1:
+2026-02-16 07:21:29.502 | INFO     | __main__:main:1214 -   ACI empirical MAF=1.2333 (theoretical=0.995, match=False)
+2026-02-16 07:21:29.502 | INFO     | __main__:main:1218 -   Ensemble empirical MAF=1.2041 (theoretical >1, match=True)
+2026-02-16 07:21:29.503 | INFO     | __main__:main:1222 -   Ordering correct (ACI < ensemble): False
+2026-02-16 07:21:29.504 | INFO     | __main__:main:1213 - 
+diabetes_readmission_strength_0.3:
+2026-02-16 07:21:29.504 | INFO     | __main__:main:1214 -   ACI empirical MAF=1.4469 (theoretical=0.995, match=False)
+2026-02-16 07:21:29.505 | INFO     | __main__:main:1218 -   Ensemble empirical MAF=1.4015 (theoretical >1, match=True)
+2026-02-16 07:21:29.506 | INFO     | __main__:main:1222 -   Ordering correct (ACI < ensemble): False
+2026-02-16 07:21:29.506 | INFO     | __main__:main:1213 - 
+diabetes_readmission_strength_0.6:
+2026-02-16 07:21:29.507 | INFO     | __main__:main:1214 -   ACI empirical MAF=1.6398 (theoretical=0.995, match=False)
+2026-02-16 07:21:29.508 | INFO     | __main__:main:1218 -   Ensemble empirical MAF=1.5758 (theoretical >1, match=True)
+2026-02-16 07:21:29.508 | INFO     | __main__:main:1222 -   Ordering correct (ACI < ensemble): False
+2026-02-16 07:21:29.509 | INFO     | __main__:main:1213 - 
+give_me_some_credit_strength_0.1:
+2026-02-16 07:21:29.510 | INFO     | __main__:main:1214 -   ACI empirical MAF=0.9703 (theoretical=0.995, match=True)
+2026-02-16 07:21:29.513 | INFO     | __main__:main:1218 -   Ensemble empirical MAF=1.0972 (theoretical >1, match=True)
+2026-02-16 07:21:29.514 | INFO     | __main__:main:1222 -   Ordering correct (ACI < ensemble): True
+2026-02-16 07:21:29.514 | INFO     | __main__:main:1213 - 
+give_me_some_credit_strength_0.3:
+2026-02-16 07:21:29.525 | INFO     | __main__:main:1214 -   ACI empirical MAF=1.0351 (theoretical=0.995, match=True)
+2026-02-16 07:21:29.526 | INFO     | __main__:main:1218 -   Ensemble empirical MAF=1.1544 (theoretical >1, match=True)
+2026-02-16 07:21:29.527 | INFO     | __main__:main:1222 -   Ordering correct (ACI < ensemble): True
+2026-02-16 07:21:29.527 | INFO     | __main__:main:1213 - 
+give_me_some_credit_strength_0.6:
+2026-02-16 07:21:29.527 | INFO     | __main__:main:1214 -   ACI empirical MAF=1.1063 (theoretical=0.995, match=True)
+2026-02-16 07:21:29.528 | INFO     | __main__:main:1218 -   Ensemble empirical MAF=1.2726 (theoretical >1, match=True)
+2026-02-16 07:21:29.528 | INFO     | __main__:main:1222 -   Ordering correct (ACI < ensemble): True
+2026-02-16 07:21:29.528 | INFO     | __main__:main:1226 - 
+  Ensemble diversity (diabetes_readmission_strength_0.1): initial_corr=0.583 → final_corr=0.513 (Δ=-0.070)
+2026-02-16 07:21:29.528 | INFO     | __main__:main:1226 - 
+  Ensemble diversity (diabetes_readmission_strength_0.3): initial_corr=0.585 → final_corr=0.477 (Δ=-0.107)
+2026-02-16 07:21:29.528 | INFO     | __main__:main:1226 - 
+  Ensemble diversity (diabetes_readmission_strength_0.6): initial_corr=0.532 → final_corr=0.385 (Δ=-0.146)
+2026-02-16 07:21:29.528 | INFO     | __main__:main:1226 - 
+  Ensemble diversity (give_me_some_credit_strength_0.1): initial_corr=0.705 → final_corr=0.594 (Δ=-0.112)
+2026-02-16 07:21:29.528 | INFO     | __main__:main:1226 - 
+  Ensemble diversity (give_me_some_credit_strength_0.3): initial_corr=0.683 → final_corr=0.579 (Δ=-0.104)
+2026-02-16 07:21:29.528 | INFO     | __main__:main:1226 - 
+  Ensemble diversity (give_me_some_credit_strength_0.6): initial_corr=0.600 → final_corr=0.512 (Δ=-0.088)
+2026-02-16 07:21:29.528 | SUCCESS  | __main__:main:1233 - Experiment complete!
+2026-02-16 07:22:16.715 | INFO     | __main__:main:1136 - ============================================================
+2026-02-16 07:22:16.715 | INFO     | __main__:main:1137 - MAF Real-World Validation Experiment
+2026-02-16 07:22:16.715 | INFO     | __main__:main:1138 - ============================================================
+2026-02-16 07:22:16.715 | INFO     | __main__:main:1139 - MAX_EXAMPLES=5000, N_ROUNDS=50
+2026-02-16 07:22:16.715 | INFO     | __main__:main:1140 - JACOBIAN_K=3, JACOBIAN_ROUNDS=[10, 30]
+2026-02-16 07:22:16.715 | INFO     | __main__:main:1141 - SKIP_JACOBIAN=False
+2026-02-16 07:22:16.716 | INFO     | __main__:load_research_dependencies:78 - Loaded research_id1 parameters: gamma=0.005, h=0.02, K=10
+2026-02-16 07:22:16.716 | INFO     | __main__:load_research_dependencies:89 - Loaded research_id3 baselines: ACI MAF≈0.995, ensemble MAF>1
+2026-02-16 07:22:16.716 | INFO     | __main__:load_data:163 - Loading datasets from dependency workspace...
+2026-02-16 07:22:17.457 | INFO     | __main__:load_data:183 -   Loaded 12307 examples from full_data_out_1.json ({'diabetes_readmission'})
+2026-02-16 07:22:18.124 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_2.json ({'diabetes_readmission'})
+2026-02-16 07:22:18.723 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_3.json ({'diabetes_readmission'})
+2026-02-16 07:22:19.374 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_4.json ({'diabetes_readmission'})
+2026-02-16 07:22:20.137 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_5.json ({'diabetes_readmission'})
+2026-02-16 07:22:20.737 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_6.json ({'diabetes_readmission'})
+2026-02-16 07:22:21.341 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_7.json ({'diabetes_readmission'})
+2026-02-16 07:22:21.963 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_8.json ({'diabetes_readmission'})
+2026-02-16 07:22:22.826 | INFO     | __main__:load_data:183 -   Loaded 80039 examples from full_data_out_9.json ({'give_me_some_credit', 'diabetes_readmission'})
+2026-02-16 07:22:22.842 | INFO     | __main__:load_data:203 -   All datasets have 5000 examples, stopping file loading
+2026-02-16 07:22:22.842 | INFO     | __main__:load_data:212 - Per-dataset counts: diabetes_readmission=5000, give_me_some_credit=5000
+2026-02-16 07:22:22.843 | INFO     | __main__:load_data:225 - Total examples to process: 10000
+2026-02-16 07:22:23.164 | INFO     | __main__:parse_examples_to_arrays:150 -   diabetes_readmission: train=2978, cal=1022, test=1000, features=150
+2026-02-16 07:22:23.169 | INFO     | __main__:parse_examples_to_arrays:150 -   give_me_some_credit: train=3000, cal=990, test=1010, features=10
+2026-02-16 07:22:23.242 | INFO     | __main__:main:1151 - Datasets available: ['diabetes_readmission', 'give_me_some_credit']
+2026-02-16 07:22:23.242 | INFO     | __main__:main:1172 - 
+==================================================
+2026-02-16 07:22:23.242 | INFO     | __main__:main:1173 - Dataset: diabetes_readmission
+2026-02-16 07:22:23.242 | INFO     | __main__:main:1174 -   train=(2978, 150), cal=(1022, 150), test=(1000, 150)
+2026-02-16 07:22:23.242 | INFO     | __main__:main:1177 -   Train label dist: 0.471 positive
+2026-02-16 07:22:23.242 | INFO     | __main__:main:1189 - 
+--- Experiment: diabetes_readmission_strength_0.1 ---
+2026-02-16 07:22:30.506 | INFO     | __main__:run_experiment:855 -   Round 0/50 (7.3s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0267, conformal_aci=0.0146, platt_scaling=0.0137, bootstrap_calibration=0.0422, uncalibrated_baseline=0.0146
+2026-02-16 07:23:44.862 | DEBUG    | __main__:run_experiment:779 -   Jacobian MAF for ensemble_disagreement at round 10
+2026-02-16 07:26:10.954 | DEBUG    | __main__:run_experiment:779 -   Jacobian MAF for conformal_aci at round 10
+2026-02-16 07:26:36.457 | DEBUG    | __main__:run_experiment:779 -   Jacobian MAF for platt_scaling at round 10
+2026-02-16 07:28:03.679 | DEBUG    | __main__:run_experiment:779 -   Jacobian MAF for bootstrap_calibration at round 10
+2026-02-16 07:30:21.882 | INFO     | __main__:main:1138 - ============================================================
+2026-02-16 07:30:21.883 | INFO     | __main__:main:1139 - MAF Real-World Validation Experiment
+2026-02-16 07:30:21.884 | INFO     | __main__:main:1140 - ============================================================
+2026-02-16 07:30:21.884 | INFO     | __main__:main:1141 - MAX_EXAMPLES=2000, N_ROUNDS=50
+2026-02-16 07:30:21.885 | INFO     | __main__:main:1142 - JACOBIAN_K=2, JACOBIAN_ROUNDS=[15, 35]
+2026-02-16 07:30:21.886 | INFO     | __main__:main:1143 - SKIP_JACOBIAN=False
+2026-02-16 07:30:21.887 | INFO     | __main__:load_research_dependencies:78 - Loaded research_id1 parameters: gamma=0.005, h=0.02, K=10
+2026-02-16 07:30:21.895 | INFO     | __main__:load_research_dependencies:89 - Loaded research_id3 baselines: ACI MAF≈0.995, ensemble MAF>1
+2026-02-16 07:30:21.896 | INFO     | __main__:load_data:163 - Loading datasets from dependency workspace...
+2026-02-16 07:30:22.561 | INFO     | __main__:load_data:183 -   Loaded 12307 examples from full_data_out_1.json ({'diabetes_readmission'})
+2026-02-16 07:30:23.165 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_2.json ({'diabetes_readmission'})
+2026-02-16 07:30:23.822 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_3.json ({'diabetes_readmission'})
+2026-02-16 07:30:24.442 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_4.json ({'diabetes_readmission'})
+2026-02-16 07:30:25.151 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_5.json ({'diabetes_readmission'})
+2026-02-16 07:30:25.754 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_6.json ({'diabetes_readmission'})
+2026-02-16 07:30:26.372 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_7.json ({'diabetes_readmission'})
+2026-02-16 07:30:27.135 | INFO     | __main__:load_data:183 -   Loaded 12305 examples from full_data_out_8.json ({'diabetes_readmission'})
+2026-02-16 07:30:28.098 | INFO     | __main__:load_data:183 -   Loaded 80039 examples from full_data_out_9.json ({'give_me_some_credit', 'diabetes_readmission'})
+2026-02-16 07:30:28.121 | INFO     | __main__:load_data:203 -   All datasets have 2000 examples, stopping file loading
+2026-02-16 07:30:28.122 | INFO     | __main__:load_data:212 - Per-dataset counts: diabetes_readmission=2000, give_me_some_credit=2000
+2026-02-16 07:30:28.122 | INFO     | __main__:load_data:225 - Total examples to process: 4000
+2026-02-16 07:30:28.307 | INFO     | __main__:parse_examples_to_arrays:150 -   diabetes_readmission: train=1184, cal=389, test=427, features=150
+2026-02-16 07:30:28.309 | INFO     | __main__:parse_examples_to_arrays:150 -   give_me_some_credit: train=1210, cal=393, test=397, features=10
+2026-02-16 07:30:28.418 | INFO     | __main__:main:1153 - Datasets available: ['diabetes_readmission', 'give_me_some_credit']
+2026-02-16 07:30:28.419 | INFO     | __main__:main:1174 - 
+==================================================
+2026-02-16 07:30:28.420 | INFO     | __main__:main:1175 - Dataset: diabetes_readmission
+2026-02-16 07:30:28.421 | INFO     | __main__:main:1176 -   train=(1184, 150), cal=(389, 150), test=(427, 150)
+2026-02-16 07:30:28.421 | INFO     | __main__:main:1179 -   Train label dist: 0.454 positive
+2026-02-16 07:30:28.422 | INFO     | __main__:main:1191 - 
+--- Experiment: diabetes_readmission_strength_0.1 ---
+2026-02-16 07:30:34.993 | INFO     | __main__:run_experiment:857 -   Round 0/50 (6.6s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0632, conformal_aci=0.0587, platt_scaling=0.0617, bootstrap_calibration=0.0767, uncalibrated_baseline=0.0587
+2026-02-16 07:31:03.668 | INFO     | __main__:run_experiment:857 -   Round 5/50 (6.2s) flip_rate=0.094 | ECE: ensemble_disagreement=0.1531, conformal_aci=0.1458, platt_scaling=0.1494, bootstrap_calibration=0.1419, uncalibrated_baseline=0.1458
+2026-02-16 07:31:33.311 | INFO     | __main__:run_experiment:857 -   Round 10/50 (5.0s) flip_rate=0.150 | ECE: ensemble_disagreement=0.2071, conformal_aci=0.2063, platt_scaling=0.2057, bootstrap_calibration=0.1940, uncalibrated_baseline=0.2063
+2026-02-16 07:32:00.762 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for ensemble_disagreement at round 15
+2026-02-16 07:33:31.869 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for conformal_aci at round 15
+2026-02-16 07:33:54.804 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for uncalibrated_baseline at round 15
+2026-02-16 07:34:11.106 | INFO     | __main__:run_experiment:857 -   Round 15/50 (132.7s) flip_rate=0.187 | ECE: ensemble_disagreement=0.2441, conformal_aci=0.2466, platt_scaling=0.2414, bootstrap_calibration=0.2418, uncalibrated_baseline=0.2466
+2026-02-16 07:34:41.953 | INFO     | __main__:run_experiment:857 -   Round 20/50 (6.3s) flip_rate=0.215 | ECE: ensemble_disagreement=0.2713, conformal_aci=0.2697, platt_scaling=0.2661, bootstrap_calibration=0.2512, uncalibrated_baseline=0.2697
+2026-02-16 07:35:10.891 | INFO     | __main__:run_experiment:857 -   Round 25/50 (6.6s) flip_rate=0.247 | ECE: ensemble_disagreement=0.2989, conformal_aci=0.2929, platt_scaling=0.2975, bootstrap_calibration=0.3024, uncalibrated_baseline=0.2929
+2026-02-16 07:35:39.455 | INFO     | __main__:run_experiment:857 -   Round 30/50 (5.1s) flip_rate=0.269 | ECE: ensemble_disagreement=0.3224, conformal_aci=0.3248, platt_scaling=0.3198, bootstrap_calibration=0.3249, uncalibrated_baseline=0.3248
+2026-02-16 07:36:07.159 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for ensemble_disagreement at round 35
+2026-02-16 07:37:34.219 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for conformal_aci at round 35
+2026-02-16 07:37:55.747 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for uncalibrated_baseline at round 35
+2026-02-16 07:38:13.820 | INFO     | __main__:run_experiment:857 -   Round 35/50 (128.5s) flip_rate=0.282 | ECE: ensemble_disagreement=0.3360, conformal_aci=0.3370, platt_scaling=0.3321, bootstrap_calibration=0.3451, uncalibrated_baseline=0.3370
+2026-02-16 07:38:39.476 | INFO     | __main__:run_experiment:857 -   Round 40/50 (5.0s) flip_rate=0.300 | ECE: ensemble_disagreement=0.3540, conformal_aci=0.3494, platt_scaling=0.3499, bootstrap_calibration=0.3652, uncalibrated_baseline=0.3494
+2026-02-16 07:39:05.173 | INFO     | __main__:run_experiment:857 -   Round 45/50 (5.3s) flip_rate=0.311 | ECE: ensemble_disagreement=0.3617, conformal_aci=0.3668, platt_scaling=0.3606, bootstrap_calibration=0.3665, uncalibrated_baseline=0.3668
+2026-02-16 07:39:29.344 | INFO     | __main__:run_experiment:857 -   Round 49/50 (6.6s) flip_rate=0.318 | ECE: ensemble_disagreement=0.3704, conformal_aci=0.3688, platt_scaling=0.3670, bootstrap_calibration=0.3763, uncalibrated_baseline=0.3688
+2026-02-16 07:39:29.344 | INFO     | __main__:run_experiment:863 -   Experiment total time: 540.9s
+2026-02-16 07:39:29.349 | INFO     | __main__:main:1214 -   Total elapsed: 541s
+2026-02-16 07:39:29.350 | INFO     | __main__:main:1191 - 
+--- Experiment: diabetes_readmission_strength_0.3 ---
+2026-02-16 07:39:35.599 | INFO     | __main__:run_experiment:857 -   Round 0/50 (6.2s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0632, conformal_aci=0.0587, platt_scaling=0.0617, bootstrap_calibration=0.0767, uncalibrated_baseline=0.0587
+2026-02-16 07:40:07.544 | INFO     | __main__:run_experiment:857 -   Round 5/50 (7.0s) flip_rate=0.206 | ECE: ensemble_disagreement=0.2612, conformal_aci=0.2611, platt_scaling=0.2615, bootstrap_calibration=0.2517, uncalibrated_baseline=0.2611
+2026-02-16 07:40:38.312 | INFO     | __main__:run_experiment:857 -   Round 10/50 (5.4s) flip_rate=0.278 | ECE: ensemble_disagreement=0.3343, conformal_aci=0.3375, platt_scaling=0.3312, bootstrap_calibration=0.3481, uncalibrated_baseline=0.3375
+2026-02-16 07:41:01.064 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for ensemble_disagreement at round 15
+2026-02-16 07:42:31.307 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for conformal_aci at round 15
+2026-02-16 07:42:51.856 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for uncalibrated_baseline at round 15
+2026-02-16 07:43:06.612 | INFO     | __main__:run_experiment:857 -   Round 15/50 (127.4s) flip_rate=0.318 | ECE: ensemble_disagreement=0.3707, conformal_aci=0.3716, platt_scaling=0.3696, bootstrap_calibration=0.3757, uncalibrated_baseline=0.3716
+2026-02-16 07:43:33.446 | INFO     | __main__:run_experiment:857 -   Round 20/50 (5.4s) flip_rate=0.334 | ECE: ensemble_disagreement=0.3866, conformal_aci=0.3883, platt_scaling=0.3839, bootstrap_calibration=0.3776, uncalibrated_baseline=0.3883
+2026-02-16 07:44:00.768 | INFO     | __main__:run_experiment:857 -   Round 25/50 (6.4s) flip_rate=0.348 | ECE: ensemble_disagreement=0.4008, conformal_aci=0.3993, platt_scaling=0.3972, bootstrap_calibration=0.3990, uncalibrated_baseline=0.3993
+2026-02-16 07:44:33.235 | INFO     | __main__:run_experiment:857 -   Round 30/50 (6.6s) flip_rate=0.361 | ECE: ensemble_disagreement=0.4119, conformal_aci=0.4160, platt_scaling=0.4105, bootstrap_calibration=0.4122, uncalibrated_baseline=0.4160
+2026-02-16 07:45:01.311 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for ensemble_disagreement at round 35
+2026-02-16 07:46:24.348 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for conformal_aci at round 35
+2026-02-16 07:46:45.068 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for uncalibrated_baseline at round 35
+2026-02-16 07:47:02.136 | INFO     | __main__:run_experiment:857 -   Round 35/50 (122.9s) flip_rate=0.373 | ECE: ensemble_disagreement=0.4257, conformal_aci=0.4237, platt_scaling=0.4229, bootstrap_calibration=0.4195, uncalibrated_baseline=0.4237
+2026-02-16 07:47:34.767 | INFO     | __main__:run_experiment:857 -   Round 40/50 (6.1s) flip_rate=0.382 | ECE: ensemble_disagreement=0.4330, conformal_aci=0.4321, platt_scaling=0.4310, bootstrap_calibration=0.4321, uncalibrated_baseline=0.4321
+2026-02-16 07:48:01.089 | INFO     | __main__:run_experiment:857 -   Round 45/50 (5.2s) flip_rate=0.385 | ECE: ensemble_disagreement=0.4355, conformal_aci=0.4377, platt_scaling=0.4345, bootstrap_calibration=0.4324, uncalibrated_baseline=0.4377
+2026-02-16 07:48:22.152 | INFO     | __main__:run_experiment:857 -   Round 49/50 (5.3s) flip_rate=0.392 | ECE: ensemble_disagreement=0.4426, conformal_aci=0.4420, platt_scaling=0.4411, bootstrap_calibration=0.4444, uncalibrated_baseline=0.4420
+2026-02-16 07:48:22.153 | INFO     | __main__:run_experiment:863 -   Experiment total time: 532.8s
+2026-02-16 07:48:22.158 | INFO     | __main__:main:1214 -   Total elapsed: 1074s
+2026-02-16 07:48:22.160 | INFO     | __main__:main:1191 - 
+--- Experiment: diabetes_readmission_strength_0.6 ---
+2026-02-16 07:48:27.321 | INFO     | __main__:run_experiment:857 -   Round 0/50 (5.2s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0632, conformal_aci=0.0587, platt_scaling=0.0617, bootstrap_calibration=0.0767, uncalibrated_baseline=0.0587
+2026-02-16 07:48:57.901 | INFO     | __main__:run_experiment:857 -   Round 5/50 (6.9s) flip_rate=0.291 | ECE: ensemble_disagreement=0.3408, conformal_aci=0.3405, platt_scaling=0.3437, bootstrap_calibration=0.3562, uncalibrated_baseline=0.3405
+2026-02-16 07:49:29.574 | INFO     | __main__:run_experiment:857 -   Round 10/50 (6.6s) flip_rate=0.351 | ECE: ensemble_disagreement=0.4028, conformal_aci=0.4041, platt_scaling=0.4018, bootstrap_calibration=0.4029, uncalibrated_baseline=0.4041
+2026-02-16 07:49:56.102 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for ensemble_disagreement at round 15
+2026-02-16 07:51:21.662 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for conformal_aci at round 15
+2026-02-16 07:51:43.035 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for uncalibrated_baseline at round 15
+2026-02-16 07:52:00.723 | INFO     | __main__:run_experiment:857 -   Round 15/50 (126.5s) flip_rate=0.380 | ECE: ensemble_disagreement=0.4258, conformal_aci=0.4298, platt_scaling=0.4299, bootstrap_calibration=0.4299, uncalibrated_baseline=0.4298
+2026-02-16 07:52:28.159 | INFO     | __main__:run_experiment:857 -   Round 20/50 (5.3s) flip_rate=0.394 | ECE: ensemble_disagreement=0.4405, conformal_aci=0.4444, platt_scaling=0.4436, bootstrap_calibration=0.4423, uncalibrated_baseline=0.4444
+2026-02-16 07:52:55.528 | INFO     | __main__:run_experiment:857 -   Round 25/50 (5.3s) flip_rate=0.403 | ECE: ensemble_disagreement=0.4502, conformal_aci=0.4520, platt_scaling=0.4528, bootstrap_calibration=0.4454, uncalibrated_baseline=0.4520
+2026-02-16 07:53:23.766 | INFO     | __main__:run_experiment:857 -   Round 30/50 (6.3s) flip_rate=0.409 | ECE: ensemble_disagreement=0.4563, conformal_aci=0.4576, platt_scaling=0.4582, bootstrap_calibration=0.4570, uncalibrated_baseline=0.4576
+2026-02-16 07:53:51.418 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for ensemble_disagreement at round 35
+2026-02-16 07:55:17.380 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for conformal_aci at round 35
+2026-02-16 07:55:35.030 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for uncalibrated_baseline at round 35
+2026-02-16 07:55:52.395 | INFO     | __main__:run_experiment:857 -   Round 35/50 (123.3s) flip_rate=0.414 | ECE: ensemble_disagreement=0.4607, conformal_aci=0.4640, platt_scaling=0.4636, bootstrap_calibration=0.4569, uncalibrated_baseline=0.4640
+2026-02-16 07:56:23.862 | INFO     | __main__:run_experiment:857 -   Round 40/50 (5.9s) flip_rate=0.419 | ECE: ensemble_disagreement=0.4655, conformal_aci=0.4679, platt_scaling=0.4685, bootstrap_calibration=0.4670, uncalibrated_baseline=0.4679
+2026-02-16 07:56:54.514 | INFO     | __main__:run_experiment:857 -   Round 45/50 (5.8s) flip_rate=0.421 | ECE: ensemble_disagreement=0.4672, conformal_aci=0.4704, platt_scaling=0.4698, bootstrap_calibration=0.4633, uncalibrated_baseline=0.4704
+2026-02-16 07:57:16.463 | INFO     | __main__:run_experiment:857 -   Round 49/50 (5.8s) flip_rate=0.425 | ECE: ensemble_disagreement=0.4725, conformal_aci=0.4740, platt_scaling=0.4742, bootstrap_calibration=0.4734, uncalibrated_baseline=0.4740
+2026-02-16 07:57:16.463 | INFO     | __main__:run_experiment:863 -   Experiment total time: 534.3s
+2026-02-16 07:57:16.467 | INFO     | __main__:main:1214 -   Total elapsed: 1608s
+2026-02-16 07:57:16.467 | INFO     | __main__:main:1174 - 
+==================================================
+2026-02-16 07:57:16.467 | INFO     | __main__:main:1175 - Dataset: give_me_some_credit
+2026-02-16 07:57:16.467 | INFO     | __main__:main:1176 -   train=(1210, 10), cal=(393, 10), test=(397, 10)
+2026-02-16 07:57:16.468 | INFO     | __main__:main:1179 -   Train label dist: 0.060 positive
+2026-02-16 07:57:16.468 | INFO     | __main__:main:1191 - 
+--- Experiment: give_me_some_credit_strength_0.1 ---
+2026-02-16 07:57:21.991 | INFO     | __main__:run_experiment:857 -   Round 0/50 (5.5s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0109, conformal_aci=0.0211, platt_scaling=0.0293, bootstrap_calibration=0.0069, uncalibrated_baseline=0.0211
+2026-02-16 07:57:47.291 | INFO     | __main__:run_experiment:857 -   Round 5/50 (5.1s) flip_rate=0.016 | ECE: ensemble_disagreement=0.0143, conformal_aci=0.0182, platt_scaling=0.0132, bootstrap_calibration=0.0193, uncalibrated_baseline=0.0182
+2026-02-16 07:58:15.887 | INFO     | __main__:run_experiment:857 -   Round 10/50 (6.0s) flip_rate=0.027 | ECE: ensemble_disagreement=0.0236, conformal_aci=0.0279, platt_scaling=0.0129, bootstrap_calibration=0.0135, uncalibrated_baseline=0.0279
+2026-02-16 07:58:42.482 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for ensemble_disagreement at round 15
+2026-02-16 08:00:06.459 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for conformal_aci at round 15
+2026-02-16 08:00:25.169 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for uncalibrated_baseline at round 15
+2026-02-16 08:00:42.012 | INFO     | __main__:run_experiment:857 -   Round 15/50 (121.7s) flip_rate=0.032 | ECE: ensemble_disagreement=0.0294, conformal_aci=0.0271, platt_scaling=0.0200, bootstrap_calibration=0.0217, uncalibrated_baseline=0.0271
+2026-02-16 08:01:12.878 | INFO     | __main__:run_experiment:857 -   Round 20/50 (5.7s) flip_rate=0.039 | ECE: ensemble_disagreement=0.0295, conformal_aci=0.0308, platt_scaling=0.0251, bootstrap_calibration=0.0353, uncalibrated_baseline=0.0308
+2026-02-16 08:01:42.517 | INFO     | __main__:run_experiment:857 -   Round 25/50 (5.1s) flip_rate=0.045 | ECE: ensemble_disagreement=0.0348, conformal_aci=0.0347, platt_scaling=0.0284, bootstrap_calibration=0.0347, uncalibrated_baseline=0.0347
+2026-02-16 08:02:08.286 | INFO     | __main__:run_experiment:857 -   Round 30/50 (5.1s) flip_rate=0.050 | ECE: ensemble_disagreement=0.0355, conformal_aci=0.0377, platt_scaling=0.0325, bootstrap_calibration=0.0317, uncalibrated_baseline=0.0377
+2026-02-16 08:02:31.306 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for ensemble_disagreement at round 35
+2026-02-16 08:04:01.244 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for conformal_aci at round 35
+2026-02-16 08:04:19.503 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for uncalibrated_baseline at round 35
+2026-02-16 08:04:33.906 | INFO     | __main__:run_experiment:857 -   Round 35/50 (124.5s) flip_rate=0.050 | ECE: ensemble_disagreement=0.0363, conformal_aci=0.0373, platt_scaling=0.0333, bootstrap_calibration=0.0353, uncalibrated_baseline=0.0373
+2026-02-16 08:05:01.107 | INFO     | __main__:run_experiment:857 -   Round 40/50 (6.0s) flip_rate=0.052 | ECE: ensemble_disagreement=0.0371, conformal_aci=0.0373, platt_scaling=0.0349, bootstrap_calibration=0.0371, uncalibrated_baseline=0.0373
+2026-02-16 08:05:32.292 | INFO     | __main__:run_experiment:857 -   Round 45/50 (6.0s) flip_rate=0.055 | ECE: ensemble_disagreement=0.0391, conformal_aci=0.0393, platt_scaling=0.0362, bootstrap_calibration=0.0400, uncalibrated_baseline=0.0393
+2026-02-16 08:05:57.361 | INFO     | __main__:run_experiment:857 -   Round 49/50 (6.2s) flip_rate=0.055 | ECE: ensemble_disagreement=0.0405, conformal_aci=0.0417, platt_scaling=0.0382, bootstrap_calibration=0.0407, uncalibrated_baseline=0.0417
+2026-02-16 08:05:57.361 | INFO     | __main__:run_experiment:863 -   Experiment total time: 520.9s
+2026-02-16 08:05:57.367 | INFO     | __main__:main:1214 -   Total elapsed: 2129s
+2026-02-16 08:05:57.375 | INFO     | __main__:main:1191 - 
+--- Experiment: give_me_some_credit_strength_0.3 ---
+2026-02-16 08:06:04.145 | INFO     | __main__:run_experiment:857 -   Round 0/50 (6.8s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0109, conformal_aci=0.0211, platt_scaling=0.0293, bootstrap_calibration=0.0069, uncalibrated_baseline=0.0211
+2026-02-16 08:06:34.276 | INFO     | __main__:run_experiment:857 -   Round 5/50 (5.6s) flip_rate=0.033 | ECE: ensemble_disagreement=0.0265, conformal_aci=0.0275, platt_scaling=0.0219, bootstrap_calibration=0.0170, uncalibrated_baseline=0.0275
+2026-02-16 08:07:02.296 | INFO     | __main__:run_experiment:857 -   Round 10/50 (5.4s) flip_rate=0.049 | ECE: ensemble_disagreement=0.0367, conformal_aci=0.0352, platt_scaling=0.0320, bootstrap_calibration=0.0321, uncalibrated_baseline=0.0352
+2026-02-16 08:07:26.768 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for ensemble_disagreement at round 15
+2026-02-16 08:08:51.836 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for conformal_aci at round 15
+2026-02-16 08:09:07.837 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for uncalibrated_baseline at round 15
+2026-02-16 08:09:21.719 | INFO     | __main__:run_experiment:857 -   Round 15/50 (117.1s) flip_rate=0.055 | ECE: ensemble_disagreement=0.0397, conformal_aci=0.0402, platt_scaling=0.0379, bootstrap_calibration=0.0406, uncalibrated_baseline=0.0402
+2026-02-16 08:09:44.919 | INFO     | __main__:run_experiment:857 -   Round 20/50 (4.3s) flip_rate=0.058 | ECE: ensemble_disagreement=0.0420, conformal_aci=0.0424, platt_scaling=0.0415, bootstrap_calibration=0.0408, uncalibrated_baseline=0.0424
+2026-02-16 08:10:00.393 | INFO     | __main__:run_experiment:857 -   Round 25/50 (3.1s) flip_rate=0.059 | ECE: ensemble_disagreement=0.0429, conformal_aci=0.0428, platt_scaling=0.0428, bootstrap_calibration=0.0428, uncalibrated_baseline=0.0428
+2026-02-16 08:10:16.147 | INFO     | __main__:run_experiment:857 -   Round 30/50 (3.0s) flip_rate=0.060 | ECE: ensemble_disagreement=0.0415, conformal_aci=0.0413, platt_scaling=0.0413, bootstrap_calibration=0.0413, uncalibrated_baseline=0.0413
+2026-02-16 08:10:30.361 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for ensemble_disagreement at round 35
+2026-02-16 08:11:45.229 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for conformal_aci at round 35
+2026-02-16 08:11:59.529 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for uncalibrated_baseline at round 35
+2026-02-16 08:12:13.175 | INFO     | __main__:run_experiment:857 -   Round 35/50 (104.6s) flip_rate=0.060 | ECE: ensemble_disagreement=0.0415, conformal_aci=0.0413, platt_scaling=0.0413, bootstrap_calibration=0.0413, uncalibrated_baseline=0.0413
+2026-02-16 08:12:29.268 | INFO     | __main__:run_experiment:857 -   Round 40/50 (3.2s) flip_rate=0.060 | ECE: ensemble_disagreement=0.0415, conformal_aci=0.0413, platt_scaling=0.0413, bootstrap_calibration=0.0413, uncalibrated_baseline=0.0413
+2026-02-16 08:12:44.712 | INFO     | __main__:run_experiment:857 -   Round 45/50 (3.1s) flip_rate=0.060 | ECE: ensemble_disagreement=0.0415, conformal_aci=0.0413, platt_scaling=0.0413, bootstrap_calibration=0.0413, uncalibrated_baseline=0.0413
+2026-02-16 08:12:56.954 | INFO     | __main__:run_experiment:857 -   Round 49/50 (3.1s) flip_rate=0.060 | ECE: ensemble_disagreement=0.0411, conformal_aci=0.0413, platt_scaling=0.0413, bootstrap_calibration=0.0413, uncalibrated_baseline=0.0413
+2026-02-16 08:12:56.954 | INFO     | __main__:run_experiment:863 -   Experiment total time: 419.6s
+2026-02-16 08:12:56.958 | INFO     | __main__:main:1214 -   Total elapsed: 2549s
+2026-02-16 08:12:56.958 | INFO     | __main__:main:1191 - 
+--- Experiment: give_me_some_credit_strength_0.6 ---
+2026-02-16 08:13:01.668 | INFO     | __main__:run_experiment:857 -   Round 0/50 (4.7s) flip_rate=0.000 | ECE: ensemble_disagreement=0.0109, conformal_aci=0.0211, platt_scaling=0.0293, bootstrap_calibration=0.0069, uncalibrated_baseline=0.0211
+2026-02-16 08:13:24.593 | INFO     | __main__:run_experiment:857 -   Round 5/50 (4.5s) flip_rate=0.053 | ECE: ensemble_disagreement=0.0392, conformal_aci=0.0398, platt_scaling=0.0372, bootstrap_calibration=0.0394, uncalibrated_baseline=0.0398
+2026-02-16 08:13:44.640 | INFO     | __main__:run_experiment:857 -   Round 10/50 (3.3s) flip_rate=0.060 | ECE: ensemble_disagreement=0.0415, conformal_aci=0.0413, platt_scaling=0.0413, bootstrap_calibration=0.0413, uncalibrated_baseline=0.0413
+2026-02-16 08:13:58.917 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for ensemble_disagreement at round 15
+2026-02-16 08:15:13.655 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for conformal_aci at round 15
+2026-02-16 08:15:28.367 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for uncalibrated_baseline at round 15
+2026-02-16 08:15:41.809 | INFO     | __main__:run_experiment:857 -   Round 15/50 (104.7s) flip_rate=0.060 | ECE: ensemble_disagreement=0.0411, conformal_aci=0.0413, platt_scaling=0.0413, bootstrap_calibration=0.0413, uncalibrated_baseline=0.0413
+2026-02-16 08:15:57.085 | INFO     | __main__:run_experiment:857 -   Round 20/50 (3.1s) flip_rate=0.060 | ECE: ensemble_disagreement=0.0415, conformal_aci=0.0413, platt_scaling=0.0413, bootstrap_calibration=0.0413, uncalibrated_baseline=0.0413
+2026-02-16 08:16:12.300 | INFO     | __main__:run_experiment:857 -   Round 25/50 (3.1s) flip_rate=0.060 | ECE: ensemble_disagreement=0.0415, conformal_aci=0.0413, platt_scaling=0.0413, bootstrap_calibration=0.0413, uncalibrated_baseline=0.0413
+2026-02-16 08:16:27.873 | INFO     | __main__:run_experiment:857 -   Round 30/50 (3.1s) flip_rate=0.060 | ECE: ensemble_disagreement=0.0411, conformal_aci=0.0413, platt_scaling=0.0413, bootstrap_calibration=0.0413, uncalibrated_baseline=0.0413
+2026-02-16 08:16:42.368 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for ensemble_disagreement at round 35
+2026-02-16 08:17:56.914 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for conformal_aci at round 35
+2026-02-16 08:18:11.332 | DEBUG    | __main__:run_experiment:781 -   Jacobian MAF for uncalibrated_baseline at round 35
+2026-02-16 08:18:24.863 | INFO     | __main__:run_experiment:857 -   Round 35/50 (104.3s) flip_rate=0.060 | ECE: ensemble_disagreement=0.0415, conformal_aci=0.0413, platt_scaling=0.0413, bootstrap_calibration=0.0413, uncalibrated_baseline=0.0413
+2026-02-16 08:18:40.069 | INFO     | __main__:run_experiment:857 -   Round 40/50 (3.1s) flip_rate=0.060 | ECE: ensemble_disagreement=0.0411, conformal_aci=0.0413, platt_scaling=0.0413, bootstrap_calibration=0.0413, uncalibrated_baseline=0.0413
+2026-02-16 08:18:55.159 | INFO     | __main__:run_experiment:857 -   Round 45/50 (3.0s) flip_rate=0.060 | ECE: ensemble_disagreement=0.0415, conformal_aci=0.0413, platt_scaling=0.0413, bootstrap_calibration=0.0413, uncalibrated_baseline=0.0413
+2026-02-16 08:19:07.248 | INFO     | __main__:run_experiment:857 -   Round 49/50 (3.1s) flip_rate=0.060 | ECE: ensemble_disagreement=0.0415, conformal_aci=0.0413, platt_scaling=0.0413, bootstrap_calibration=0.0413, uncalibrated_baseline=0.0413
+2026-02-16 08:19:07.248 | INFO     | __main__:run_experiment:863 -   Experiment total time: 370.3s
+2026-02-16 08:19:07.250 | INFO     | __main__:main:1214 -   Total elapsed: 2919s
+2026-02-16 08:19:07.251 | INFO     | __main__:main:1224 - 
+All experiments completed in 2918.8s
+2026-02-16 08:19:07.251 | INFO     | __main__:main:1227 - Computing summary statistics...
+2026-02-16 08:19:07.254 | INFO     | __main__:main:1236 - Formatting output for schema...
+2026-02-16 08:19:07.287 | INFO     | __main__:main:1246 - Results written to /home/adrian/projects/ai-inventor/aii_pipeline/runs/run__20260215_235109/3_invention_loop/iter_4/gen_art/exp_id1_it4__opus/method_out.json
+2026-02-16 08:19:07.287 | INFO     | __main__:main:1247 - Output file size: 641.1 KB
+2026-02-16 08:19:07.287 | INFO     | __main__:main:1250 - 
+============================================================
+2026-02-16 08:19:07.287 | INFO     | __main__:main:1251 - KEY FINDINGS
+2026-02-16 08:19:07.287 | INFO     | __main__:main:1252 - ============================================================
+2026-02-16 08:19:07.287 | INFO     | __main__:main:1256 - Method robustness ranking (lower MAF = more stable):
+2026-02-16 08:19:07.287 | INFO     | __main__:main:1258 -   conformal_aci: mean_MAF=1.0091 (±0.0060)
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1258 -   uncalibrated_baseline: mean_MAF=1.0091 (±0.0060)
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1258 -   ensemble_disagreement: mean_MAF=1.0092 (±0.0059)
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1258 -   bootstrap_calibration: mean_MAF=1.0125 (±0.0110)
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1258 -   platt_scaling: mean_MAF=1.0127 (±0.0099)
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1265 - 
+diabetes_readmission_strength_0.1:
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1266 -   ACI empirical MAF=1.0177 (theoretical=0.995, match=True)
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1270 -   Ensemble empirical MAF=1.0174 (theoretical >1, match=True)
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1274 -   Ordering correct (ACI < ensemble): False
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1265 - 
+diabetes_readmission_strength_0.3:
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1266 -   ACI empirical MAF=1.0089 (theoretical=0.995, match=True)
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1270 -   Ensemble empirical MAF=1.0090 (theoretical >1, match=True)
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1274 -   Ordering correct (ACI < ensemble): True
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1265 - 
+diabetes_readmission_strength_0.6:
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1266 -   ACI empirical MAF=1.0055 (theoretical=0.995, match=True)
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1270 -   Ensemble empirical MAF=1.0055 (theoretical >1, match=True)
+2026-02-16 08:19:07.288 | INFO     | __main__:main:1274 -   Ordering correct (ACI < ensemble): False
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1265 - 
+give_me_some_credit_strength_0.1:
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1266 -   ACI empirical MAF=1.0156 (theoretical=0.995, match=True)
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1270 -   Ensemble empirical MAF=1.0163 (theoretical >1, match=True)
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1274 -   Ordering correct (ACI < ensemble): True
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1265 - 
+give_me_some_credit_strength_0.3:
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1266 -   ACI empirical MAF=1.0062 (theoretical=0.995, match=True)
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1270 -   Ensemble empirical MAF=1.0063 (theoretical >1, match=True)
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1274 -   Ordering correct (ACI < ensemble): True
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1265 - 
+give_me_some_credit_strength_0.6:
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1266 -   ACI empirical MAF=1.0004 (theoretical=0.995, match=True)
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1270 -   Ensemble empirical MAF=1.0008 (theoretical >1, match=True)
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1274 -   Ordering correct (ACI < ensemble): True
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1278 - 
+  Ensemble diversity (diabetes_readmission_strength_0.1): initial_corr=0.583 → final_corr=0.396 (Δ=-0.187)
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1278 - 
+  Ensemble diversity (diabetes_readmission_strength_0.3): initial_corr=0.585 → final_corr=0.357 (Δ=-0.227)
+2026-02-16 08:19:07.289 | INFO     | __main__:main:1278 - 
+  Ensemble diversity (diabetes_readmission_strength_0.6): initial_corr=0.532 → final_corr=0.354 (Δ=-0.177)
+2026-02-16 08:19:07.290 | INFO     | __main__:main:1278 - 
+  Ensemble diversity (give_me_some_credit_strength_0.1): initial_corr=0.705 → final_corr=0.466 (Δ=-0.239)
+2026-02-16 08:19:07.290 | INFO     | __main__:main:1278 - 
+  Ensemble diversity (give_me_some_credit_strength_0.3): initial_corr=0.683 → final_corr=0.247 (Δ=-0.436)
+2026-02-16 08:19:07.290 | INFO     | __main__:main:1278 - 
+  Ensemble diversity (give_me_some_credit_strength_0.6): initial_corr=0.600 → final_corr=0.003 (Δ=-0.596)
+2026-02-16 08:19:07.290 | SUCCESS  | __main__:main:1285 - Experiment complete!

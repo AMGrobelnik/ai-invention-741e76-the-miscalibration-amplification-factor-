@@ -1,0 +1,499 @@
+{
+  "metadata": {
+    "experiment": "enhanced_real_world_maf",
+    "description": "MAF experiment with stronger feedback, DtACI, and combined mechanisms on real-world datasets",
+    "methods": [
+      "ensemble_disagreement",
+      "conformal_aci",
+      "dtaci",
+      "platt_scaling",
+      "bootstrap_calibration",
+      "uncalibrated_baseline"
+    ],
+    "feedback_strengths": [
+      0.5,
+      0.7,
+      0.9
+    ],
+    "n_rounds": 50,
+    "n_samples": 8000
+  },
+  "datasets": [
+    {
+      "dataset": "diabetes_readmission",
+      "examples": [
+        {
+          "input": "Run MAF experiment on diabetes_readmission with intervention feedback at strength \u03b2=0.5, seed=42, 50 rounds, 8000 samples. Methods: ensemble_disagreement, conformal_aci, dtaci, platt_scaling, bootstrap_calibration, uncalibrated_baseline.",
+          "output": "Final ECE ranking: platt_scaling=0.0970, uncalibrated_baseline=0.1047, dtaci=0.1048, ensemble_disagreement=0.1049, conformal_aci=0.1056, bootstrap_calibration=0.1071. MAF values: ensemble_disagreement=3.051, conformal_aci=3.051, dtaci=3.051, platt_scaling=0.001, bootstrap_calibration=6.817, uncalibrated_baseline=3.051.",
+          "metadata_feedback_type": "intervention",
+          "metadata_feedback_strength": 0.5,
+          "metadata_seed": 42,
+          "metadata_n_rounds": 50,
+          "ece_trajectories": {
+            "ensemble_disagreement": [
+              0.051597778699360476,
+              0.10488192641520401,
+              0.10488192641520401,
+              0.10488192641520401,
+              0.10488192641520401,
+              0.10488192641520401,
+              0.10488192641520401,
+              0.10488192641520401,
+              0.10488192641520401,
+              0.10488192641520401,
+              0.10488192641520401
+            ],
+            "conformal_aci": [
+              0.051857961433808386,
+              0.10561529762844975,
+              0.10561529762844975,
+              0.10561529762844975,
+              0.10561529762844975,
+              0.10561529762844975,
+              0.10561529762844975,
+              0.10561529762844975,
+              0.10561529762844975,
+              0.10561529762844975,
+              0.10561529762844975
+            ],
+            "dtaci": [
+              0.04972611757450276,
+              0.10484593966774566,
+              0.10484593966774566,
+              0.10484593966774566,
+              0.10484593966774566,
+              0.10484593966774566,
+              0.10484593966774566,
+              0.10484593966774566,
+              0.10484593966774566,
+              0.10484593966774566,
+              0.10484593966774566
+            ],
+            "platt_scaling": [
+              0.03674602867597405,
+              0.09697777188338752,
+              0.09697777188338752,
+              0.09697777188338752,
+              0.09697777188338752,
+              0.09697777188338752,
+              0.09697777188338752,
+              0.09697777188338752,
+              0.09697777188338752,
+              0.09697777188338752,
+              0.09697777188338752
+            ],
+            "bootstrap_calibration": [
+              0.018424706820706894,
+              0.1070729786038529,
+              0.1070729786038529,
+              0.1070729786038529,
+              0.1070729786038529,
+              0.1070729786038529,
+              0.1070729786038529,
+              0.1070729786038529,
+              0.1070729786038529,
+              0.1070729786038529,
+              0.1070729786038529
+            ],
+            "uncalibrated_baseline": [
+              0.059317495776686525,
+              0.10467469535098953,
+              0.10467469535098953,
+              0.10467469535098953,
+              0.10467469535098953,
+              0.10467469535098953,
+              0.10467469535098953,
+              0.10467469535098953,
+              0.10467469535098953,
+              0.10467469535098953,
+              0.10467469535098953
+            ]
+          },
+          "final_ece": {
+            "ensemble_disagreement": 0.1049,
+            "conformal_aci": 0.1056,
+            "dtaci": 0.1048,
+            "platt_scaling": 0.097,
+            "bootstrap_calibration": 0.1071,
+            "uncalibrated_baseline": 0.1047
+          },
+          "jacobian_maf": {
+            "ensemble_disagreement": 3.0513,
+            "conformal_aci": 3.0513,
+            "dtaci": 3.0513,
+            "platt_scaling": 0.0007,
+            "bootstrap_calibration": 6.8173,
+            "uncalibrated_baseline": 3.0513
+          },
+          "empirical_maf_ema": {
+            "ensemble_disagreement": 1.0,
+            "conformal_aci": 1.0,
+            "dtaci": 1.0,
+            "platt_scaling": 1.0,
+            "bootstrap_calibration": 1.0,
+            "uncalibrated_baseline": 1.0
+          },
+          "dtaci_vs_aci": {
+            "dtaci_wins_rounds": 50,
+            "total_rounds": 50,
+            "dtaci_final_ece": 0.10484593966774566,
+            "aci_final_ece": 0.10561529762844975,
+            "dtaci_mean_ece": 0.1037435432258808,
+            "aci_mean_ece": 0.10454015090455694
+          }
+        },
+        {
+          "input": "Run MAF experiment on diabetes_readmission with intervention feedback at strength \u03b2=0.7, seed=42, 50 rounds, 8000 samples. Methods: ensemble_disagreement, conformal_aci, dtaci, platt_scaling, bootstrap_calibration, uncalibrated_baseline.",
+          "output": "Final ECE ranking: platt_scaling=0.1334, bootstrap_calibration=0.1408, uncalibrated_baseline=0.1437, conformal_aci=0.1456, ensemble_disagreement=0.1457, dtaci=0.1457. MAF values: ensemble_disagreement=1.475, conformal_aci=1.475, dtaci=1.475, platt_scaling=0.000, bootstrap_calibration=0.390, uncalibrated_baseline=1.475.",
+          "metadata_feedback_type": "intervention",
+          "metadata_feedback_strength": 0.7,
+          "metadata_seed": 42,
+          "metadata_n_rounds": 50,
+          "ece_trajectories": {
+            "ensemble_disagreement": [
+              0.051597778699360476,
+              0.14568749084914956,
+              0.14568749084914956,
+              0.14568749084914956,
+              0.14568749084914956,
+              0.14568749084914956,
+              0.14568749084914956,
+              0.14568749084914956,
+              0.14568749084914956,
+              0.14568749084914956,
+              0.14568749084914956
+            ],
+            "conformal_aci": [
+              0.051857961433808386,
+              0.14561524158685632,
+              0.14561524158685632,
+              0.14561524158685632,
+              0.14561524158685632,
+              0.14561524158685632,
+              0.14561524158685632,
+              0.14561524158685632,
+              0.14561524158685632,
+              0.14561524158685632,
+              0.14561524158685632
+            ],
+            "dtaci": [
+              0.04972611757450276,
+              0.14570273740632325,
+              0.14570273740632325,
+              0.14570273740632325,
+              0.14570273740632325,
+              0.14570273740632325,
+              0.14570273740632325,
+              0.14570273740632325,
+              0.14570273740632325,
+              0.14570273740632325,
+              0.14570273740632325
+            ],
+            "platt_scaling": [
+              0.03674602867597405,
+              0.1334398610507598,
+              0.1334398610507598,
+              0.1334398610507598,
+              0.1334398610507598,
+              0.1334398610507598,
+              0.1334398610507598,
+              0.1334398610507598,
+              0.1334398610507598,
+              0.1334398610507598,
+              0.1334398610507598
+            ],
+            "bootstrap_calibration": [
+              0.018424706820706894,
+              0.14079907984478784,
+              0.14079907984478784,
+              0.14079907984478784,
+              0.14079907984478784,
+              0.14079907984478784,
+              0.14079907984478784,
+              0.14079907984478784,
+              0.14079907984478784,
+              0.14079907984478784,
+              0.14079907984478784
+            ],
+            "uncalibrated_baseline": [
+              0.059317495776686525,
+              0.14367258381815295,
+              0.14367258381815295,
+              0.14367258381815295,
+              0.14367258381815295,
+              0.14367258381815295,
+              0.14367258381815295,
+              0.14367258381815295,
+              0.14367258381815295,
+              0.14367258381815295,
+              0.14367258381815295
+            ]
+          },
+          "final_ece": {
+            "ensemble_disagreement": 0.1457,
+            "conformal_aci": 0.1456,
+            "dtaci": 0.1457,
+            "platt_scaling": 0.1334,
+            "bootstrap_calibration": 0.1408,
+            "uncalibrated_baseline": 0.1437
+          },
+          "jacobian_maf": {
+            "ensemble_disagreement": 1.4749,
+            "conformal_aci": 1.4749,
+            "dtaci": 1.4749,
+            "platt_scaling": 0.0001,
+            "bootstrap_calibration": 0.3899,
+            "uncalibrated_baseline": 1.4749
+          },
+          "empirical_maf_ema": {
+            "ensemble_disagreement": 1.0,
+            "conformal_aci": 1.0,
+            "dtaci": 1.0,
+            "platt_scaling": 1.0,
+            "bootstrap_calibration": 1.0,
+            "uncalibrated_baseline": 1.0
+          },
+          "dtaci_vs_aci": {
+            "dtaci_wins_rounds": 1,
+            "total_rounds": 50,
+            "dtaci_final_ece": 0.14570273740632325,
+            "aci_final_ece": 0.14561524158685632,
+            "dtaci_mean_ece": 0.14378320500968683,
+            "aci_mean_ece": 0.14374009598379536
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "give_me_some_credit",
+      "examples": [
+        {
+          "input": "Run MAF experiment on give_me_some_credit with selection_bias feedback at strength \u03b2=0.5, seed=42, 50 rounds, 8000 samples. Methods: ensemble_disagreement, conformal_aci, dtaci, platt_scaling, bootstrap_calibration, uncalibrated_baseline.",
+          "output": "Final ECE ranking: ensemble_disagreement=0.0406, dtaci=0.0422, conformal_aci=0.0429, uncalibrated_baseline=0.0431, bootstrap_calibration=0.0473, platt_scaling=0.0475. MAF values: .",
+          "metadata_feedback_type": "selection_bias",
+          "metadata_feedback_strength": 0.5,
+          "metadata_seed": 42,
+          "metadata_n_rounds": 50,
+          "ece_trajectories": {
+            "ensemble_disagreement": [
+              0.009957610862731725,
+              0.017731872220458175,
+              0.02903195342016652,
+              0.03533479037601188,
+              0.040551812439108666,
+              0.040551812439108666,
+              0.040551812439108666,
+              0.040551812439108666,
+              0.040551812439108666,
+              0.040551812439108666,
+              0.040551812439108666
+            ],
+            "conformal_aci": [
+              0.0077305826750973285,
+              0.013986258033822814,
+              0.028294990386640018,
+              0.035632539472391686,
+              0.04292124561793767,
+              0.04292124561793767,
+              0.04292124561793767,
+              0.04292124561793767,
+              0.04292124561793767,
+              0.04292124561793767,
+              0.04292124561793767
+            ],
+            "dtaci": [
+              0.006699173225362717,
+              0.01570385041343225,
+              0.02808285485194119,
+              0.03826105674684602,
+              0.04222497746211065,
+              0.04222497746211065,
+              0.04222497746211065,
+              0.04222497746211065,
+              0.04222497746211065,
+              0.04222497746211065,
+              0.04222497746211065
+            ],
+            "platt_scaling": [
+              0.021707356239465632,
+              0.01307321547193241,
+              0.03694393282270348,
+              0.049153169799555606,
+              0.047478933685870264,
+              0.047478933685870264,
+              0.047478933685870264,
+              0.047478933685870264,
+              0.047478933685870264,
+              0.047478933685870264,
+              0.047478933685870264
+            ],
+            "bootstrap_calibration": [
+              0.007993443348278721,
+              0.025662550287915427,
+              0.035907067207436486,
+              0.0359912079649989,
+              0.04728914404002763,
+              0.04728914404002763,
+              0.04728914404002763,
+              0.04728914404002763,
+              0.04728914404002763,
+              0.04728914404002763,
+              0.04728914404002763
+            ],
+            "uncalibrated_baseline": [
+              0.010423626342917349,
+              0.017604418463575796,
+              0.027934388485463667,
+              0.03771017577714751,
+              0.04311397561556518,
+              0.04311397561556518,
+              0.04311397561556518,
+              0.04311397561556518,
+              0.04311397561556518,
+              0.04311397561556518,
+              0.04311397561556518
+            ]
+          },
+          "final_ece": {
+            "ensemble_disagreement": 0.0406,
+            "conformal_aci": 0.0429,
+            "dtaci": 0.0422,
+            "platt_scaling": 0.0475,
+            "bootstrap_calibration": 0.0473,
+            "uncalibrated_baseline": 0.0431
+          },
+          "jacobian_maf": {},
+          "empirical_maf_ema": {
+            "ensemble_disagreement": 1.0,
+            "conformal_aci": 1.0,
+            "dtaci": 1.0,
+            "platt_scaling": 1.0,
+            "bootstrap_calibration": 1.0,
+            "uncalibrated_baseline": 1.0
+          },
+          "dtaci_vs_aci": {
+            "dtaci_wins_rounds": 39,
+            "total_rounds": 50,
+            "dtaci_final_ece": 0.04222497746211065,
+            "aci_final_ece": 0.04292124561793767,
+            "dtaci_mean_ece": 0.03638616677308502,
+            "aci_mean_ece": 0.03676947830486072
+          }
+        },
+        {
+          "input": "Run MAF experiment on give_me_some_credit with selection_bias feedback at strength \u03b2=0.7, seed=42, 50 rounds, 8000 samples. Methods: ensemble_disagreement, conformal_aci, dtaci, platt_scaling, bootstrap_calibration, uncalibrated_baseline.",
+          "output": "Final ECE ranking: bootstrap_calibration=0.0172, platt_scaling=0.0243, conformal_aci=0.0377, dtaci=0.0386, uncalibrated_baseline=0.0400, ensemble_disagreement=0.0409. MAF values: .",
+          "metadata_feedback_type": "selection_bias",
+          "metadata_feedback_strength": 0.7,
+          "metadata_seed": 42,
+          "metadata_n_rounds": 50,
+          "ece_trajectories": {
+            "ensemble_disagreement": [
+              0.009957610862731725,
+              0.014484095940578668,
+              0.03506518871110172,
+              0.04092223061411252,
+              0.04092223061411252,
+              0.04092223061411252,
+              0.04092223061411252,
+              0.04092223061411252,
+              0.04092223061411252,
+              0.04092223061411252,
+              0.04092223061411252
+            ],
+            "conformal_aci": [
+              0.0077305826750973285,
+              0.019659050566227652,
+              0.03973317401821962,
+              0.0377448764931083,
+              0.0377448764931083,
+              0.0377448764931083,
+              0.0377448764931083,
+              0.0377448764931083,
+              0.0377448764931083,
+              0.0377448764931083,
+              0.0377448764931083
+            ],
+            "dtaci": [
+              0.006699173225362717,
+              0.016831239425269706,
+              0.03752302981211984,
+              0.03864309641694213,
+              0.03864309641694213,
+              0.03864309641694213,
+              0.03864309641694213,
+              0.03864309641694213,
+              0.03864309641694213,
+              0.03864309641694213,
+              0.03864309641694213
+            ],
+            "platt_scaling": [
+              0.021707356239465632,
+              0.009513717974299363,
+              0.024735034935771394,
+              0.02425938572666622,
+              0.02425938572666622,
+              0.02425938572666622,
+              0.02425938572666622,
+              0.02425938572666622,
+              0.02425938572666622,
+              0.02425938572666622,
+              0.02425938572666622
+            ],
+            "bootstrap_calibration": [
+              0.007993443348278721,
+              0.02352203204100788,
+              0.016946489010467525,
+              0.017247380836076256,
+              0.017247380836076256,
+              0.017247380836076256,
+              0.017247380836076256,
+              0.017247380836076256,
+              0.017247380836076256,
+              0.017247380836076256,
+              0.017247380836076256
+            ],
+            "uncalibrated_baseline": [
+              0.010423626342917349,
+              0.016705687603395504,
+              0.0388962524812905,
+              0.039987641283354906,
+              0.039987641283354906,
+              0.039987641283354906,
+              0.039987641283354906,
+              0.039987641283354906,
+              0.039987641283354906,
+              0.039987641283354906,
+              0.039987641283354906
+            ]
+          },
+          "final_ece": {
+            "ensemble_disagreement": 0.0409,
+            "conformal_aci": 0.0377,
+            "dtaci": 0.0386,
+            "platt_scaling": 0.0243,
+            "bootstrap_calibration": 0.0172,
+            "uncalibrated_baseline": 0.04
+          },
+          "jacobian_maf": {},
+          "empirical_maf_ema": {
+            "ensemble_disagreement": 1.0,
+            "conformal_aci": 1.0,
+            "dtaci": 1.0,
+            "platt_scaling": 1.0,
+            "bootstrap_calibration": 1.0,
+            "uncalibrated_baseline": 1.0
+          },
+          "dtaci_vs_aci": {
+            "dtaci_wins_rounds": 9,
+            "total_rounds": 50,
+            "dtaci_final_ece": 0.03864309641694213,
+            "aci_final_ece": 0.0377448764931083,
+            "dtaci_mean_ece": 0.034624291846546695,
+            "aci_mean_ece": 0.034283301512577254
+          }
+        }
+      ]
+    }
+  ]
+}

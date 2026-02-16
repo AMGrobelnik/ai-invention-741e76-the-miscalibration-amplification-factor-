@@ -1,0 +1,667 @@
+{
+  "metadata": {
+    "description": "Synthetic regression datasets with feedback loop mechanisms at 3 strength levels for studying self-fulfilling prophecy effects in conformal prediction under distribution shift.",
+    "generation_method": "sklearn.datasets.make_regression",
+    "n_samples_per_config": 2000,
+    "n_features": 10,
+    "n_informative": 8,
+    "noise": 10.0,
+    "random_state": 42,
+    "feedback_strengths": [
+      0.1,
+      0.3,
+      0.6
+    ],
+    "feedback_mechanism": "self-fulfilling prophecy: y_new = y_old + strength * (y_pred - y_old) for above-median predictions",
+    "fold_split": "60/20/20 train/cal/test",
+    "feature_names": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5",
+      "x6",
+      "x7",
+      "x8",
+      "x9"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "reg_fb_0.1",
+      "examples": [
+        {
+          "input": "[-0.2346205699574138, -0.9958153947902291, -1.0138959522925377, 0.8584511166566653, 0.08568716140335904, -0.8953463223630241, -0.4081008391602206, 0.2553837556743171, 0.651136241823657, -0.9254246260595873]",
+          "output": "-64.07563564334667",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 11
+        },
+        {
+          "input": "[-1.1419860706926814, 1.5591822904823514, -1.0701584635068604, -1.2463934985391623, 0.26713629646173076, 0.759012970582189, -1.1121863012785584, -1.658774625086031, -0.04877626450061687, 0.3188374033804253]",
+          "output": "-72.14197661165231",
+          "metadata_fold": "cal",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 44
+        },
+        {
+          "input": "[0.43450264609130573, -0.7397711639729673, 0.5872624134641767, -0.3856726309778482, -0.20562785364324765, 1.7481370691208353, 1.040061819902576, -0.7281719009698155, -1.3346106069102326, 0.0828325705180999]",
+          "output": "-48.860164280205666",
+          "metadata_fold": "cal",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 86
+        },
+        {
+          "input": "[0.3981472651225371, -2.1047495057190146, 1.598321807641033, 0.15532499919940146, 0.7335478135058658, 0.07660907045165961, -0.5117635579423034, -0.2376833169609843, 2.042177910534731, 0.008783654898147817]",
+          "output": "227.5437739609093",
+          "metadata_fold": "cal",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 128
+        },
+        {
+          "input": "[-0.059415181272494094, -0.08743532877718108, -1.4152671919241875, 0.9495945713644882, 0.21853404241094568, -1.4990159604584012, -0.09184476433495513, -0.8449414385934964, 0.5483196275544987, 1.0094717885959688]",
+          "output": "-25.576950209838127",
+          "metadata_fold": "test",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 177
+        },
+        {
+          "input": "[-0.7783047254023127, 0.01843393306539316, 0.3078017688920592, -0.5397596803093615, -1.7101683926566256, 0.17086543812794186, -0.18398333635267913, 0.743264094022715, 0.34758170536167105, -1.348185422105713]",
+          "output": "-158.32823473725142",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 317
+        },
+        {
+          "input": "[-0.5054897554445111, 1.7279638353817652, -0.7596730177525534, -1.2858640172797149, 0.6636463470328414, 1.0380125273159622, 0.7642132033388553, -0.5552804969053294, -0.4693464664267112, 1.0595655726233972]",
+          "output": "131.89534541143541",
+          "metadata_fold": "cal",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 366
+        },
+        {
+          "input": "[1.1665283362210033, 2.598822900074582, 1.3142265757035791, 0.6938234538591022, 0.7132662507965424, 1.4678504449973098, -0.030263057596985755, 0.6072890151016929, -1.7240618108680354, -1.0259648174807778]",
+          "output": "18.475000242490886",
+          "metadata_fold": "test",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 420
+        },
+        {
+          "input": "[0.4373131870389607, 0.7127120288613313, -0.40968659262949736, -0.37231905293792283, 0.7123221595801621, -1.5350402475323597, -1.8800100339077637, -0.6176416769336966, -1.8831502080585838, 2.2816518365388427]",
+          "output": "-116.80710608856535",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 475
+        },
+        {
+          "input": "[0.17001021898020968, 0.08401019092435126, 1.9435840873775632, 0.4419089221642027, 0.05545333515769916, -0.2870822031150092, -1.0418869324773683, -0.2671915656552882, -0.7892465948861971, 0.2879196212460003]",
+          "output": "-86.11729410181219",
+          "metadata_fold": "cal",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 507
+        },
+        {
+          "input": "[-0.5511162400406288, 0.7735577062068134, -0.48462856460008136, -0.12666402734766338, 0.14341763068147614, -0.45768456167907784, 1.0467127137757637, 0.33658304545903495, -0.4957059465748997, -1.0756504835748875]",
+          "output": "-112.87931888146232",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 509
+        },
+        {
+          "input": "[0.91041849968557, -1.216896710340167, -0.6410812665383554, -0.6051562356059974, 0.6590543439134197, 1.618787639660868, 0.415826629455343, 0.5995775412453558, 1.3633765135383398, 1.0268946182579144]",
+          "output": "417.1385754442451",
+          "metadata_fold": "cal",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 526
+        },
+        {
+          "input": "[0.659849612104565, 0.6868274954528385, -0.4070158918067711, -2.4923896515830672, 1.8507811424357334, 0.24784628190182476, -1.0703205486518375, 0.10269051674858726, -0.3983270128816281, -1.165974185680461]",
+          "output": "74.15459167955092",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 798
+        },
+        {
+          "input": "[0.7026599984993058, -1.2535060123717616, 0.8331577666294346, 0.3857499681816948, -0.6302492950044363, -0.7199895332219391, -0.9240628073410654, -2.7075438553811773, -0.21495483807895113, 0.8642483846986365]",
+          "output": "-294.2248956717034",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 833
+        },
+        {
+          "input": "[-2.8722622132816493, 0.5136001065697166, 0.14088624691120394, -1.169916835710288, -1.7684393655628516, -0.46603650186824225, -1.5947030672667954, -0.14760258629866868, -0.5327008396619114, 0.32316771418478146]",
+          "output": "-277.7250020243444",
+          "metadata_fold": "cal",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 936
+        },
+        {
+          "input": "[0.11169413010667499, -1.5446211686074136, -0.31818071752668287, 0.2661778652041803, -0.26601669556034696, 0.42776894435061114, -0.27867890283955715, -0.4851100193040616, 2.8740826980099135, -1.4006698548865477]",
+          "output": "84.20440607531658",
+          "metadata_fold": "test",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 939
+        },
+        {
+          "input": "[0.26028050658288615, -0.35976864578908574, -0.15589817793666752, -0.413465161123276, -0.5482872964906009, 1.1173988159024608, 1.4484992298929262, 0.501782736167545, -1.3260476860820383, 0.1600182258527877]",
+          "output": "-13.409744009051256",
+          "metadata_fold": "test",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 1006
+        },
+        {
+          "input": "[-0.7726368896531003, -0.6047188666354781, -1.9473398726619233, -0.8853264322180604, -0.08933586547104598, -1.5069222991380136, 0.1462147963775593, -0.5515157301029805, 0.6295583660658357, 1.1120468421032064]",
+          "output": "-18.91339224879679",
+          "metadata_fold": "test",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 1033
+        },
+        {
+          "input": "[1.6562082520572956, -0.8807540896027302, -0.6076463453734726, -0.7352010347632466, -0.1373109657888796, 0.30767665340111383, -1.0955193888455623, 0.20760335140062577, 1.798725018351312, 0.9577916144729056]",
+          "output": "236.71725457836607",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 1076
+        },
+        {
+          "input": "[1.4363354057059785, -0.8810683366612923, 0.6032475005713938, 1.186734620177331, 0.29815846599052565, 0.3676198402097109, 0.1480894197982762, 1.0581183250871502, -0.712220763649051, 0.6386601686431024]",
+          "output": "127.90590663388963",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 1170
+        },
+        {
+          "input": "[-1.809267714588258, -0.9282199673480178, -0.45025338777827145, 0.35533819559013685, -0.7560040194566048, -1.1179276080367397, 1.5391972001749075, -1.9465252863588642, 1.2434282781029249, 0.22392687394660638]",
+          "output": "-174.46752521158513",
+          "metadata_fold": "cal",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 1179
+        },
+        {
+          "input": "[0.09546204135829657, 1.3160074197184983, 0.2183387504421607, -0.18705751647366262, 0.9679319487649898, 0.6543881340607632, 0.2899111740376629, 0.7958638123412264, -0.5387848378473886, -0.7178532143540355]",
+          "output": "112.26344931316649",
+          "metadata_fold": "cal",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 1192
+        },
+        {
+          "input": "[0.01742895295810179, -0.6584735952612559, 0.45303965657205897, -0.8483778038821382, 1.073118026799375, 0.7076782440272429, 0.5065343913859176, 0.7998872897059834, 0.17392351197515246, 0.26086617472197593]",
+          "output": "275.11202130100276",
+          "metadata_fold": "cal",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 1216
+        },
+        {
+          "input": "[0.6464895377257707, -0.8783230771797389, -0.23811043631205406, 0.2314459225255723, 0.04600274725327412, 0.6654168236917787, 1.9412174364637491, 1.1727568452674448, -0.3780078990182172, -0.9046143749937661]",
+          "output": "67.07185581838931",
+          "metadata_fold": "test",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 1274
+        },
+        {
+          "input": "[0.40327456303717174, 0.6723893376113824, 1.25228366195664, 1.180989905305672, 0.1612995426626951, -1.7523770951409967, -0.8607291633953384, 0.08198881382471937, 0.166655817359844, 0.6441237678501087]",
+          "output": "-28.17628313225421",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 1506
+        },
+        {
+          "input": "[-0.15171443357722914, 2.4851899166788916, -1.1195461283831687, 1.2753907379990148, -0.39352985596972884, 0.6030946849488336, -0.8505352787470439, 1.2292147842970504, 0.2647753109779796, 0.1786947168104756]",
+          "output": "148.54582243073114",
+          "metadata_fold": "test",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 1544
+        },
+        {
+          "input": "[0.13584174810811248, -0.38876875042958176, 0.1789317289381608, 1.2069703246322492, -0.0694660516125747, 0.45767161119358607, 1.1651571238945218, 0.4245485997196691, -1.2618774433584852, 1.3597392550370186]",
+          "output": "91.5034216468876",
+          "metadata_fold": "test",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 1550
+        },
+        {
+          "input": "[0.99006123071636, -0.04285624766033802, 1.959683981955883, -0.9115933765861459, 0.3132416936936163, -0.3829992144834577, 0.4340684871831768, 0.36905204858996804, 0.07427369019014479, -1.0429282618087377]",
+          "output": "-18.925733115049812",
+          "metadata_fold": "test",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 1635
+        },
+        {
+          "input": "[0.0876251551699639, 1.0217252687600726, -1.1741043803761713, -0.4030922897540097, -0.5809171771941184, 0.9260675932328454, -0.003671088480515556, -0.21506203606086322, 0.3375737334390134, -1.435954978028016]",
+          "output": "-100.48671247972338",
+          "metadata_fold": "train",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 1641
+        },
+        {
+          "input": "[1.2378163119734618, -1.7131345290908775, -0.898414671348358, -0.11453984525261789, 0.4919191715065057, 1.179440120721287, -0.4691756521047048, 1.8314587658543537, 1.3538723741654128, -1.3202332070206422]",
+          "output": "271.0355411280786",
+          "metadata_fold": "test",
+          "metadata_feedback_strength": 0.1,
+          "metadata_task_type": "regression",
+          "metadata_config_id": "reg_fb_0.1",
+          "metadata_feature_names": [
+            "x0",
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "metadata_row_index": 1972
+        }
+      ]
+    }
+  ]
+}

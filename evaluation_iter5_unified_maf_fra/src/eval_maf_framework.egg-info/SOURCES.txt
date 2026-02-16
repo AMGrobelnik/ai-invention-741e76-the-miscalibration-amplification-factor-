@@ -1,0 +1,6 @@
+pyproject.toml
+eval_maf_framework.egg-info/PKG-INFO
+eval_maf_framework.egg-info/SOURCES.txt
+eval_maf_framework.egg-info/dependency_links.txt
+eval_maf_framework.egg-info/requires.txt
+eval_maf_framework.egg-info/top_level.txt
