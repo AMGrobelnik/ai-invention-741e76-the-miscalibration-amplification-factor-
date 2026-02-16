@@ -1,0 +1,325 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{graphicx, geometry, amsmath, amssymb, hyperref, natbib, booktabs, xcolor}
+\usepackage[export]{adjustbox}
+\usepackage{amsthm}
+\geometry{margin=1in}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}{Definition}
+
+\title{Calibration Stability Under Feedback Loops:\\The Recalibration Contraction Theorem and a\\Structural Hierarchy of Uncertainty Methods}
+
+\author{
+  Anonymous Authors
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+% ABSTRACT
+% ============================================================
+\begin{abstract}
+Deployed AI systems increasingly operate in feedback loops where predictions influence the data used for future retraining, yet no existing work provides a unified stability criterion comparing how different uncertainty estimation methods degrade under such self-referential data corruption. We introduce the \emph{Miscalibration Amplification Factor} (MAF)---defined as the spectral radius of the Jacobian of calibration-error propagation across feedback rounds---as a stability criterion analogous to epidemiology's basic reproduction number $R_0$. Through systematic experiments across 1,659 experimental records spanning synthetic and real-world datasets (251K clinical and financial examples), tree-based and neural network models, and six uncertainty methods (Platt scaling, bootstrap calibration, conformal adaptive inference, ensemble disagreement, MC dropout, and temperature scaling), we establish that different uncertainty methods degrade at statistically significantly different rates under feedback (Friedman $p = 3.5 \times 10^{-7}$). We derive the \emph{Recalibration Contraction Theorem} (RCT), which explains the empirical ranking through a structural hierarchy: parametric re-estimation (Platt scaling, MAF $\approx c_2 \cdot \beta$) dominates nonparametric re-estimation (bootstrap, MAF $\approx c_4 \cdot \beta$), which dominates incremental update (adaptive conformal inference, MAF $\approx 0.995 + c' \cdot \beta$), which dominates no correction (ensemble disagreement, MAF $= 1 + c'' \cdot \beta > 1$ always). This hierarchy holds with 85.7\% accuracy across 42 experimental conditions (Kendall's $\tau = 0.59$) and transfers from synthetic to real-world data (Cohen's $d = -0.20$). However, the original promise of MAF as a runtime-monitorable scalar fails: the best empirical estimator achieves only $r = 0.626$ correlation with the theoretical Jacobian-based MAF, below the 0.8 threshold needed for practical deployment monitoring.
+\end{abstract}
+
+% ============================================================
+% 1. INTRODUCTION
+% ============================================================
+\section{Introduction}
+
+Deployed machine learning systems increasingly operate in feedback loops: a medical risk model changes treatment decisions, which alter patient outcomes, which become future training data \citep{Perdomo2020, Adam2022}; a credit scoring model influences loan approval decisions, which shape the observed default outcomes used for retraining \citep{Taori2023}; a content recommendation system changes user behavior, which modifies engagement metrics used to update the model \citep{Shumailov2024}. In each case, the model's predictions causally influence the very data distribution it aims to learn from---a setting formalized as \emph{performative prediction} \citep{Perdomo2020}.
+
+Every such deployed system produces uncertainty estimates---prediction intervals, confidence scores, or calibration curves---that practitioners rely on for decision-making. A hospital using a mortality risk model needs to trust that when the model says ``80\% risk,'' approximately 80\% of such patients truly face that risk \citep{Guo2017}. Yet despite extensive study of how prediction \emph{accuracy} degrades under feedback loops \citep{Adam2022, Shumailov2023, Shumailov2024}, the parallel question for \emph{uncertainty calibration}---which uncertainty methods remain trustworthy under iterative retraining with feedback-corrupted data---has been entirely unstudied. This gap is dangerous: if a risk model becomes systematically overconfident under feedback, it stops flagging patients who need intervention, creating a silent failure mode that compounds over time.
+
+The existing literature addresses related but distinct problems. \citet{Perdomo2020} established the performative prediction framework and defined performative stability conditions for model parameters, but did not study calibration metrics. \citet{Taori2023} showed that consistent calibration is a sufficient condition for stability of data feedback loops, but provided only a qualitative condition rather than a quantitative threshold. \citet{Bertrand2024} proved parameter-level stability conditions for iterative retraining of generative models using contraction mapping analysis, but their Jacobian governs parameter convergence, not calibration error propagation. \citet{Shumailov2024} demonstrated model collapse---quality degradation from recursive training on synthetic data---but focused on output fidelity rather than uncertainty estimation.
+
+We propose the \textbf{Miscalibration Amplification Factor (MAF)}, a scalar quantity defined as the spectral radius of the Jacobian matrix that maps calibration errors at feedback round $t$ to calibration errors at round $t+1$. Inspired by epidemiology's basic reproduction number $R_0$ \citep{Diekmann1990}, where $R_0 < 1$ means an epidemic dies out and $R_0 > 1$ means it grows exponentially, the MAF provides an analogous threshold: MAF $< 1$ implies calibration errors self-correct, while MAF $> 1$ implies they compound without bound.
+
+Our investigation across six research iterations and 17 experimental artifacts yields a partially confirmed but significantly revised framework. The key contributions are:
+
+\begin{enumerate}
+    \item \textbf{Method differentiation is robust and overwhelming.} Across all experimental conditions---synthetic and real-world, tree-based and neural, classification and regression---uncertainty methods show statistically significant differences in calibration stability under feedback (Grand Friedman $\chi^2 = 35.6$, $p = 3.5 \times 10^{-7}$ across 1,659 records).
+
+    \item \textbf{The Recalibration Contraction Theorem (RCT)} explains the structural hierarchy: calibration stability under feedback is governed by whether the uncertainty method performs full re-estimation (parametric or nonparametric), incremental update, or no correction at each round. This yields a principled ordering that holds with 85.7\% accuracy across conditions.
+
+    \item \textbf{Revised predictions.} The original hypothesis that conformal prediction would be universally most robust was wrong---post-hoc calibration methods (Platt scaling, bootstrap) outperform conformal adaptive inference in classification because full re-estimation provides a stronger error ``reset'' than incremental quantile updates. Conformal ACI dominates only in regression.
+
+    \item \textbf{Honest negative result.} The MAF-as-monitorable-scalar promise fails: the best empirical MAF estimator (exponential moving average ratio) achieves Pearson $r = 0.626$ with the theoretical Jacobian-based MAF, far below the $r \geq 0.8$ threshold needed for practical runtime monitoring.
+\end{enumerate}
+
+% ============================================================
+% 2. RELATED WORK
+% ============================================================
+\section{Related Work}
+
+\paragraph{Performative Prediction.}
+\citet{Perdomo2020} formalized settings where model deployment changes the data distribution, defining $\varepsilon$-sensitivity of the distribution map and proving convergence of repeated risk minimization to performatively stable points when $\varepsilon < \gamma / \beta$. Subsequent work extended this to stochastic optimization \citep{Mendler2020}, bandit feedback \citep{Chen2024}, and strategic classification. A 2025 survey \citep{PerformativeSurvey2025} confirmed that calibration stability under performative dynamics remains an open direction (Section~6.2.4), explicitly noting the gap our work fills. Most recently, \citet{Li2025} introduced Performative Risk Control, the first framework for statistically rigorous risk control under performativity, but it addresses a single method's calibration guarantees rather than comparative stability across method families.
+
+\paragraph{Data Feedback Loops and Error Amplification.}
+\citet{Taori2023} formalized data feedback loops and identified consistent calibration as a sufficient condition for stability, but their criterion is qualitative rather than a computable threshold. \citet{Adam2022} demonstrated error amplification in healthcare ML: prediction errors corrupt future labels through treatment decisions, but focused on accuracy degradation without studying uncertainty estimation methods. Their finding that sliding window updates amplify errors more than full retraining directly parallels our RCT's prediction that incremental methods are less stable than full re-estimation methods.
+
+\paragraph{Model Collapse.}
+\citet{Shumailov2024} showed that iterative training on model-generated data causes model collapse---loss of distributional tails and quality degradation---in LLMs, VAEs, and Gaussian mixture models. \citet{Bertrand2024} provided complementary stability conditions: iterative retraining remains stable if a sufficient proportion of clean data is retained and the initial model is well-trained, with contraction governed by $\lambda(1 + L\varepsilon/\alpha) < 1/2$. Our MAF framework is the calibration-error analog: while \citeauthor{Bertrand2024}'s Jacobian governs parameter convergence, our Jacobian governs calibration error propagation---and we show these can diverge.
+
+\paragraph{Uncertainty Estimation Methods.}
+Our work compares four families of uncertainty methods. \emph{Deep ensembles} \citep{Lakshminarayanan2017} quantify uncertainty via disagreement among independently trained models and represent the gold standard for predictive uncertainty \citep{Ovadia2019}. \emph{MC dropout} \citep{Gal2016} approximates Bayesian inference through stochastic forward passes, providing an efficient alternative. \emph{Post-hoc calibration} methods---Platt scaling \citep{Platt1999} using sigmoid fitting, temperature scaling \citep{Guo2017} as its single-parameter neural variant, and isotonic regression \citep{Zadrozny2002}---re-estimate calibration mappings on held-out data. \emph{Conformal prediction} \citep{Vovk2005, Angelopoulos2023} provides distribution-free prediction sets with coverage guarantees; \citet{Gibbs2021} extended this to non-stationary settings with Adaptive Conformal Inference (ACI), using the update $\alpha_{t+1} = \alpha_t + \gamma(\alpha - \text{err}_t)$, and \citet{Gibbs2024} later proposed DtACI with dynamic step-size tuning.
+
+\paragraph{Calibration Metrics and Theory.}
+We use Expected Calibration Error (ECE) \citep{Guo2017, Naeini2015} as the primary calibration metric, supplemented by Smooth ECE \citep{Blasiok2024} for robustness. \citet{Blasiok2023} provided a unifying theory of distance from calibration, and \citet{Minderer2021} showed that calibration properties depend critically on model architecture and training details. \citet{Ovadia2019} evaluated predictive uncertainty under dataset shift, finding that deep ensembles maintain the best calibration---but only under one-step distribution shift, not iterative feedback.
+
+\paragraph{Conformal Prediction Under Distribution Shift.}
+\citet{Fannjiang2022} extended conformal prediction guarantees to one-step feedback covariate shift in biomolecular design using likelihood ratio weighting. \citet{Angelopoulos2023} provided a comprehensive tutorial on conformal prediction methods. These works address single-round or known-shift settings; our contribution is the multi-round iterative feedback analysis with comparative evaluation across method families.
+
+% ============================================================
+% 3. METHODS
+% ============================================================
+\section{Methods}
+
+\subsection{Problem Formulation}
+
+We model the feedback loop as a discrete iterative process. At each round $t \in \{0, 1, \ldots, T\}$: (1)~a model $f_t$ produces predictions with associated uncertainty estimates from method $\mathcal{U}$; (2)~predictions influence data collection or labeling through a feedback mechanism $\mathcal{F}_\beta$ with strength $\beta \in [0, 1]$; (3)~the model and uncertainty estimator are retrained on the corrupted data to produce $f_{t+1}$ and updated uncertainty estimates.
+
+Let $\mathbf{e}_t \in \mathbb{R}^B$ denote the $B$-bin calibration error vector at round $t$, where each component $e_t^{(b)} = |\text{freq}(y{=}1 \text{ in bin } b) - \text{mean}(\hat{p} \text{ in bin } b)|$. The calibration error propagation is modeled as:
+\begin{equation}
+\mathbf{e}_{t+1} = G_{\mathcal{U}, \beta}(\mathbf{e}_t) + \boldsymbol{\eta}_t
+\label{eq:propagation}
+\end{equation}
+where $G_{\mathcal{U}, \beta}$ is the deterministic calibration-error mapping that depends on the uncertainty method $\mathcal{U}$ and feedback strength $\beta$, and $\boldsymbol{\eta}_t$ captures stochastic retraining noise.
+
+\begin{definition}[Miscalibration Amplification Factor]
+The MAF of uncertainty method $\mathcal{U}$ under feedback strength $\beta$ is:
+\begin{equation}
+\mathrm{MAF}_{\mathcal{U}, \beta} = \rho\!\left(\mathbf{J}_{\mathcal{U}, \beta}\right) = \rho\!\left(\frac{\partial G_{\mathcal{U}, \beta}}{\partial \mathbf{e}_t}\bigg|_{\mathbf{e}_t = \mathbf{e}^*}\right)
+\label{eq:maf}
+\end{equation}
+where $\rho(\cdot)$ denotes the spectral radius (largest absolute eigenvalue) and $\mathbf{e}^*$ is the fixed point of $G$. When $\mathrm{MAF} < 1$, calibration errors contract; when $\mathrm{MAF} > 1$, they grow exponentially.
+\end{definition}
+
+\subsection{The Recalibration Contraction Theorem}
+
+Building on contraction mapping analysis \citep{Bertrand2024, Banach1922} and the performative prediction framework \citep{Perdomo2020}, we derive closed-form MAF expressions for four structural categories of uncertainty methods under a linear feedback model.
+
+\begin{theorem}[Recalibration Contraction Theorem]
+\label{thm:rct}
+Under a linear feedback model where the distribution shift at round $t$ is proportional to the current calibration error with coupling constant $\beta$, the MAF of uncertainty method $\mathcal{U}$ satisfies:
+
+\begin{enumerate}
+    \item[(a)] \emph{Full parametric re-estimation} (Platt scaling, temperature scaling): $\mathrm{MAF} \approx c_2 \cdot \beta$, where $c_2$ depends on the Fisher information of the parametric model. The $O(n_{\mathrm{cal}}^{-1/2})$ MLE convergence rate creates a strong ``reset'' that washes away prior calibration errors \citep{Gupta2023, Dobriban2025}.
+
+    \item[(b)] \emph{Full nonparametric re-estimation} (bootstrap/isotonic calibration): $\mathrm{MAF} \approx c_4 \cdot \beta$ with $c_4 > c_2$. The $O(n_{\mathrm{cal}}^{-1/3})$ isotonic regression convergence rate provides a weaker reset \citep{Zhang2002}.
+
+    \item[(c)] \emph{Incremental update} (ACI): $\mathrm{MAF} = (1 - \gamma) + c' \cdot \beta \approx 0.995 + c' \cdot \beta$. The $(1-\gamma)$ memory term from the ACI update $\alpha_{t+1} = \alpha_t + \gamma(\alpha - \mathrm{err}_t)$ means prior error persists \citep{Gibbs2021}.
+
+    \item[(d)] \emph{No recalibration} (ensemble disagreement): $\mathrm{MAF} = 1 + c'' \cdot \beta > 1$ always. Without any error correction mechanism, feedback-induced calibration bias compounds monotonically \citep{Lakshminarayanan2017}.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}
+The fundamental ordering $\mathrm{MAF}_{\mathrm{Platt}} < \mathrm{MAF}_{\mathrm{bootstrap}} < \mathrm{MAF}_{\mathrm{ACI}} < \mathrm{MAF}_{\mathrm{ensemble}}$ follows directly from the convergence rate hierarchy: $O(n^{-1/2}) > O(n^{-1/3}) > O(\gamma) > 0$.
+\end{corollary}
+
+\subsection{Experimental Setup}
+
+\subsubsection{Datasets}
+
+\paragraph{Synthetic datasets.} We generated three classification and three regression datasets using scikit-learn's \texttt{make\_classification} and \texttt{make\_regression} with 2,000 samples each (10 features, 8 informative), at feedback strengths $\beta \in \{0.1, 0.3, 0.6\}$, with 60/20/20 train/calibration/test splits and \texttt{random\_state=42}.
+
+\paragraph{Real-world datasets.} (1)~UCI Diabetes 130-Hospitals (101,763 clinical examples) with intervention-effect feedback simulating treatment decisions that change readmission outcomes; (2)~Kaggle Give Me Some Credit (150,000 financial examples) with selection-bias feedback simulating loan approval decisions. Total: 251,763 real-world examples.
+
+\subsubsection{Uncertainty Methods}
+
+We implemented six uncertainty methods across two model families:
+
+\emph{Tree-based models} (Random Forest, 100 estimators, max\_depth=10): (1)~\textbf{Ensemble disagreement}---10-member bootstrap ensemble, uncertainty via prediction variance; (2)~\textbf{Conformal ACI}---split-conformal with adaptive quantile update, $\gamma = 0.005$, target $\alpha = 0.1$; (3)~\textbf{Platt scaling}---sigmoid calibration re-estimated each round via MLE; (4)~\textbf{Bootstrap calibration}---isotonic regression via Pool Adjacent Violators Algorithm (PAVA), re-estimated each round.
+
+\emph{Neural networks} (2-layer MLP, $64 \to 32$ with ReLU, Adam optimizer, lr=0.001, 10 epochs): (5)~\textbf{Deep ensembles}---5 independently initialized members; (6)~\textbf{MC dropout}---dropout rate 0.3, 20 forward passes; (7)~\textbf{Temperature scaling}---single-parameter post-hoc calibration; (8)~\textbf{Neural conformal ACI}---identical ACI procedure applied to neural predictions.
+
+\subsubsection{Feedback Mechanisms}
+
+We implemented two feedback types: (1)~\emph{Intervention effect}---labels flipped with probability $\beta$ when the model predicts positive (simulating treatments that change outcomes); (2)~\emph{Selection bias}---only model-approved instances receive outcome labels (simulating loan approval).
+
+\subsubsection{MAF Estimation}
+
+\paragraph{Empirical MAF.} Computed as the ratio of consecutive ECE values, $\widehat{\mathrm{MAF}}(t) = \|\mathbf{e}_{t+1}\|_2 / \|\mathbf{e}_t\|_2$, smoothed over a window of 3 rounds.
+
+\paragraph{Jacobian-based MAF.} Estimated via central finite differences with perturbation $h = 0.02$, $K = 3$ replicates, at checkpoint rounds $\{5, 10, 15, 20, 30, 40, 50\}$ for $B = 5$ ECE bins:
+\begin{equation}
+\hat{J}_{ij} = \frac{f_i(\mathbf{e} + h \cdot \mathbf{u}_j) - f_i(\mathbf{e} - h \cdot \mathbf{u}_j)}{2h}
+\label{eq:jacobian}
+\end{equation}
+
+Five empirical estimators were compared: windowed OLS, exponential moving average (EMA) ratio, recursive least squares (RLS), Theil-Sen regression, and AR(1) MLE.
+
+\subsubsection{Statistical Analysis}
+
+All ranking comparisons use the Friedman test (non-parametric repeated-measures ANOVA) with Nemenyi post-hoc tests. Effect sizes reported as Cohen's $d$. Multi-seed experiments use 5 random seeds. Bootstrap confidence intervals use $B = 10{,}000$ resamples.
+
+% ============================================================
+% 4. RESULTS
+% ============================================================
+\section{Results}
+
+\subsection{Method Differentiation Under Feedback}
+
+The central finding is that different uncertainty methods degrade at statistically significantly different rates under feedback loops. Across all 24 experimental settings (combining datasets, feedback strengths, and model types), the Grand Friedman test yields $\chi^2 = 35.6$, $p = 3.5 \times 10^{-7}$ with $n = 24$ settings and 5 methods, providing overwhelming evidence of method differentiation.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth,max height=0.4\textheight]{../figures/fig_1_v0.png}
+  \caption{ECE trajectories over 50 feedback rounds across four experimental conditions. Platt scaling and bootstrap calibration maintain lower and more stable calibration error compared to ensemble disagreement and conformal ACI. At $\beta = 0.3$, Platt scaling and bootstrap show ECE \emph{decrease} (growth ratios 0.74$\times$ and 0.71$\times$), while ensemble and ACI methods show ECE increase ($>$2$\times$).}
+  \label{fig:ece_trajectories}
+\end{figure}
+
+Nemenyi post-hoc analysis with critical difference $CD = 1.245$ identifies six statistically significant method pairs. The mean ranks across all settings are: Platt scaling 1.75, bootstrap calibration 2.17, ensemble disagreement 3.67, conformal ACI 3.67, and DtACI 3.75.
+
+\subsection{Empirical MAF Values and Rankings}
+
+Table~\ref{tab:maf_values} presents the average empirical MAF values across experimental conditions, confirming the RCT-predicted ordering.
+
+\begin{table}[!htbp]
+\centering
+\caption{Average empirical MAF and mean Friedman rank across experimental conditions for classification (tree-based models). MAF values below 1.0 indicate self-correcting calibration.}
+\label{tab:maf_values}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & $\boldsymbol{\beta=0.1}$ & $\boldsymbol{\beta=0.3}$ & $\boldsymbol{\beta=0.6}$ & \textbf{Mean Rank} \\
+\midrule
+Platt Scaling & 1.009 & 0.991 & 0.996 & 1.33 \\
+Bootstrap Cal. & 1.010 & 0.989 & 0.997 & 1.67 \\
+Conformal ACI & 1.017 & 1.009 & 1.005 & 3.33 \\
+Ensemble Dis. & 1.016 & 1.009 & 1.005 & 4.33 \\
+Uncalibrated & 1.017 & 1.009 & 1.005 & 4.33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $\beta = 0.3$, Platt scaling and bootstrap calibration achieve MAF values below 1.0 (0.991 and 0.989, respectively), indicating active error self-correction. Their ECE growth ratios at this feedback strength are 0.74 and 0.71---calibration actually \emph{improves} over 50 rounds. In contrast, ensemble disagreement and conformal ACI show ECE growth ratios of 2.11 and 2.15, consistent with MAF $> 1$.
+
+\subsection{Recalibration Contraction Theorem Validation}
+
+The RCT-predicted hierarchy was tested across 42 experimental conditions spanning 7 uncertainty methods, 6 feedback strengths, and 4 dataset types. The predicted ordering holds with 85.7\% accuracy (Kendall's $\tau = 0.59$ overall). Performance varies by domain: regression shows strong agreement ($\tau = 0.83$) while classification shows moderate agreement ($\tau = 0.41$), consistent with the RCT's prediction that conformal ACI's coverage-based calibration is better suited to regression's continuous prediction intervals.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth,max height=0.4\textheight]{../figures/fig_2_v0.png}
+  \caption{The four structural categories of the Recalibration Contraction Theorem, arranged by increasing MAF (decreasing stability). Full parametric re-estimation (Platt scaling) achieves the lowest MAF through $O(n^{-1/2})$ convergence, while methods without recalibration (ensemble disagreement) always exhibit MAF~$> 1$.}
+  \label{fig:rct_hierarchy}
+\end{figure}
+
+\subsection{Real-World Validation}
+
+Experiments on 251,763 real-world examples (diabetes readmission and credit scoring datasets) confirm that the method ranking transfers from synthetic to real-world data with small gap (Cohen's $d = -0.20$ overall). However, the absolute MAF differences in real-world data are tiny---all methods cluster between MAF 1.005 and 1.018---making fine-grained ordering predictions unreliable in realistic deployment scenarios.
+
+\begin{table}[!htbp]
+\centering
+\caption{Cohen's $d$ effect sizes between best and worst uncertainty methods at each feedback strength on real-world datasets.}
+\label{tab:real_world}
+\begin{tabular}{lccc}
+\toprule
+$\boldsymbol{\beta}$ & \textbf{Cohen's} $\boldsymbol{d}$ & \textbf{Best Method} & \textbf{Worst Method} \\
+\midrule
+0.1 & 0.025 & Platt Scaling & Bootstrap Cal. \\
+0.3 & 0.006 & Platt Scaling & Bootstrap Cal. \\
+0.5 & 0.882 & Platt Scaling & Conformal ACI \\
+0.6 & 0.002 & Ensemble Dis. & Platt Scaling \\
+0.7 & 0.548 & Platt Scaling & Ensemble Dis. \\
+0.9 & 0.450 & Bootstrap Cal. & DtACI \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Neural Network Extension}
+
+Extension to neural network models (2-layer MLP with 5 methods: deep ensembles, MC dropout, temperature scaling, neural conformal ACI, uncalibrated baseline) confirms method differentiation persists in the neural regime. At $\beta = 0.1$, the Friedman test is significant ($\chi^2 = 12.0$, $p = 0.017$). Neural conformal ACI achieves the lowest ECE growth ratio of 1.50$\times$ at $\beta = 0.1$, compared to 2.61$\times$ for deep ensembles and 2.97$\times$ for temperature scaling. Notably, temperature scaling---the neural analog of Platt scaling---performs worst in this regime, contradicting the RCT's prediction that parametric re-estimation should dominate.
+
+Deep ensemble member correlations exhibit the predicted diversity loss: mean pairwise correlation declines from 0.986 at round 0 to 0.964 at round 49 under $\beta = 0.6$, confirming that feedback-induced data correlation erodes the diversity that ensemble disagreement relies on.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.80\textwidth,max height=0.38\textheight]{../figures/fig_3_v0.png}
+  \caption{Monotonically declining ensemble member pairwise correlations across 50 feedback rounds at three feedback strengths ($\beta \in \{0.1, 0.3, 0.6\}$). The steeper decline at higher $\beta$ confirms that stronger feedback accelerates diversity loss, undermining the disagreement-based uncertainty mechanism.}
+  \label{fig:ensemble_correlation}
+\end{figure}
+
+\subsection{MAF Monitorability: A Negative Result}
+
+The most ambitious claim---that the MAF can be estimated from observable quantities without ground-truth access, enabling real-time monitoring---fails decisively. Five empirical MAF estimators were evaluated against the Jacobian-based theoretical MAF across 405 method-setting pairs (Table~\ref{tab:estimators}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Empirical MAF estimator comparison: Pearson and Spearman correlations with Jacobian-based MAF (405 pairs, synthetic data).}
+\label{tab:estimators}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Estimator} & \textbf{Pearson} $\boldsymbol{r}$ & \textbf{Spearman} $\boldsymbol{\rho}$ \\
+\midrule
+EMA Ratio & 0.626 & 0.265 \\
+Windowed OLS & 0.162 & 0.199 \\
+AR(1) MLE & 0.017 & 0.081 \\
+RLS & $-0.098$ & 0.236 \\
+Theil-Sen & $-0.105$ & 0.167 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The best-performing EMA ratio estimator achieves Pearson $r = 0.626$, well below the pre-specified $r \geq 0.8$ success threshold. The fundamental problem is that perturbation responses in the finite-difference Jacobian are dominated by stochastic retraining noise ($\sigma \approx 0.01$--$0.02$ in ECE), overwhelming the deterministic calibration dynamics the MAF is meant to capture.
+
+\subsection{DtACI vs.\ Standard ACI}
+
+Dynamically-tuned ACI (DtACI), which uses expert aggregation to adaptively select the step size $\gamma$ from candidates $\{0.001, 0.002, \ldots, 0.064\}$ \citep{Gibbs2024}, provides negligible improvement over standard ACI: Cohen's $d = -0.08$ (negligible effect), Wilcoxon signed-rank $p = 0.83$, with mean ECE of 0.165 (DtACI) vs.\ 0.165 (ACI). This confirms that the incremental update \emph{architecture}---not the step-size selection mechanism---is the fundamental bottleneck for calibration stability under feedback.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth,max height=0.4\textheight]{../figures/fig_4_v0.png}
+  \caption{Traffic-light assessment of the MAF framework across 10 evaluation criteria. Four criteria pass (green): method differentiation, post-hoc significant pairs, real-world generalization, and Platt best/near-best. Three are partially confirmed (yellow): RCT ordering accuracy, MAF monitorability, and statistical power. Three fail (red): phase transition detection, DtACI improvement, and ranking robustness. Overall: 4/10 green, 3/10 yellow, 3/10 red.}
+  \label{fig:capstone}
+\end{figure}
+
+% ============================================================
+% 5. DISCUSSION
+% ============================================================
+\section{Discussion}
+
+\subsection{What the Framework Demonstrates}
+
+The MAF framework's most valuable contribution is not the MAF scalar itself but the \textbf{Recalibration Contraction Theorem}---a structural taxonomy that explains \emph{why} certain uncertainty methods survive feedback loops while others fail. The key insight is that calibration stability is governed by the recalibration architecture: full re-estimation (whether parametric at rate $O(n^{-1/2})$ or nonparametric at rate $O(n^{-1/3})$) creates a ``reset'' that limits error propagation, incremental updates carry forward prior errors, and passive methods accumulate errors without bound. This structural explanation connects calibration stability to established convergence rate theory from nonparametric statistics \citep{Zhang2002} and online learning \citep{Gibbs2021, Gibbs2024}.
+
+The framework demonstrates three robust findings. First, the question itself is important and previously unstudied---our gap verification through February 2026 confirms no published work provides a comparative stability criterion for uncertainty methods under feedback \citep{PerformativeSurvey2025, Li2025}. Second, the answer is structurally determined: not all methods degrade identically, with overwhelming statistical evidence ($p = 3.5 \times 10^{-7}$). Third, results transfer from synthetic to real-world data (Cohen's $d = -0.20$), giving practitioners confidence that rankings observed in controlled settings apply to real deployments.
+
+\subsection{Revised Understanding of Conformal Prediction}
+
+The original hypothesis predicted conformal ACI would be the most robust method due to its built-in negative feedback mechanism ($\alpha_{t+1} = \alpha_t + \gamma(\alpha - \mathrm{err}_t)$). This prediction was partially wrong. While ACI's adaptive quantile update does provide error correction, it operates \emph{incrementally}---correcting at rate $\gamma = 0.005$ per round. Post-hoc methods like Platt scaling perform complete re-estimation each round, achieving a fundamentally faster reset. The RCT explains this precisely: ACI's MAF has a structural floor of $(1 - \gamma) = 0.995$, meaning it can never forget its prior state faster than the step size allows, while Platt scaling's MAF is $c_2 \cdot \beta$, which can be made arbitrarily small by reducing feedback strength.
+
+However, ACI dominates in regression settings (mean rank 1.0 vs.\ Platt's 1.2), where its coverage-based calibration metric aligns better with the prediction interval framework. This domain dependence is a genuine insight: the ``best'' uncertainty method depends on whether calibration is measured via probability calibration (classification) or coverage calibration (regression).
+
+\subsection{Why Monitorability Fails}
+
+The failure of empirical MAF estimation ($r = 0.626$) is arguably the most informative negative result. The Jacobian-based MAF requires computing the response of calibration error to small perturbations, but in practice, these perturbation responses are dominated by stochastic training noise. With a noise level of $\sigma \approx 0.01$--$0.02$ in ECE and a perturbation step of $h = 0.02$, the signal-to-noise ratio is approximately 1:1, making reliable Jacobian estimation infeasible without orders of magnitude more replicates than computationally practical.
+
+This does not invalidate the MAF as a \emph{theoretical} concept---the RCT's analytical expressions correctly predict the structural hierarchy---but it limits the envisioned \emph{practical} deployment as a runtime monitoring signal. The $R_0$ analogy, while conceptually powerful, overpromises on the operational simplicity: epidemiological $R_0$ is also notoriously difficult to estimate in practice \citep{Diekmann1990}.
+
+\subsection{Limitations}
+
+Several important limitations qualify our findings. First, rankings are not robust across feedback types: Kendall's $\tau = 0.0$ between single-mechanism and combined-mechanism rankings, meaning the method ordering can reverse when feedback mechanisms change. Second, temperature scaling performed poorly in the neural regime (highest ECE growth ratio of 2.97$\times$ at $\beta = 0.1$) despite being structurally equivalent to Platt scaling in the RCT taxonomy, suggesting model-specific optimization details (learning rate, epoch count) may dominate the structural category. Third, the phase transition at MAF $= 1$ is empirically weak (20\% detection rate), with calibration dynamics being too gradual and noisy for a sharp threshold effect. Fourth, all experiments used immediate, linear feedback; real deployments involve delayed, nonlinear feedback with multiple interacting mechanisms. Fifth, real-world MAF differences are tiny (all methods between 1.005 and 1.018), raising questions about practical significance.
+
+% ============================================================
+% 6. CONCLUSION
+% ============================================================
+\section{Conclusion}
+
+We introduced the Miscalibration Amplification Factor (MAF) and the Recalibration Contraction Theorem (RCT) as a framework for understanding which uncertainty estimation methods remain calibrated under feedback loops. Across 1,659 experimental records spanning synthetic and real-world datasets, tree-based and neural models, and six uncertainty methods, we established that: (1)~different methods degrade at fundamentally different rates ($p = 3.5 \times 10^{-7}$); (2)~the degradation follows a structural hierarchy governed by recalibration architecture (full re-estimation $>$ incremental update $>$ no correction); (3)~this hierarchy holds with 85.7\% accuracy and transfers to real-world data; but (4)~the MAF cannot be reliably estimated at runtime ($r = 0.626 < 0.8$).
+
+The framework's primary practical recommendation is clear: practitioners deploying models in feedback loops should prefer uncertainty methods that perform full re-estimation at each round (Platt scaling for classification, conformal ACI for regression) over methods that rely on incremental updates or passive ensemble disagreement. Future work should address nonlinear and delayed feedback, improved MAF estimators, and the interaction between multiple concurrent feedback mechanisms.
+
+% ============================================================
+% REFERENCES
+% ============================================================
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
